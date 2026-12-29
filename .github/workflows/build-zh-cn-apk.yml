@@ -36,6 +36,7 @@ jobs:
         env:
           ANDROID_NDK_HOME: ${{ env.ANDROID_SDK_ROOT }}/ndk/28.2.13676358
         run: |
+          python3 scripts/tables.py get
           chmod +x ./app/gradlew
           cd app && ./gradlew assembleDebug --no-daemon
 
