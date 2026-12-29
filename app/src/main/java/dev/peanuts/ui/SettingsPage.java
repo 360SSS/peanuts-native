@@ -338,7 +338,7 @@ public final class SettingsPage {
         c.addView(chevron(a));
         Runnable g = () -> {
             long n = Cracked.total(a);
-            line.setText(n > 0 ? AboutPage.cracked(a, n) : AppText.display(a, SettingsSections.brief(s)));
+            line.setText(n > 0 ? n + " peanuts cracked" : AppText.display(a, SettingsSections.brief(s)));
             c.setContentDescription(LookText.section(a, s) + ", Peanuts Native. " + line.getText());
         };
         g.run();
