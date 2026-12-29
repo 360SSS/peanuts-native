@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setting_library_game_folder_title">游戏文件夹</string>
-    <string name="setting_library_game_folder_help">扫描此文件夹中的游戏并显示在主页上。移除文件夹只会将它从列表中移除，原文件仍会保留。</string>
+    <string name="setting_library_game_folder_help">扫描此文件夹中的游戏（NSP、NSZ、XCI、XCZ、.nup 及转储文件夹）并显示在主页上。移除文件夹只会将它从列表中移除，原文件仍会保留。</string>
     <string name="setting_library_update_and_dlc_folder_title">更新与 DLC 文件夹</string>
-    <string name="setting_library_update_and_dlc_folder_help">按游戏 ID 匹配此目录中的更新和 DLC。移除目录不会删除文件。</string>
+    <string name="setting_library_update_and_dlc_folder_help">按游戏 ID 匹配此目录中的更新和 DLC（NSP 或 NSZ 文件）。移除目录不会删除文件。</string>
     <string name="setting_library_build_folder_title">构建文件夹</string>
     <string name="setting_library_build_folder_help">选择构建文件的存放位置。默认使用第一个文件夹，也可在游戏页面单独指定。</string>
     <string name="setting_library_saves_folder_title">存档文件夹</string>
@@ -33,7 +33,7 @@
     <string name="setting_library_played_title">游玩时长</string>
     <string name="setting_library_played_help">仅统计游戏运行期间的时间，可在各游戏页面查看单独的游玩时长。</string>
     <string name="setting_console_keys_title">密钥</string>
-    <string name="setting_console_keys_help">主机密钥用于在本机读取游戏和固件文件。</string>
+    <string name="setting_console_keys_help">主机的 prod.keys 密钥，用于在本机读取 NSP 与 XCI 文件并构建游戏，仅保留在应用内。</string>
     <string name="setting_console_firmware_title">固件</string>
     <string name="setting_console_firmware_help">从文件夹或 ZIP 文件中读取固件，供游戏使用字体和 Mii 组件。</string>
     <string name="setting_console_console_language_title">主机语言</string>

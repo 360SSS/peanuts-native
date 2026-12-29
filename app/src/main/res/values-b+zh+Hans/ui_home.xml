@@ -124,7 +124,7 @@
     <string name="home_android_has_no_alarms_reminders_page">此设备上没有“闹钟和提醒”设置页</string>
     <string name="home_could_not_place_the_keys_in">无法将密钥文件保存到 %1$s</string>
     <string name="home_keys_loaded">已载入密钥</string>
-    <string name="home_that_file_is_not_a_prod">无法将此文件作为 prod.keys 读取。原密钥未更改。请检查自己的主机密钥与固件版本是否一致。</string>
+    <string name="home_that_file_is_not_a_prod">无法将此文件作为 prod.keys 读取。原密钥未更改。请选择自己主机的 prod.keys，并确保与固件版本一致。</string>
     <string name="home_nothing_to_free_no_built_game">没有可释放的空间。文件夹中没有已构建游戏的原始文件，或者游戏库仍在扫描。</string>
     <string name="home_these_games_are_built_so_they">这些游戏已构建，无需原始转储也可游玩和重新构建。如果以后要添加游戏更新，请保留原始转储，更新只能应用到原件。</string>
     <string name="home_delete_the_original_dump">删除原始转储？</string>

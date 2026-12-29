@@ -236,7 +236,7 @@
     <string name="label_your_own_switch_games_built_for_this">只需四步即可开始使用。依次检查文件权限、主机密钥、固件和游戏文件夹。</string>
     <string name="label_keys_firmware_and_folders_stay_on_this">密钥、固件和文件夹信息仅保留在本机。</string>
     <string name="label_the_app_reads_your_games_and_your">应用需要读取本机或 SD 卡中的游戏和固件。Android 只会请求一次授权。</string>
-    <string name="label_the_prod_keys_of_your_own_console">应用使用本机保存的主机密钥读取 NSP 和 XCI 文件。密钥仅保留在此设备上。</string>
+    <string name="label_the_prod_keys_of_your_own_console">使用自己主机的 prod.keys 读取 NSP 和 XCI 文件。密钥仅保留在此设备上。</string>
     <string name="label_games_take_their_fonts_from_it_miis">固件包含游戏字体和 Mii 组件，版本应与密钥一致。</string>
     <string name="label_every_folder_with_nsp_nsz_xci_xcz">支持含有 NSP、NSZ、XCI、XCZ、.nup 文件或转储目录的文件夹。</string>
     <string name="label_file_access_allowed">已允许访问文件</string>
@@ -297,9 +297,9 @@
     <string name="label_checking_your_games">正在检查游戏。</string>
     <string name="label_every_game_is_built_and_up_to">所有游戏均已构建，且与当前应用版本匹配。</string>
     <string name="label_press_for_the_next_view_hold_to">点按切换视图，长按选择布局</string>
-    <string name="label_not_a_prod_keys_nothing_was_changed">文件格式不符，现有配置保持不变。</string>
-    <string name="label_prod_keys_added">已添加主机密钥</string>
-    <string name="label_choose_prod_keys">选择密钥文件</string>
+    <string name="label_not_a_prod_keys_nothing_was_changed">不是有效的 prod.keys，现有配置保持不变。</string>
+    <string name="label_prod_keys_added">已添加 prod.keys</string>
+    <string name="label_choose_prod_keys">选择 prod.keys</string>
     <string name="label_add_your_keys_first_the_firmware_is">读取固件前需要先配置密钥</string>
     <string name="label_go_to_keys">返回密钥设置</string>
     <string name="label_allow_file_access_the_firmware_is_read">允许文件访问后即可读取固件</string>
