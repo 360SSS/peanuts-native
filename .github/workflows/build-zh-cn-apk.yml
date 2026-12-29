@@ -10,7 +10,7 @@ jobs:
   build-apk:
     name: Build arm64 Debug APK
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 90
 
     steps:
       - name: Checkout repository
@@ -32,13 +32,20 @@ jobs:
         with:
           targets: aarch64-linux-android
 
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
       - name: Build Debug APK
         env:
           ANDROID_NDK_HOME: ${{ env.ANDROID_SDK_ROOT }}/ndk/28.2.13676358
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq zsh ninja-build
           python3 scripts/tables.py get
+          zsh packer/android/build.sh "$RUNNER_TEMP/packer"
           chmod +x ./app/gradlew
-          cd app && ./gradlew assembleDebug --no-daemon
+          cd app && ./gradlew assembleDebug --no-daemon -PnxPackStage="$RUNNER_TEMP/packer/stage"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
