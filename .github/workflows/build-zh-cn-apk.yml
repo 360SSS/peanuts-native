@@ -36,8 +36,8 @@ jobs:
         env:
           ANDROID_NDK_HOME: ${{ env.ANDROID_SDK_ROOT }}/ndk/28.2.13676358
         run: |
-          chmod +x ./gradlew
-          ./gradlew assembleDebug --no-daemon
+          chmod +x ./app/gradlew
+          cd app && ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
