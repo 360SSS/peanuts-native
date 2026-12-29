@@ -45,7 +45,7 @@ jobs:
           python3 scripts/tables.py get
           zsh scripts/ondevice-stage.sh "$RUNNER_TEMP/packer"
           chmod +x ./app/gradlew
-          cd app && CMAKE_BUILD_PARALLEL_LEVEL=4 ./gradlew assembleDebug --no-daemon --parallel --max-workers=4 -PnxPackStage="$RUNNER_TEMP/packer/stage"
+          cd app && CMAKE_BUILD_PARALLEL_LEVEL=4 CMAKE_BUILD_PARALLEL_LEVEL=4 ./gradlew assembleDebug --no-daemon --parallel --max-workers=4 --parallel --max-workers=4 -PnxPackStage="$RUNNER_TEMP/packer/stage"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
