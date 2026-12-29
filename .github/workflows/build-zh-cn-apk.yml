@@ -43,7 +43,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq zsh ninja-build
           python3 scripts/tables.py get
-          zsh packer/android/build.sh "$RUNNER_TEMP/packer"
+          zsh scripts/ondevice-stage.sh "$RUNNER_TEMP/packer"
           chmod +x ./app/gradlew
           cd app && ./gradlew assembleDebug --no-daemon -PnxPackStage="$RUNNER_TEMP/packer/stage"
 
