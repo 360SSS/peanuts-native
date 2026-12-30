@@ -47,11 +47,11 @@ jobs:
           python3 scripts/tables.py get
           zsh scripts/ondevice-stage.sh "$RUNNER_TEMP/packer"
           chmod +x ./app/gradlew
-          cd app && CMAKE_BUILD_PARALLEL_LEVEL=4 ./gradlew assembleDebug --no-daemon -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g" --parallel --max-workers=4 -PnxPackStage="$RUNNER_TEMP/packer/stage"
+          cd app && CMAKE_BUILD_PARALLEL_LEVEL=4 ./gradlew assembleRelease -PnxApp=peanuts --no-daemon -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g" --parallel --max-workers=4 -PnxPackStage="$RUNNER_TEMP/packer/stage"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: peanuts-native-zh-CN-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          name: peanuts-native-zh-CN-release-apk
+          path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
