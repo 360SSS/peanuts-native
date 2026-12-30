@@ -108,7 +108,7 @@ public final class ModdedBuild {
 
     /**
      * Whether the build with mods of the code mods that are on starts by itself (after an install, a switch, a delete, or when the game's page opens), so that
-     * a mod that needs a build gets it without a tap on "Build with mods". buildable: code mods are on and there is something to build from them (the game is
+     * a mod that needs a build gets it without a tap on "构建含模组的版本". buildable: code mods are on and there is something to build from them (the game is
      * built, the plan has no refusal and names a module or a patch); ready: their variant's pack can be played ({@link #variantProblem} null); failed: the build
      * of this very variant failed or was stopped since the app started, and nothing was changed or tapped since (no second try by itself: it would fail the same
      * way, for ever); building: this variant is being built now; busy: something else must end first (another build, of any game, with or without mods: they
@@ -128,18 +128,18 @@ public final class ModdedBuild {
      * none runs; elapsedMs: how long it has run; waits: it waits for another build, an install or a delete; failed: why its last try failed, null: none
      */
     public static String waitText(String name, boolean stale, int percent, long elapsedMs, boolean waits, String failed) {
-        StringBuilder b = new StringBuilder(name).append(stale ? " has code mods on, and their build with mods was made for another version of the app or the game. It has to be made again. "
+        StringBuilder b = new StringBuilder(name).append(stale ? " 已开启代码模组，而其带模组构建是为另一个版本的应用或游戏制作的。必须重新制作。"
                 : " has code mods on, and their build with mods is not ready yet. ");
         if (percent >= 0) {
-            b.append("It is being made now: ").append(percent).append(" %");
+            b.append("正在制作：").append(percent).append(" %");
             String eta = eta(elapsedMs, percent);
             if (eta != null) b.append(", ready in ").append(eta);
             b.append(". ");
-        } else if (waits) b.append("It starts by itself when the build that is running now finishes. ");
-        else if (failed != null) b.append("The last try failed: ").append(failed.trim()).append(failed.trim().endsWith(".") ? " " : ". ").append("The game's Mods & Cheats area can start it again. ");
-        else if (stale) b.append("Tap Rebuild with mods in the game's Mods & Cheats area to make it again. ");
-        else b.append("The game's Mods & Cheats area makes it. ");
-        return b.append("Play when it is ready: without its mods the game can write over the save you made with them, even before its first picture shows.").toString();
+        } else if (waits) b.append("当前正在运行的构建完成后，它会自动开始。");
+        else if (failed != null) b.append("上次尝试失败：").append(failed.trim()).append(failed.trim().endsWith(".") ? " " : ". ").append("可以在游戏的「模组与作弊」区域重新开始。");
+        else if (stale) b.append("点游戏「模组与作弊」区域中的「带模组重新构建」即可重新制作。");
+        else b.append("它由游戏的「模组与作弊」区域制作。");
+        return b.append("请等它就绪后再玩：没有模组时，游戏可能会覆盖你用模组制作的存档，甚至在显示第一帧画面之前就会覆盖。").toString();
     }
 
     /** What is left of a build with mods, from how long it has run and how far it is: "about a minute", "about 4 min"; null below 5 % (too early to tell) and at 100 % */
@@ -151,18 +151,18 @@ public final class ModdedBuild {
 
     /** The warning before Play without mods (issue #514): what can happen to the save, and the backup the start makes first (dev.peanuts.app.SaveStore.beforeNewBuild) */
     public static String withoutModsWarning(String name) {
-        return name + " starts without its code mods. The game may change or replace the save you made with the mods, even before its first picture shows, and that "
-                + "cannot be undone in the game. The app backs up the save first when it changed since the last backup, and Restore saves on the game's Saves tab brings it back. If that backup fails, the game does not start.";
+        return name + " 将在没有代码模组的情况下启动。游戏可能会更改或替换你用模组制作的存档，甚至在显示第一帧画面之前就会这样做，而且这"
+                + "无法在游戏内撤销。如果存档自上次备份后有变化，应用会先备份存档，游戏「存档」标签页中的「恢复存档」可以将其还原。如果备份失败，游戏不会启动。";
     }
 
     /** {@link #variantProblem}'s answer for a variant that has no pack yet */
     public static final String NOT_BUILT = "not built";
 
     /**
-     * Whether a start of the game can take a variant's pack: null when it can, else why not, in a few words for "Build with mods" to show. NOT_BUILT: no
+     * Whether a start of the game can take a variant's pack: null when it can, else why not, in a few words for "构建含模组的版本" to show. NOT_BUILT: no
      * pack.tsv there. Else the pack is there and cannot be started as it is: a module of its modules row has no rewritten code or no key, which is a Rebuild
      * with mods that was stopped or failed part way (scripts/pack_android.py takes a module's key away before it rewrites it and writes it last; the pack.tsv
-     * of the build before stays). The launcher refuses such a pack with "The pack cannot start this game" and offers Prepare again, which makes the normal
+     * of the build before stays). The launcher refuses such a pack with "此包无法启动游戏" and offers Prepare again, which makes the normal
      * build and never this one: the game did not start at all until its mods were turned off. A start with the normal pack that says the mods are not built
      * is the answer for it too. One small file and two names per module, at each start.
      */
@@ -178,7 +178,7 @@ public final class ModdedBuild {
     /**
      * Removes the builds with mods of a game that no choice of its mods' switches gives any more (keep: dev.peanuts.mods.ModStore.reachableVariantIds, from the
      * mods installed now; null: unknown, nothing is removed): after a code mod is deleted its builds stayed, a pack of modules and a copy of the shader library
-     * each, with nothing in the app to remove them, and a mod installed again under the same name got the old mod's build as "Ready". A variant
+     * each, with nothing in the app to remove them, and a mod installed again under the same name got the old mod's build as "就绪". A variant
      * {@code <TITLE ID>-mod-<hash>} has its pack in the app's storage (appPacks/&lt;variant id&gt;, dev.peanuts.app.AppStorage.pack) or in the build folder
      * (buildGame/mod-&lt;hash&gt;/pack, dev.peanuts.PeanutsPrefs.buildPackDir), and its work folder in the game's home ({@link #workDir}); any of the three folders
      * may be null or missing. Only names of exactly that shape are touched. Returns how many variants went. Deletes: off the main thread.
@@ -251,10 +251,10 @@ public final class ModdedBuild {
             if (name.equals("main") || mod == null) continue;
             boolean added = name.equals("subsdk9") && (profileModules == null || !profileModules.contains(name));
             if (!added && !containsExlaunchMarker(new File(mod.exefs(), name))) continue;
-            out.add(name + " (from " + mod.name + ") looks like an exlaunch-style hook module. It changes the game's code while the game runs. "
+            out.add(name + " (from " + mod.name + "）看起来像 exlaunch 风格的 hook 模块。它会在游戏运行时更改游戏代码。"
                     + "A change to a part of the code this app converts differently does not take effect, and the game's log names it. "
-                    + "The log (Share log) shows whether it ran: a \"hooks:\" line for each change; with none, the game started without this module.\n"
-                    + "Technical: the host gives the module real writable views of the code (svcMapProcessMemory over memfd-backed modules); a hook on a word "
+                    + "日志（「分享日志」）会显示它是否运行：每处更改有一行 \"hooks:\"；如果一行都没有，说明游戏启动时没有加载此模块。\n"
+                    + "技术细节：宿主会向模块提供代码的真实可写视图（通过 memfd 支持的模块使用 svcMapProcessMemory）；对某个字设置的 hook "
                     + "main.changed.tsv lists is a [RED] hooks line, and a far hook over such a word is written back (engine/host/hle_hooks.c).");
         }
         return out.isEmpty() ? null : String.join("\n\n", out);

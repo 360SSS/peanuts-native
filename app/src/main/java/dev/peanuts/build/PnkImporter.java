@@ -49,8 +49,8 @@ public final class PnkImporter {
     /** 3-tier trust classification matching `pnk_format::TrustTier`. */
     public enum Tier {
         OFFICIAL(0, "official", "Official"),
-        TRUSTED_CREATOR(1, "trusted_creator", "Trusted creator"),
-        LOCAL_UNSIGNED(2, "local_unsigned", "Local or unsigned");
+        TRUSTED_CREATOR(1, "trusted_creator", "受信任的创作者"),
+        LOCAL_UNSIGNED(2, "local_unsigned", "本地或未签名");
 
         public final int level;
         public final String wireName;
@@ -484,7 +484,7 @@ public final class PnkImporter {
         if (probed.requiresTier2OptIn() && !allowTier2) {
             throw new PnkException(
                     "tier_gate",
-                    "Local or unsigned kit requires explicit user confirmation before installation.");
+                    "本地或未签名的构建套件在安装前需要用户明确确认。");
         }
         return parseInstallJson(backend.installKit(pnkFile.getPath(), destDir.getPath(), allowTier2));
     }
@@ -684,7 +684,7 @@ public final class PnkImporter {
         if (obj.has("ok") && !obj.optBoolean("ok", false)) {
             throw new PnkException(
                     obj.optString("code", "native_error"),
-                    obj.optString("error", "Native kit operation failed"));
+                    obj.optString("error", "原生构建套件操作失败"));
         }
         return obj;
     }

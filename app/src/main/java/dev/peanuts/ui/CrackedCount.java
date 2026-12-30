@@ -5,7 +5,7 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * Peanuts cracked, the count on About (it replaces upstream's "Bananas Popped"), as rules over a small state. The total is the peanuts tapped on the
+ * Peanuts cracked, the count on About (it replaces upstream's "已戳破气球"), as rules over a small state. The total is the peanuts tapped on the
  * background (upstream's own counter, Prefs.peanutsPopped, so the old count carries over and every tap still counts there) plus the points here:
  * <ul>
  * <li>25 for the build of a game version not built before, and 1 for every 1,000 shaders that build prepared. The same version built again (Import

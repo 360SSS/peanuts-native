@@ -80,7 +80,7 @@ public final class KitNotes {
         return out;
     }
 
-    /** "By intermission88", "By davdxpx and igawa6", "By a, b and c"; "" without names */
+    /** "作者：intermission88", "作者：davdxpx 和 igawa6", "By a, b and c"; "" without names */
     public static String by(List<String> authors) {
         int n = authors.size();
         return n == 0 ? "" : "By " + (n == 1 ? authors.get(0) : String.join(", ", authors.subList(0, n - 1)) + " and " + authors.get(n - 1));

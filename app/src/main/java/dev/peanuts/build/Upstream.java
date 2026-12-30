@@ -88,7 +88,7 @@ final class Upstream {
         if ((t & 0xF) == 0) return null;
         String app = String.format(java.util.Locale.ROOT, "%016X", t & ~0xFL);
         try {
-            Class<?> profile = k("Profile");
+            Class<?> profile = k("个人资料");
             Class<?>[] s = {String.class};
             return call(profile, null, "of", s, titleId.toUpperCase(java.util.Locale.ROOT)) != null && call(profile, null, "of", s, app) == null ? app : null;
         } catch (ReflectiveOperationException | RuntimeException e) { return null; }
@@ -124,7 +124,7 @@ final class Upstream {
     /** Profile.of(titleId).shaderTotal: the shaders Prepare translates for this app's profile of the game (the build's percent plans with it), 0 when unknown */
     static int shaderTotal(String titleId) {
         try {
-            Object p = call(k("Profile"), null, "of", new Class<?>[] {String.class}, titleId);
+            Object p = call(k("个人资料"), null, "of", new Class<?>[] {String.class}, titleId);
             return p == null ? 0 : ((Number) get(p, "shaderTotal")).intValue();
         } catch (ReflectiveOperationException | RuntimeException e) {
             return 0;
@@ -135,7 +135,7 @@ final class Upstream {
     static String otherPrograms(String titleId) {
         try {
             StringBuilder s = new StringBuilder();
-            for (Object p : (java.util.List<?>) call(k("Profile"), null, "otherPrograms", new Class<?>[] {String.class}, titleId))
+            for (Object p : (java.util.List<?>) call(k("个人资料"), null, "otherPrograms", new Class<?>[] {String.class}, titleId))
                 s.append(s.length() == 0 ? "" : ", ").append(str(get(p, "titleId")));
             return s.toString();
         } catch (ReflectiveOperationException | RuntimeException e) {
@@ -160,7 +160,7 @@ final class Upstream {
     }
 
     static File packFor(Context c, File game, String titleId) throws ReflectiveOperationException {
-        return (File) call(k("Folders"), null, "packFor", new Class<?>[] {Context.class, File.class, String.class}, c, game, titleId);
+        return (File) call(k("文件夹"), null, "packFor", new Class<?>[] {Context.class, File.class, String.class}, c, game, titleId);
     }
 
     /** PackCheck.blocking(c, pack, dump): why the pack's code cannot run with this dump, null when it fits */
@@ -280,7 +280,7 @@ final class Upstream {
 
     /** Whether the launcher's list has a game with this dump and pack */
     static boolean listed(Context c, File dump, File pack) throws ReflectiveOperationException {
-        Class<?> game = k("Game");
+        Class<?> game = k("游戏");
         for (Object g : (List<?>) call(game, null, "load", new Class<?>[] {Context.class}, c)) {
             if (samePath(str(get(g, "gameDir")), dump.getPath()) && samePath(str(get(g, "packDir")), pack.getPath())) return true;
         }
@@ -290,7 +290,7 @@ final class Upstream {
     /** The launcher's list rows of one title: {name, gameDir, packDir} each (Share build log finds the game's work folders from them) */
     static List<String[]> listedGames(Context c, String titleId) throws ReflectiveOperationException {
         List<String[]> out = new java.util.ArrayList<>();
-        Class<?> game = k("Game");
+        Class<?> game = k("游戏");
         for (Object g : (List<?>) call(game, null, "load", new Class<?>[] {Context.class}, c))
             if (titleId.equalsIgnoreCase(str(get(g, "titleId")))) out.add(new String[] {str(get(g, "name")), str(get(g, "gameDir")), str(get(g, "packDir"))});
         return out;
@@ -331,13 +331,13 @@ final class Upstream {
         if (name.isEmpty()) name = jobName(job);
         String titleId = str(get(p, "titleId"));
         if (titleId.isEmpty()) titleId = str(call(job.getClass(), job, "titleId", new Class<?>[0]));
-        Class<?> game = k("Game");
+        Class<?> game = k("游戏");
         Constructor<?> ctor = game.getDeclaredConstructor(String.class, String.class, String.class, String.class);
         ctor.setAccessible(true);
         Object g = ctor.newInstance(titleId, name, dump.getPath(), pack.getPath());
         call(game, null, "put", new Class<?>[] {Context.class, game}, c, g);
         try {
-            Class<?> folders = k("Folders");
+            Class<?> folders = k("文件夹");
             Object picked = call(folders, null, "pickedPack", new Class<?>[] {Context.class, String.class}, c, titleId);
             if (picked != null && !picked.toString().equals(pack.getPath())) call(folders, null, "pickedPack", new Class<?>[] {Context.class, String.class, String.class}, c, titleId, pack.getPath());
         } catch (ReflectiveOperationException | RuntimeException e) {

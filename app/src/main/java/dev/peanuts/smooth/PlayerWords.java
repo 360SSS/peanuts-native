@@ -24,9 +24,9 @@ public final class PlayerWords {
 
     private static final Map<String, String> PANEL = new HashMap<>();
     static {
-        PANEL.put("Applies at the next start (this run takes no live changes: DM_CTL is off).", "Applies at the next start.");   // SidePanel
-        PANEL.put("This build has no frame rate cap.", "This version of the app has no frame rate cap.");                         // SidePanel.refresh
-        PANEL.put("Not in this build (built with -PnxLsfg=false).", "Not in this version of the app.");                           // Lsfg.rows
+        PANEL.put("下次启动时生效（DM_CTL 已关闭，本次运行无法实时更改）。", "下次启动时生效。");   // SidePanel
+        PANEL.put("此构建没有帧率上限。", "This version of the app has no frame rate cap.");                         // SidePanel.refresh
+        PANEL.put("此版本不包含该功能（构建时使用了 -PnxLsfg=false）。", "Not in this version of the app.");                           // Lsfg.rows
         PANEL.put("Mode: performance (the only shader set Eden's LSFG uses)", "Mode: performance.");                              // Lsfg.rows
     }
 
@@ -55,7 +55,7 @@ public final class PlayerWords {
         int zf = why.startsWith("lsfg: ") ? why.indexOf("; zerofg: ") : -1;
         if (zf > 0) { String z = frameGen("-1 " + why.substring(zf + "; zerofg: ".length())); return z != null ? z : "Now: could not start. Share log has the details."; }
         if (why.startsWith("DM_FG_BACKEND=") && why.endsWith("not in this build")) return "Now: not in this version of the app.";   // the generator chosen is not in this build
-        if (why.startsWith("no Lossless.dll")) return "Now: needs your Lossless.dll. Pick it in Settings › Graphics › Frame generation.";
+        if (why.startsWith("没有 Lossless.dll")) return "Now: needs your Lossless.dll. Pick it in Settings › Graphics › Frame generation.";
         if (why.startsWith("the GPU lacks")) return "Now: this phone's GPU cannot run it.";
         if (why.startsWith("the frame generation chain could not be made")) return "Now: could not start. Share log has the details.";
         if (code.equals("-2") || why.startsWith("not in this build") || why.startsWith("not in this host")) return "Now: not in this version of the app.";

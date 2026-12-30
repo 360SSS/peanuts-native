@@ -166,7 +166,7 @@ public final class Row extends LinearLayout {
 
     // ---- What a tab changes while it shows
 
-    /** A line under the name ("From the next start"), null: none */
+    /** A line under the name ("从下次启动起"), null: none */
     public Row sub(CharSequence s) { sub.setText(s); sub.setVisibility(s == null || s.length() == 0 ? GONE : VISIBLE); return this; }
     /** What A or a tap does on a row that opens or does something */
     public Row act(Runnable run) { open = run; return this; }
@@ -252,7 +252,7 @@ public final class Row extends LinearLayout {
 
     // ---- For a screen reader
 
-    private CharSequence state() { return kind == SWITCH ? null : kind == CHOICE ? at < 0 ? "None" : names[at] : value.getText(); }
+    private CharSequence state() { return kind == SWITCH ? null : kind == CHOICE ? at < 0 ? "无" : names[at] : value.getText(); }
 
     @Override public CharSequence getAccessibilityClassName() { return kind == SWITCH ? "android.widget.Switch" : kind == SLIDER || kind == CHOICE ? "android.widget.SeekBar" : "android.widget.Button"; }
 

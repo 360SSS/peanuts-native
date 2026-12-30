@@ -35,10 +35,10 @@ public final class MiiStore {
     public static final List<Field> FIELDS = new ArrayList<>();
     private static void f(String key, int off, String label, int min, int max, String section) { FIELDS.add(new Field(key, off, label, min, max, section)); }
     static {
-        f("gender", 40, "Gender", 0, 1, "Profile");
-        f("favorite_color", 39, "Favourite colour", 0, 11, "Profile");
-        f("height", 41, "Height", 0, 127, "Profile");
-        f("build", 42, "Build", 0, 127, "Profile");
+        f("gender", 40, "Gender", 0, 1, "个人资料");
+        f("favorite_color", 39, "喜爱的颜色", 0, 11, "个人资料");
+        f("height", 41, "身高", 0, 127, "个人资料");
+        f("build", 42, "构建", 0, 127, "个人资料");
         f("faceline_type", 45, "Face shape", 0, 11, "Face");
         f("faceline_color", 46, "Skin colour", 0, 9, "Face");
         f("faceline_wrinkle", 47, "Wrinkles", 0, 11, "Face");
@@ -70,17 +70,17 @@ public final class MiiStore {
         f("mouth_y", 73, "Mouth position", 0, 18, "Mouth");
         f("beard_type", 75, "Beard", 0, 5, "Facial hair");
         f("beard_color", 74, "Beard colour", 0, 99, "Facial hair");
-        f("mustache_type", 76, "Mustache", 0, 5, "Facial hair");
+        f("mustache_type", 76, "小胡子", 0, 5, "Facial hair");
         f("mustache_scale", 77, "Mustache size", 0, 8, "Facial hair");
         f("mustache_y", 78, "Mustache position", 0, 16, "Facial hair");
-        f("glass_type", 79, "Glasses", 0, 19, "Glasses");
-        f("glass_color", 80, "Glasses colour", 0, 99, "Glasses");
-        f("glass_scale", 81, "Glasses size", 0, 7, "Glasses");
-        f("glass_y", 82, "Glasses position", 0, 20, "Glasses");
-        f("mole_type", 83, "Mole", 0, 1, "Mole");
-        f("mole_scale", 84, "Mole size", 0, 8, "Mole");
-        f("mole_x", 85, "Mole across", 0, 16, "Mole");
-        f("mole_y", 86, "Mole down", 0, 30, "Mole");
+        f("glass_type", 79, "眼镜", 0, 19, "眼镜");
+        f("glass_color", 80, "Glasses colour", 0, 99, "眼镜");
+        f("glass_scale", 81, "Glasses size", 0, 7, "眼镜");
+        f("glass_y", 82, "Glasses position", 0, 20, "眼镜");
+        f("mole_type", 83, "痣", 0, 1, "痣");
+        f("mole_scale", 84, "Mole size", 0, 8, "痣");
+        f("mole_x", 85, "Mole across", 0, 16, "痣");
+        f("mole_y", 86, "Mole down", 0, 30, "痣");
     }
     public static Field field(String key) { for (Field fd : FIELDS) if (fd.key.equals(key)) return fd; return null; }
 

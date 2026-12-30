@@ -221,7 +221,7 @@ final class PackZip {
         if (!id.matches("[0-9A-F]{16}")) throw new IOException("pack.tsv names the title " + id + ", not a title ID");
         String why = Profile.missing(id, null);
         if (why != null) throw new IOException(why);
-        if (want != null && !want.equals(id)) throw new IOException("that pack is for " + id + ", not " + want);
+        if (want != null && !want.equals(id)) throw new IOException("that pack is for " + id + "，不是 " + want);
         File target = new File(packs, id), part = new File(packs, id + PARTIAL);
         if (SaveStore.inside(source, packs) || SaveStore.inside(packs, source)) throw new IOException(source + " is the app's own pack folder (or holds it): nothing to import");
         if (part.exists()) SaveStore.deleteTree(part);   // an import that stopped: only this code writes there

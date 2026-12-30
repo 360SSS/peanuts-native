@@ -170,7 +170,7 @@ public final class PUi {
     }
 
     /**
-     * Details, closed by default: a "Details" text button that opens the technical part of a message (file paths, a tool's last error line, build IDs, the logs'
+     * Details, closed by default: a "详情" text button that opens the technical part of a message (file paths, a tool's last error line, build IDs, the logs'
      * folder) as selectable text with Copy, so the main text stays short and plain and the rest can still be read, copied and sent with a report. set("") hides it all
      */
     public static final class Details extends LinearLayout {

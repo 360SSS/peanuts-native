@@ -22,7 +22,7 @@ import java.util.Set;
  * <li>A game Build still imports from an NSP or XCI has no file to compare: the pack's version must be the one Build will use, the update chosen on the
  *     sheet or else the base ({@link #versionProblem}). Build then makes the .nup and takes the pack.</li>
  * </ul>
- * A refusal says what to do next and ends in "Nothing was changed." (the import writes into a .partial folder beside the pack folder and only renames it
+ * A refusal says what to do next and ends in "没有任何更改。" (the import writes into a .partial folder beside the pack folder and only renames it
  * in once every check passed: PackZip.stage, PackZip.swapIn).
  */
 public final class FirstImport {
@@ -145,16 +145,16 @@ public final class FirstImport {
 
     /** A pack of another game. otherName: the other game's name (null when this app does not know the title) */
     public static String otherTitle(Game g, String otherId, String otherName, Other where) {
-        if (otherName == null) return "That pack is for a game this app version does not include (" + otherId + "), not " + g.name + ".";
+        if (otherName == null) return "That pack is for a game this app version does not include (" + otherId + "），不是 " + g.name + ".";
         String next = where == Other.BUILT ? "Import it on " + otherName + "'s page, on its Storage tab."
                 : where == Other.TO_BUILD ? "Import it from " + otherName + "'s sheet."
                 : "Add " + otherName + "'s game file to your game folder, then import the pack from its sheet.";
-        return "That pack is for " + otherName + ", not " + g.name + ". " + next;
+        return "该包适用于 " + otherName + "，不是 " + g.name + ". " + next;
     }
 
     /** A Prepare job of the game that did not finish: the next Build would go on with it and not use the pack */
     public static String stoppedBuild(Game g, boolean running) {
-        if (running) return g.name + " is being built now. Wait for it to finish.";
+        if (running) return g.name + " 正在构建。请等待它完成。";
         return "A build of " + g.name + " stopped part way, and the next Build would go on with it instead of using the build you picked. "
                 + "Delete its working files first (the folder is under Details), then import the pack.";
     }
@@ -168,7 +168,7 @@ public final class FirstImport {
     public static String running(Game g) { return g.name + " is running: stop it first (its game menu, Stop the game)."; }
 
     /** Another import or export of the game's pack is working */
-    public static String busy(Game g) { return "An export or import of " + g.name + "'s pack is still working."; }
+    public static String busy(Game g) { return "正在导出或导入 " + g.name + "'s pack is still working."; }
 
     /** Not enough free space for the pack and the import's spare room */
     public static String lowSpace(long need, long free) { return "The pack needs " + size(need + SPARE) + " free, and its folder's storage has " + size(free) + "."; }
@@ -206,7 +206,7 @@ public final class FirstImport {
     public static String refusal(String why) {
         String s = why == null || why.trim().isEmpty() ? "The pack could not be read" : why.trim();
         s = s.substring(0, 1).toUpperCase(Locale.ROOT) + s.substring(1);
-        return s + (s.endsWith(".") ? "" : ".") + " Nothing was changed.";
+        return s + (s.endsWith(".") ? "" : ".") + " 未做任何更改。";
     }
 
     /**

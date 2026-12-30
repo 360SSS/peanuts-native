@@ -18,10 +18,10 @@ final class DrsSlider {
     private DrsSlider() {}
 
     private static int pos(int index) { return Prefs.DRS.length - 1 - index; }   // slider position: 0 = the smallest size
-    /** The title with the range appended: "Dynamic resolution: 40% to 100%", "Dynamic resolution: Off (native size)" */
-    static String title(int index) { return "Dynamic resolution: " + Prefs.DRS_NAMES[index] + (index == 0 ? " (native size)" : " to 100%"); }
+    /** The title with the range appended: "动态分辨率：40% 到 100%", "动态分辨率：关闭（原生尺寸）" */
+    static String title(int index) { return "动态分辨率：" + Prefs.DRS_NAMES[index] + (index == 0 ? "（原生尺寸）" : " 到 100%"); }
 
-    /** A dialog with the slider; with dfltLabel non-null a switch of that label first ("Default (Settings: 40%)", "Recommended (50%)"; on: set.accept(null)). done after OK */
+    /** A dialog with the slider; with dfltLabel non-null a switch of that label first ("Default (Settings: 40%)", "推荐（50%）"; on: set.accept(null)). done after OK */
     static void dialog(Context c, String suffix, int index, String dfltLabel, boolean own, Consumer<Integer> set, Runnable done) {
         dev.peanuts.ui.Sheet.Body box = new dev.peanuts.ui.Sheet.Body(c);
         String[] steps = new String[Prefs.DRS.length];   // in the slider's order: the smallest size first

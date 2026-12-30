@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.function.Function;
 
 /**
- * The save folder a player picked for a game (Folders, "Save folder" › Pick…), as a start of the game reads it. Folders keeps the pick under the game card's
+ * The save folder a player picked for a game (Folders, "存档文件夹" › Pick…), as a start of the game reads it. Folders keeps the pick under the game card's
  * title ID (folder_save_<card ID>); a start opens the application's save (GameActivity: a program pack's pack.tsv application row), whose ID differs for a
  * program of a collection: Super Mario Sunshine (010049900F546002) is program 2 of Super Mario 3D All-Stars (010049900F546000). A start that looked the pick up
  * under the application's ID alone found none there and played the default save while Folders showed the picked one. The card's pick wins; one kept under the
@@ -35,6 +35,6 @@ final class SavePick {
     static String sharedNote(List<String> others) {
         int n = others.size();
         String who = n == 0 ? "its other games" : n == 1 ? others.get(0) : String.join(", ", others.subList(0, n - 1)) + " and " + others.get(n - 1);
-        return "\n\nAll games of this collection share one save. This changes it for " + who + " too.";
+        return "\n\n此合集的所有游戏共享一个存档。这会为 " + who + " too.";
     }
 }

@@ -35,8 +35,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * &lt;app files&gt;/last-exit.txt (ExitNotice has its keys): written at the start, "state=stopped" appended on Stop, "state=java" by the uncaught-exception handler
  * installed here, "state=native" by nxlaunch.c's signal handler (NX_EXIT_RECORD), "state=host_exit" when the host returns. The launcher reads it when it comes to the
  * front, and every 2 s while it shows and the record says a game is running (so a game that dies while the launcher shows is noticed at once); once the game's process is
- * gone it adds Android's ApplicationExitInfo for that process and the end of the run's log, and shows "The game stopped unexpectedly" with the cause, Share log and OK,
- * once per exit ("shown=1" is appended). LogDigest reads the end of that log with packer/log_digest.py's rules: the notice adds the likely cause and "What it means"
+ * gone it adds Android's ApplicationExitInfo for that process and the end of the run's log, and shows "游戏意外停止" with the cause, Share log and OK,
+ * once per exit ("shown=1" is appended). LogDigest reads the end of that log with packer/log_digest.py's rules: the notice adds the likely cause and "含义"
  * (the rule's doc) when a rule matched, and Share log sends the digest's text beside the log.
  */
 final class ExitWatch {
@@ -305,8 +305,8 @@ final class ExitWatch {
                             sd.uid = siteUid;
                             sd.titleId = rec.get("title");
                             sd.game = rec.get("name");
-                            sd.kind = "The game closes or crashes";
-                            sd.head = "Game stopped: " + text + "\n";
+                            sd.kind = "游戏会关闭或崩溃";
+                            sd.head = "游戏已停止：" + text + "\n";
                             sd.notes = ExitNotice.noteOf(text);   // the notice's first line, so the site page shows why without the log
                             sd.log = log;
                             sd.logName = log.getName();

@@ -122,10 +122,10 @@ public final class KitWork {
     /** Why it did not work, in the player's words */
     static String words(Throwable e) {
         for (Throwable t = e; t != null; t = t.getCause())
-            if (t instanceof java.net.UnknownHostException || t instanceof java.net.ConnectException || t instanceof java.net.SocketTimeoutException) return "No internet";
+            if (t instanceof java.net.UnknownHostException || t instanceof java.net.ConnectException || t instanceof java.net.SocketTimeoutException) return "无网络连接";
         String m = e.getMessage();
-        if (m != null && m.startsWith("cannot activate ") && !android.os.Environment.isExternalStorageManager()) return "The app may not change the game's folder. Allow file access on Home, then try again";   // Installer.swap
-        return m == null || m.isEmpty() ? "It did not work" : m;
+        if (m != null && m.startsWith("cannot activate ") && !android.os.Environment.isExternalStorageManager()) return "应用可能无法更改游戏文件夹。请在主页允许文件访问，然后重试";   // Installer.swap
+        return m == null || m.isEmpty() ? "没成功" : m;
     }
 
     // ---- Build kits ----

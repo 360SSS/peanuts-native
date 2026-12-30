@@ -12,14 +12,14 @@ import java.util.Map;
  * The areas of a game's page (GamePage), as data: each area's label, icon
  * and line, and for every row upstream's GameSettings and MainActivity.gameTab build, the area, the group and the Peanuts icon it gets. Keyed by the
  * row's title as upstream builds it. A row this table does not know (upstream added one) goes to the area of the heading it was built under, in a
- * group "More", with its own emoji, so nothing is lost after an update. Plain Java, no Android: tests/test_game_page.py runs GameAreasJvmTest on it.
+ * group "更多", with its own emoji, so nothing is lost after an update. Plain Java, no Android: tests/test_game_page.py runs GameAreasJvmTest on it.
  */
 public final class GameAreas {
     private GameAreas() {}
 
     public static final String GRAPHICS = "graphics", MODS = "mods", SAVES = "saves", OPTIONS = "options", CONTROLS = "controls", COMPANION = "companion",
             BUILD = "build", FILES = "files", HELP = "help", ADVANCED = "advanced", AMIIBO = "amiibo", ONLINE = "online";
-    public static final String MORE = "More";
+    public static final String MORE = "更多";
 
     /** One area: its key, its label on its tile and over its page, its Peanuts icon, and the line the bottom screen and a phone's page show under its name */
     public static final class Area {
@@ -29,18 +29,18 @@ public final class GameAreas {
 
     /** The areas in the order of their tiles; Advanced last, as a quieter tile: in the last row's empty places, else across the width */
     public static final List<Area> ALL = Collections.unmodifiableList(Arrays.asList(
-            new Area(GRAPHICS, "Graphics", "picture", "How the game is drawn and how fast it runs. What is not set here follows Settings."),
-            new Area(MODS, "Mods & Cheats", "mods", "Cheats and mods you added from this device. A cheat works at once in the game, a mod from its next start."),
-            new Area(SAVES, "Saves", "saves", "The game's saves: back one up, bring one back, or give it to another user."),
-            new Area(OPTIONS, "Game options", "game", "The game's own switches and its language. Most apply from the next start."),
-            new Area(CONTROLS, "Controls", "controller", "Rumble, buttons and motion for this game. What is not set here follows Settings."),
-            new Area(AMIIBO, "amiibo", "amiibo", "Your amiibo and every one this game uses: what each does here, the game's data on it, and Import."),
-            new Area(COMPANION, "Companion", "companion", "The second screen's page made for this game, and what that screen shows while it runs."),
-            new Area(BUILD, "Build", "build", "Makes the game from your files: the base, its update and DLC, where it goes and how long it takes."),
-            new Area(FILES, "Files", "storage", "The game's files, its pack, its folders and its shortcut."),
-            new Area(HELP, "Help", "info", "Your play time, the newest log for a bug report, and the game's details."),
-            new Area(ONLINE, "Peanuts Online", "peanuts_online", "Everything about playing this game over the internet: online play with Nextendo, who plays, and why it may be off."),   // Peanuts Online, for a game Nextendo knows (dev.peanuts.online.OnlineArea); its tile sits beside Peanuts Local's
-            new Area(ADVANCED, "Advanced", "settings", "For testing and troubleshooting. Each switch starts at Auto.")));
+            new Area(GRAPHICS, "图像", "picture", "调整画面和运行速度。未单独指定的选项使用全局设置。"),
+            new Area(MODS, "模组与金手指", "mods", "管理本机添加的模组与金手指。金手指立即生效，模组在下次启动时生效。"),
+            new Area(SAVES, "存档", "saves", "游戏的存档：备份一个、恢复一个，或给另一个用户。"),
+            new Area(OPTIONS, "游戏选项", "game", "游戏自身的开关及其语言。大多从下次启动起生效。"),
+            new Area(CONTROLS, "操控", "controller", "设置此游戏的振动、按键和体感。未单独指定的选项使用全局设置。"),
+            new Area(AMIIBO, "amiibo", "amiibo", "你的 amiibo 以及此游戏使用的每一个 amiibo：各自在此的作用、上面保存的游戏数据，以及导入。"),
+            new Area(COMPANION, "副屏界面", "companion", "为该游戏制作的第二屏页面，以及游戏运行时该屏幕显示什么。"),
+            new Area(BUILD, "构建", "build", "查看游戏本体、更新和 DLC 的构建位置与进度。"),
+            new Area(FILES, "文件", "storage", "游戏的文件、其包、文件夹和快捷方式。"),
+            new Area(HELP, "帮助", "info", "你的游玩时长、用于错误报告的最新日志，以及游戏详情。"),
+            new Area(ONLINE, "Peanuts 在线联机", "peanuts_online", "查看 Nextendo 在线联机、玩家和连接状态。"),   // Peanuts Online, for a game Nextendo knows (dev.peanuts.online.OnlineArea); its tile sits beside Peanuts Local's
+            new Area(ADVANCED, "高级设置", "settings", "用于测试和排查问题。所有开关默认为自动。")));
 
     public static Area area(String key) {
         for (Area a : ALL) if (a.key.equals(key)) return a;
@@ -72,29 +72,29 @@ public final class GameAreas {
     }
 
     static {
-        group(GRAPHICS, "Driver", "GPU driver", "driver");
-        group(GRAPHICS, "Picture", "Resolution", "resolution", "Window", "window", "3D scene", "scene", "Console mode", "docked", "Resolution scale", "scale", "Upscaler", "upscale", "Motion clarity", "clarity", "Sharpness", "contrast",
-                "Temporal sharpness", "contrast", "FSR sharpness", "contrast", "Display", "display", "Aspect ratio", "aspect");
-        group(GRAPHICS, "Speed", "Frame rate cap", "gauge", "Hold 60 fps", "lock", "Full game speed", "fast-forward", "Dynamic resolution", "dynamic", "Frame generation", "frame-gen");
-        group(OPTIONS, "Game options", "Switch 2 Edition", "cartridge", "Full vegetation", "leaf", "Hidden layers off", "layers", "Cheats", "mods",
-                "Cheat files", "folder", "Link Play", "link", "Game language", "language", "amiibo", "amiibo");
-        group(CONTROLS, "Controls", "Rumble", "rumble", "Button mapping", "buttons", "On-screen controller", "touch-controls", "Controller layout", "layers", "Motion sensitivity", "aim");
-        group(COMPANION, "Companion", "Companion", "companion", "Show the companion", "tv-companion");
-        group(SAVES, "Saves", "Back up saves", "save-up", "Restore saves", "history", "Import save", "save-down", "Copy to another user", "users",
-                "Delete save data", "trash");
-        group(BUILD, "Prepare", "Prepare again", "prism", "Preparing", "hourglass");
-        group(FILES, "Pack", "Export pack…", "pack-out", "Import pack…", "pack-in");
-        group(FILES, "On this device", "Folders", "folder", "Add to home screen", "shortcut");
-        group(HELP, "Help", "Played", "clock", "Try again", "update", "Share log…", "share", "Share log", "share", "Share build log", "log-build", "Report how it runs…", "check");
-        group(ADVANCED, "Advanced", "GPU timing", "timing", "Instanced draws", "copies", "Classic render passes", "passes", "Background pipelines", "pipeline",
-                "RAM saver", "memory", "Use fast cores", "cores", "Pause on return", "pause", "Advanced switches", "search", "Extra environment", "terminal");
+        group(GRAPHICS, "驱动", "GPU 驱动", "driver");
+        group(GRAPHICS, "画面", "分辨率", "resolution", "窗口", "window", "3D 场景", "scene", "主机模式", "docked", "分辨率缩放", "scale", "升频器", "upscale", "运动清晰度", "clarity", "锐度", "contrast",
+                "时域锐度", "contrast", "FSR 锐度", "contrast", "显示", "display", "宽高比", "aspect");
+        group(GRAPHICS, "性能", "帧率上限", "gauge", "锁定 60 fps", "lock", "完整游戏速度", "fast-forward", "动态分辨率", "dynamic", "帧生成", "frame-gen");
+        group(OPTIONS, "游戏选项", "Switch 2 版", "cartridge", "完整植被", "leaf", "隐藏图层关闭", "layers", "金手指", "mods",
+                "金手指文件", "folder", "联机游玩", "link", "游戏语言", "language", "amiibo", "amiibo");
+        group(CONTROLS, "操控", "振动", "rumble", "按键映射", "buttons", "屏幕控制器", "touch-controls", "控制器布局", "layers", "体感灵敏度", "aim");
+        group(COMPANION, "副屏界面", "副屏界面", "companion", "显示伴侣界面", "tv-companion");
+        group(SAVES, "存档", "备份存档", "save-up", "恢复存档", "history", "导入存档", "save-down", "复制到另一用户", "users",
+                "删除存档数据", "trash");
+        group(BUILD, "准备", "重新准备", "prism", "正在准备", "hourglass");
+        group(FILES, "Pack", "导出包…", "pack-out", "导入构建包…", "pack-in");
+        group(FILES, "在此设备上", "文件夹", "folder", "添加到主屏幕", "shortcut");
+        group(HELP, "帮助", "游玩时长", "clock", "重试", "update", "分享日志…", "share", "分享日志", "share", "分享构建日志", "log-build", "报告运行情况…", "check");
+        group(ADVANCED, "高级设置", "GPU 计时", "timing", "实例化绘制", "copies", "经典渲染通道", "passes", "后台管线", "pipeline",
+                "RAM 节省", "memory", "使用高性能核心", "cores", "返回时暂停", "pause", "高级开关", "search", "额外环境变量", "terminal");
     }
 
     /** The headings upstream builds its rows under (its sections and the Saves and Storage tabs' labels), to the area a row it adds later goes to */
     private static final Map<String, String> HEADINGS = new HashMap<>();
     static {
         for (String h : new String[] {"picture", "speed"}) HEADINGS.put(h, GRAPHICS);
-        for (String h : new String[] {"game options", "mods & cheats", "mods"}) HEADINGS.put(h, OPTIONS);
+        for (String h : new String[] {"game options", "模组与作弊", "mods"}) HEADINGS.put(h, OPTIONS);
         HEADINGS.put("controls", CONTROLS);
         HEADINGS.put("companion", COMPANION);
         HEADINGS.put("advanced", ADVANCED);
@@ -120,7 +120,7 @@ public final class GameAreas {
         String area = heading == null ? null : HEADINGS.get(heading.trim().toLowerCase(Locale.ROOT));
         if (area == null) area = OPTIONS;
         String icon = emoji == null ? null : OPTION_EMOJI.get(emoji.trim());
-        if (area.equals(OPTIONS) && icon != null) return new Place(OPTIONS, "Game options", icon, 2);   // a profile's own switch: after Full vegetation and Hidden layers off, as upstream has it
+        if (area.equals(OPTIONS) && icon != null) return new Place(OPTIONS, "游戏选项", icon, 2);   // a profile's own switch: after Full vegetation and Hidden layers off, as upstream has it
         return new Place(area, MORE, null, 1000);
     }
 
@@ -137,7 +137,7 @@ public final class GameAreas {
      * with a switch has "on" and "off". The table's icon stays when the value says something else
      */
     static final String[][] BY_VALUE = {
-            {"Console mode", "Docked", "docked", "Handheld", "console"}};
+            {"主机模式", "底座模式", "docked", "掌机", "console"}};
 
     /** The icon of a row as it is set now: by its value or its switch where the row's icon follows them, else the table's (null: keep the emoji) */
     public static String icon(Place p, String title, CharSequence value, Boolean on) {

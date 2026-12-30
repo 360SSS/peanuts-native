@@ -250,15 +250,15 @@ public final class UpdatePage extends Activity {
         return c;
     }
 
-    /** An offered version as the screens say it: the release, and "Patch" beside it when it differs from this app only in the hotfix number */
+    /** An offered version as the screens say it: the release, and "补丁" beside it when it differs from this app only in the hotfix number */
     static String offered(String v) {
         String s = dev.peanuts.update.Shown.version(v);
-        return dev.peanuts.update.Shown.patch(v, BuildConfig.VERSION_NAME) ? PUi.joined(s, "Patch").toString() : s;
+        return dev.peanuts.update.Shown.patch(v, BuildConfig.VERSION_NAME) ? PUi.joined(s, "补丁").toString() : s;
     }
 
     private static String version(Offer o) { return offered(o.version) + (o.beta ? " (beta)" : ""); }
 
-    private static String have() { return "You have " + dev.peanuts.update.Shown.version(BuildConfig.VERSION_NAME) + (Updates.runningBeta() ? ", a beta." : "."); }
+    private static String have() { return "你有 " + dev.peanuts.update.Shown.version(BuildConfig.VERSION_NAME) + (Updates.runningBeta() ? "，测试版。" : "."); }
 
     /** Nothing newer: the version that runs, and with a beta, where its next update comes from */
     private String newest() {

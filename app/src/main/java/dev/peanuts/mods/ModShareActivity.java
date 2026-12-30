@@ -28,7 +28,7 @@ import java.util.List;
 import dev.peanuts.ui.PUi;
 
 /**
- * Add mod: a mod's zip another app hands over, by "Open with" (VIEW) or Share (SEND), as the alias "Add mod" in the manifest. It finds the game the mod
+ * Add mod: a mod's zip another app hands over, by "Open with" (VIEW) or Share (SEND), as the alias "添加模组" in the manifest. It finds the game the mod
  * is for (ModShare.games: a mod the mod kit list knows by its files, else a game's title ID folder in the zip), else asks which of the built games, then installs
  * it as Install mod… does (ModsSection.installShared: the same import, kit question, build with mods and end). A RAR or a 7z, or a file that is not a zip, is
  * refused with what to do; nothing is added then. The file is read where it lies; one only another app can read is copied into the cache first

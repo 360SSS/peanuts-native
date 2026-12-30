@@ -304,7 +304,7 @@ public final class ThemePage extends Activity {
             PUi.add(card, PUi.small(c, state), 8);
             PUi.add(card, PUi.button(c, CustomTheme.picture(c) != null ? ui(ThemePage.this, R.string.home_choose_another_picture) : ui(ThemePage.this, R.string.home_choose_a_picture), PUi.Kind.TONAL, v -> choosePicture()), 10, PUi.wrap());
             if (CustomTheme.picture(c) != null) {
-                PUi.Setting both = new PUi.Setting(c, "", "Over both screens", null);
+                PUi.Setting both = new PUi.Setting(c, "", "覆盖双屏", null);
                 both.toggle(c, CustomTheme.both(c), (b, on) -> {
                     CustomTheme.both(c, on);
                     both.value(on ? ui(ThemePage.this, R.string.home_one_picture_its_top_above_and) : ui(ThemePage.this, R.string.home_the_whole_picture_on_each_screen));

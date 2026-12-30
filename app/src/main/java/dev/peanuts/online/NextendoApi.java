@@ -26,7 +26,7 @@ final class NextendoApi {
     /** No call went out: Nextendo's Retry-After still runs */
     static final class Waiting extends IOException {
         private static final long serialVersionUID = 1L;
-        Waiting() { super("Nextendo asked to wait"); }
+        Waiting() { super("Nextendo 要求等待"); }
     }
 
     /** An answer: the HTTP status and the body when it is a JSON object (null otherwise) */
@@ -93,7 +93,7 @@ final class NextendoApi {
             h.setUseCaches(false);
             h.setRequestMethod(method);
             h.setRequestProperty("X-Nextendo-Client-Id", clientId);
-            h.setRequestProperty("Accept", "application/json");
+            h.setRequestProperty("接受", "application/json");
             if (bearer != null) h.setRequestProperty("Authorization", "Bearer " + bearer);
             String body = form != null ? form : json != null ? json : "POST".equals(method) || "PUT".equals(method) ? "" : null;
             if (body != null) {

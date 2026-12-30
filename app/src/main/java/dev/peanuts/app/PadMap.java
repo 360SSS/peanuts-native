@@ -23,7 +23,7 @@ final class PadMap {
     static final String[] SWITCH = {"A", "B", "X", "Y", "LS", "RS", "L", "R", "ZL", "ZR", "PLUS", "MINUS", "LEFT", "UP", "RIGHT", "DOWN"};
     /** The order the editor lists them in, and their names there */
     static final int[] EDIT_ORDER = {0, 1, 2, 3, 6, 7, 8, 9, 4, 5, 10, 11, 13, 15, 12, 14};
-    static final String[] SWITCH_NAMES = {"A", "B", "X", "Y", "L stick click", "R stick click", "L", "R", "ZL", "ZR", "+", "−", "D-pad left", "D-pad up", "D-pad right", "D-pad down"};
+    static final String[] SWITCH_NAMES = {"A", "B", "X", "Y", "L 摇杆按下", "右摇杆按下", "L", "R", "ZL", "ZR", "+", "−", "方向键左", "方向键上", "方向键右", "十字键下"};
 
     /** The host's default by position (labelled 0) for the standard sources: Android's bottom / right / left / top are the Switch's B / A / Y / X */
     private static final int[] BY_POSITION = {1, 0, 3, 2, 6, 7, 8, 9, 4, 5, 10, 11, 13, 15, 12, 14, NONE, NONE};
@@ -31,7 +31,7 @@ final class PadMap {
     final int[] target = new int[SOURCES.length];
     final boolean[] set = new boolean[SOURCES.length];
 
-    /** The default the host applies without a map: by position, or with labelled 2 (Xbox button label swap's "swap buttons A/B") A and B by label */
+    /** The default the host applies without a map: by position, or with labelled 2 (Xbox button label swap's "交换 A/B 按钮") A and B by label */
     static PadMap defaults(int labelled) {
         PadMap m = new PadMap();
         for (int i = 0; i < SOURCES.length; i++) m.target[i] = BY_POSITION[i];
@@ -99,10 +99,10 @@ final class PadMap {
     /** A source as the editor names it: Android's name with BUTTON_ dropped ("A", "L1", "DPAD_UP") */
     static String label(int src) { String n = SOURCES[src]; return n.startsWith("BUTTON_") ? n.substring(7) : n; }
 
-    /** A game's Button mapping row: its own mapping's summary, or for a game without one Settings' mapping named as such ("As in Settings: no buttons moved"), so the row never reads "Default · Default" */
+    /** A game's Button mapping row: its own mapping's summary, or for a game without one Settings' mapping named as such ("与设置中相同：没有移动按钮"), so the row never reads "默认 · 默认" */
     static String gameLabel(boolean own, String spec) {
         String s = summary(spec);
-        return own ? s : "As in Settings: " + (s.equals("Default") ? "no buttons moved" : s);
+        return own ? s : "如设置中所示：" + (s.equals("默认") ? "no buttons moved" : s);
     }
 
     /** How many buttons a spec moves from the default */
@@ -115,8 +115,8 @@ final class PadMap {
 
     /** A spec as the settings row shows it */
     static String summary(String spec) {
-        if (spec == null || spec.isEmpty()) return "Default";
+        if (spec == null || spec.isEmpty()) return "默认";
         int changed = moved(spec);
-        return changed == 0 ? "Custom (as the default)" : "Custom (" + changed + " button" + (changed == 1 ? "" : "s") + " moved)";
+        return changed == 0 ? "自定义（作为默认）" : "自定义 (" + changed + " button" + (changed == 1 ? "" : "s") + " moved)";
     }
 }

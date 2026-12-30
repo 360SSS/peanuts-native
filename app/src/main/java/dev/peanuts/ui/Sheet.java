@@ -246,7 +246,7 @@ public class Sheet extends AlertDialog.Builder {
             Drawable d = c.getDrawable(R.drawable.ic_close);
             if (d != null) { d = d.mutate(); d.setTint(attr(c, android.R.attr.textColorSecondary)); x.setImageDrawable(d); }
             x.setScaleType(ImageView.ScaleType.CENTER);
-            x.setContentDescription("Close");
+            x.setContentDescription("关闭");
             x.setOnClickListener(v -> { if (made != null) made.cancel(); });
             x.setFocusable(false);
             LinearLayout.LayoutParams xl = new LinearLayout.LayoutParams(dp(c, 44), dp(c, 44));
@@ -256,7 +256,7 @@ public class Sheet extends AlertDialog.Builder {
         return row;
     }
 
-    /** The icon of the row in Settings this title names ("CRT filter", "Dynamic resolution: 40% to 100%"), null for none */
+    /** The icon of the row in Settings this title names ("CRT 滤镜", "动态分辨率：40% 到 100%"), null for none */
     static String rowIcon(CharSequence title) {
         String s = String.valueOf(title);
         for (String end : new String[] {null, ": "}) {   // the name alone, or before its value

@@ -131,8 +131,8 @@ final class GameCopy {
 
     private static String progress(String name, long copied, long total, String rel) {
         int pct = total > 0 ? (int) (copied * 100 / total) : 0;
-        return "Copying " + name + ": " + CopyPlan.gib(copied) + " of " + CopyPlan.gib(total) + " GiB (" + pct + " %)\n" + rel
-                + "\n\nKeep the app open. The copy goes to the app's own storage, so it needs no All files access.";
+        return "Copying " + name + ": " + CopyPlan.gib(copied) + " of " + CopyPlan.gib(total) + " GiB（" + pct + " %)\n" + rel
+                + "\n\n请保持应用打开。副本将存入应用自身的存储空间，因此无需“所有文件访问权限”。";
     }
 
     /** The tree's files below doc, with their paths relative to the tree's root */

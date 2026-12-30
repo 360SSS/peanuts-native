@@ -9,7 +9,7 @@ import java.nio.file.StandardCopyOption;
 import java.util.List;
 
 /**
- * Play-time wiring for {@link ModStore} (DESIGN-MODS.md "Launch hook"/"Cheats"): called from {@code GameActivity.start()}'s env assembly, once per
+ * Play-time wiring for {@link ModStore} (DESIGN-MODS.md "Launch hook"/"金手指"): called from {@code GameActivity.start()}'s env assembly, once per
  * launch, to turn the enabled mods into the two env lines the host already understands — no new host mechanism, both already exist and are tested
  * (engine/host/tests/t_fs.c "base + overlay" for the overlay; engine/host/hle_cheats.c's own build-ID scan for cheats):
  * <ul>
@@ -23,7 +23,7 @@ import java.util.List;
  *     enabled mod's file winning a same-named collision.</li>
  * </ul>
  * Only "files"-kind content (romfs, cheats) is ever wired here. A "code" mod's exefs/exefs_patches never reach the normal build's process at
- * all — {@link ModStore#needsBuild} is what the Mods section (dev.peanuts.settings.ModsSection) reads to offer "Build with mods" instead of pretending the code ran.
+ * all — {@link ModStore#needsBuild} is what the Mods section (dev.peanuts.settings.ModsSection) reads to offer "构建含模组的版本" instead of pretending the code ran.
  */
 public final class ModRuntime {
     private ModRuntime() {}

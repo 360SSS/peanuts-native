@@ -163,7 +163,7 @@ final class Status {
                 m.put("listed", r.listed);
                 m.put("game", r.game);
                 m.put("pack", r.pack);
-                String kitMark = dev.peanuts.build.Kits.mark(c, r.titleId, r.pack == null ? null : new File(r.pack));   // "Unsigned kit", "Needs a signed kit", or none
+                String kitMark = dev.peanuts.build.Kits.mark(c, r.titleId, r.pack == null ? null : new File(r.pack));   // "未签名的套件", "Needs a signed kit", or none
                 m.put("build_kit", !dev.peanuts.build.Kits.remote() ? "bundled" : kitMark == null ? "signed" : kitMark.equals(dev.peanuts.build.Kits.MARK) ? "unsigned" : "needs_signed");
                 String[] save = r.game == null ? null : dev.peanuts.app.GamePagePort.saveFolder(c, r.titleId, r.game);   // where the next start keeps its save
                 m.put("save", save == null ? null : save[0]);

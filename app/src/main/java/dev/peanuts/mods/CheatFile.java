@@ -38,7 +38,7 @@ public final class CheatFile {
 
     /** What a cheat does, from its opcodes. label: the chip's word */
     public enum Kind {
-        CODE("Code"), DATA("Data"), VALUE("Value"), UNSUPPORTED("Not supported");
+        CODE("代码"), DATA("Data"), VALUE("Value"), UNSUPPORTED("Not supported");
         public final String label;
         Kind(String label) { this.label = label; }
     }
@@ -402,7 +402,7 @@ public final class CheatFile {
     }
 
     /** The buttons of a key mask, the player's names in the NpadButton order (dm_input.h DM_BTN_*): "ZL", "Up + RS" */
-    static final String[] BUTTONS = {"A", "B", "X", "Y", "L stick", "R stick", "L", "R", "ZL", "ZR", "Plus", "Minus", "Left", "Up", "Right", "Down",
+    static final String[] BUTTONS = {"A", "B", "X", "Y", "L stick", "R stick", "L", "R", "ZL", "ZR", "Plus 键", "Minus键", "剩余", "上移", "右侧", "下移",
             "L stick left", "L stick up", "L stick right", "L stick down", "R stick left", "R stick up", "R stick right", "R stick down", "SL", "SR", "SL", "SR"};
 
     static String buttons(long mask) {

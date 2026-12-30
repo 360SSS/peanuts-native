@@ -82,14 +82,14 @@ final class Up {
 
     /** Opens a game's page (GameSettings.open: a tap on its tile), then its tab when one is named; the tabs a game without a profile has are Saves and Storage */
     static void openGame(Activity main, Object game, String tab) throws ReflectiveOperationException {
-        call(k("GameSettings"), null, "open", new Class<?>[] {k("MainActivity"), k("Game")}, main, game);
+        call(k("GameSettings"), null, "open", new Class<?>[] {k("MainActivity"), k("游戏")}, main, game);
         if (tab == null || tab.equals(tab())) return;
         set(k("GameSettings"), null, "tab", tab);
         call(k("MainActivity"), main, "gameSettingsTop", new Class<?>[0]);
     }
 
     /** MainActivity.launch: Home's Play, with its checks and dialogs */
-    static void launch(Activity main, Object game) throws ReflectiveOperationException { call(k("MainActivity"), main, "launch", new Class<?>[] {k("Game")}, game); }
+    static void launch(Activity main, Object game) throws ReflectiveOperationException { call(k("MainActivity"), main, "launch", new Class<?>[] {k("游戏")}, game); }
 
     /** MainActivity.needAccess(file): true when All files access is missing for it (the launcher then shows its prompt) */
     static boolean needAccess(Activity main, File f) throws ReflectiveOperationException {
@@ -110,7 +110,7 @@ final class Up {
 
     static List<Game> games(Context c) throws ReflectiveOperationException {
         List<Game> out = new ArrayList<>();
-        for (Object g : (List<?>) call(k("Game"), null, "load", new Class<?>[] {Context.class}, c)) out.add(new Game(g));
+        for (Object g : (List<?>) call(k("游戏"), null, "load", new Class<?>[] {Context.class}, c)) out.add(new Game(g));
         return out;
     }
 
@@ -121,7 +121,7 @@ final class Up {
         return hit;
     }
 
-    static boolean hasProfile(String titleId) throws ReflectiveOperationException { return call(k("Profile"), null, "of", new Class<?>[] {String.class}, titleId) != null; }
+    static boolean hasProfile(String titleId) throws ReflectiveOperationException { return call(k("个人资料"), null, "of", new Class<?>[] {String.class}, titleId) != null; }
 
     /** Pack.isDump: a game Prepare can work from */
     static boolean isDump(File game) throws ReflectiveOperationException { return Boolean.TRUE.equals(call(k("Pack"), null, "isDump", new Class<?>[] {File.class}, game)); }
@@ -308,7 +308,7 @@ final class Up {
     }
 
     static boolean fillUntested(String titleId) throws ReflectiveOperationException {
-        Object p = call(k("Profile"), null, "of", new Class<?>[] {String.class}, titleId);
+        Object p = call(k("个人资料"), null, "of", new Class<?>[] {String.class}, titleId);
         return p != null && Boolean.TRUE.equals(get(p, "aspectUntested"));
     }
 
@@ -332,7 +332,7 @@ final class Up {
             case "menu_layout": return Settings.MENU_LAYOUTS.get(dev.peanuts.PeanutsPrefs.menuLayout(c));   // the newer of the launcher's pick and the menu's own Layout
             case "display": {
                 String l = str(call(k("GameSettings"), null, "displayLabel", new Class<?>[] {Context.class, String.class}, c, titleId));
-                return l.startsWith("Fill") ? "fill" : l.startsWith("Stretch") ? "stretch" : "fit";
+                return l.startsWith("填满") ? "fill" : l.startsWith("拉伸") ? "stretch" : "fit";
             }
             default: return null;
         }

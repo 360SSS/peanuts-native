@@ -64,12 +64,12 @@ final class Upstream {
     /** Profile.missing's sentence for a game this APK has no profile for (null when it has one) */
     static String profileMissing(String titleId, String name) {
         try {
-            Method m = Class.forName(P + "Profile").getDeclaredMethod("missing", String.class, String.class);
+            Method m = Class.forName(P + "个人资料").getDeclaredMethod("missing", String.class, String.class);
             m.setAccessible(true);
             Object o = m.invoke(null, titleId, name);
             return o == null ? null : o.toString();
         } catch (Throwable t) {
-            return hasProfile(titleId) ? null : "This app version does not include " + name + ". Install an app version that includes it.";
+            return hasProfile(titleId) ? null : "此应用版本不包含 " + name + "。请安装包含它的应用版本。";
         }
     }
 
@@ -78,7 +78,7 @@ final class Upstream {
     /** The profile's shader count (Profile.shaderTotal: what a build makes), 0 when this app has no profile for the game or it does not say */
     static int shaderTotal(String titleId) {
         try {
-            Method m = Class.forName(P + "Profile").getDeclaredMethod("of", String.class);
+            Method m = Class.forName(P + "个人资料").getDeclaredMethod("of", String.class);
             m.setAccessible(true);
             Object p = m.invoke(null, titleId);
             if (p == null) return 0;
@@ -163,7 +163,7 @@ final class Upstream {
     /** A scanned game that is ready (a dump or .nup with its pack) into upstream's list (Game.put), so Home shows it as one of Banana's own cards; false when it could not be added */
     static boolean addToList(Context c, File game, File pack, String titleId, String name) {
         try {
-            Class<?> k = Class.forName(P + "Game");
+            Class<?> k = Class.forName(P + "游戏");
             java.lang.reflect.Constructor<?> ctor = k.getDeclaredConstructor(String.class, String.class, String.class, String.class);
             ctor.setAccessible(true);
             Object g = ctor.newInstance(titleId, name, game.getPath(), pack.getPath());
@@ -180,7 +180,7 @@ final class Upstream {
     static List<Entry> list(Context c) {
         List<Entry> out = new ArrayList<>();
         try {
-            Class<?> game = Class.forName(P + "Game");
+            Class<?> game = Class.forName(P + "游戏");
             Method load = game.getDeclaredMethod("load", Context.class); load.setAccessible(true);
             Field titleId = field(game, "titleId"), name = field(game, "name"), gameDir = field(game, "gameDir"), packDir = field(game, "packDir");
             for (Object g : (List<?>) load.invoke(null, c))
@@ -193,7 +193,7 @@ final class Upstream {
     static List<Entry> games(Context c) {
         List<Entry> out = new ArrayList<>();
         try {
-            Class<?> game = Class.forName(P + "Game");
+            Class<?> game = Class.forName(P + "游戏");
             Method load = game.getDeclaredMethod("load", Context.class); load.setAccessible(true);
             Method ready = game.getDeclaredMethod("ready", game); ready.setAccessible(true);
             Field titleId = field(game, "titleId"), name = field(game, "name"), gameDir = field(game, "gameDir"), packDir = field(game, "packDir");
@@ -208,7 +208,7 @@ final class Upstream {
     /** Banana's Play for a listed game (MainActivity.launch(Game): the pack search, the save and shader checks, its dialogs); false when it could not be called */
     static boolean launch(android.app.Activity a, Object g) {
         try {
-            Method m = Class.forName(P + "MainActivity").getDeclaredMethod("launch", Class.forName(P + "Game"));
+            Method m = Class.forName(P + "MainActivity").getDeclaredMethod("launch", Class.forName(P + "游戏"));
             m.setAccessible(true);
             m.invoke(a, g);
             return true;

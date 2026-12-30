@@ -171,7 +171,7 @@ final class ReleasePage {
     /** A sample body for trying the page (test builds only: adb --ez release_page_sample true, MainActivity.fromIntent): headings, a list, two pictures */
     static UpdateCheck.Update sample(Activity a) {
         String body = "## What's new in the sample\n\nA page for the notes, with **bold**, *italic*, `code` and a [link](https://example.org/).\n\n"
-                + "### Highlights\n\n- A full page in place of the small dialog\n- Pictures from the notes, below their text\n  - loaded on their own, never blocking Update\n"
+                + "### 亮点\n\n- 用整页取代小对话框\n- 说明中的图片显示在其文字下方\n  - 独立加载，绝不阻塞更新\n"
                 + "- A bar with Later and Update that stays in reach\n\n![The first picture](https://raw.githubusercontent.com/github/explore/main/topics/android/android.png)\n\n"
                 + "1. A numbered item\n2) Another one that is long enough to wrap onto a second line so that the page shows how a wrapped item looks under its number\n\n"
                 + "<img src=\"https://raw.githubusercontent.com/github/explore/main/topics/java/java.png\" alt=\"The second picture (HTML)\">\n\n"

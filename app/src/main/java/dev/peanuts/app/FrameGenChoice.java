@@ -23,10 +23,10 @@ final class FrameGenChoice {
     static int[] offered(boolean zerofgBuilt) { return zerofgBuilt ? new int[]{OFF, ZEROFG, LSFG} : new int[]{OFF, LSFG}; }
 
     /** The short name (Settings' row, the overlay) */
-    static String name(int v) { return v == ZEROFG ? "ZeroFG" : v == LSFG ? "LSFG" : "Off"; }
+    static String name(int v) { return v == ZEROFG ? "ZeroFG" : v == LSFG ? "LSFG" : "关闭"; }
 
     /** The words in a list of choices */
-    static String label(int v) { return v == ZEROFG ? "ZeroFG (built in)" : v == LSFG ? "LSFG (needs your Lossless.dll)" : "Off"; }
+    static String label(int v) { return v == ZEROFG ? "ZeroFG（内置）" : v == LSFG ? "LSFG（需要你自己的 Lossless.dll）" : "关闭"; }
 
     static String[] labels(boolean zerofgBuilt) {
         int[] o = offered(zerofgBuilt);
@@ -54,10 +54,10 @@ final class FrameGenChoice {
     /** A host's answer to Native.frameGenBackend ("lsfg", "zerofg", "") as a name; null for none */
     static String running(String backend) { return "zerofg".equals(backend) ? "ZeroFG" : "lsfg".equals(backend) ? "LSFG" : null; }
 
-    /** The stats page's pill (GameControls.Host.frameGen): "FG off"; else the generator the host runs ("ZeroFG", "LSFG"; "FG" when it names none) with the target or
+    /** The stats page's pill (GameControls.Host.frameGen): "插帧已关闭"; else the generator the host runs ("ZeroFG", "LSFG"; "FG" when it names none) with the target or
      *  the multiplier: "ZeroFG 2×", "LSFG 60", "FG 3×" */
     static String pill(boolean on, String running, int target, int multiplier) {
-        if (!on) return "FG off";
+        if (!on) return "插帧已关闭";
         String n = running(running);
         return (n != null ? n : "FG") + " " + (target > 0 ? String.valueOf(target) : multiplier + "×");
     }

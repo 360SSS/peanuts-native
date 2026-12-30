@@ -59,13 +59,13 @@ final class Nsp {
         Refused(String plain, String detail, Throwable cause) { super(detail, cause); this.plain = plain; }
     }
 
-    static final String ENCRYPTED = "This NSP is encrypted. The app reads only the plain NSPs that NSP Box writes (it has no keys and needs none). "
-            + "Make the NSP with NSP Box, or use a .nup or a dump folder.";
-    static final String NOT_NSP = "This file is not an NSP (it has no NSP header), although its name ends in .nsp. It may be another kind of file, or a download that did not finish.";
-    static final String CUT_OFF = "This NSP is incomplete or damaged (the file ends too early or its tables are wrong). Copy or download it again, and check the file's size.";
-    static final String DLC_ONLY = "This NSP holds only DLC, no game. Add the game's own NSP (or .nup); the DLC is found beside it when they are in the same folder.";
-    static final String NOT_PACKAGE = "This is not an NSP Box package: it has no content metadata. Only the plain NSPs that NSP Box writes are read.";
-    static final String PATCH = "This NSP is an update patch, not a complete game. NSP Box's game NSPs are complete (the update is already in them): use one of those.";
+    static final String ENCRYPTED = "此 NSP 已加密。本应用只读取 NSP Box 写出的明文 NSP（它没有密钥，也不需要密钥）。 "
+            + "用 NSP Box 制作 NSP，或使用 .nup 或转储文件夹。";
+    static final String NOT_NSP = "此文件不是 NSP（它没有 NSP 头），尽管其名称以 .nsp 结尾。它可能是另一种文件，或未完成的下载。";
+    static final String CUT_OFF = "此 NSP 不完整或已损坏（文件过早结束或其表有误）。重新复制或下载它，并检查文件大小。";
+    static final String DLC_ONLY = "此 NSP 仅包含 DLC，没有游戏。请添加游戏自身的 NSP（或 .nup）；当 DLC 与它在同一文件夹时会被找到。";
+    static final String NOT_PACKAGE = "这不是 NSP Box 包：它没有内容元数据。仅读取 NSP Box 写出的普通 NSP。";
+    static final String PATCH = "此 NSP 是更新补丁，不是完整游戏。NSP Box 的游戏 NSP 是完整的（更新已包含在内）：请使用其中一个。";
 
     private static byte[] rd(Nup.Source r, long off, long n, String what) throws IOException {
         need(off >= 0 && n >= 0 && off <= r.size && n <= r.size - off && n < Integer.MAX_VALUE - 16, what + ": a read outside the file");
@@ -103,7 +103,7 @@ final class Nsp {
 
     /** Content type, program ID and the PFS0 / RomFS sections of an NCA; refuses what is not plaintext */
     private static List<Sec> nca(Nup.Source r, Ent n, long[] idType) throws IOException {
-        need(n.size >= 0xC00, n.name + ": shorter than an NCA header");
+        need(n.size >= 0xC00, n.name + "：短于 NCA 头");
         byte[] h = rd(r, n.off, 0xC00, n.name);
         if (!(h[0x200] == 'N' && h[0x201] == 'C' && h[0x202] == 'A' && h[0x203] == '3'))
             throw new Refused(ENCRYPTED, n.name + ": no plain NCA3 header (an encrypted, retail NCA: only plaintext NSPs are read, with no keys)");
@@ -113,7 +113,7 @@ final class Nsp {
         for (int i = 0; i < 4; i++) {
             long st = u32(h, 0x240 + 16 * i), en = u32(h, 0x244 + 16 * i);
             if (st == 0 && en == 0) continue;
-            need(st >= 6 && en > st && en * 512 <= n.size, n.name + ": section " + i + " is outside the NCA");
+            need(st >= 6 && en > st && en * 512 <= n.size, n.name + ": section " + i + " 在 NCA 之外");
             int fh = 0x400 + 0x200 * i, fs = h[fh + 2] & 0xff, ht = h[fh + 3] & 0xff, enc = h[fh + 4] & 0xff;
             long span = (en - st) * 512, base = n.off + st * 512;
             if (enc != 1) throw new Refused(ENCRYPTED, n.name + ": section " + i + " is encrypted (type " + enc + ")");
@@ -125,7 +125,7 @@ final class Nsp {
             } else if (ht == 3 && fs == 0) {   // RomFS, IVFC: the data level is the last
                 need(h[fh + 8] == 'I' && h[fh + 9] == 'V' && h[fh + 10] == 'F' && h[fh + 11] == 'C', n.name + ": section " + i + ": no IVFC header");
                 long lv = u32(h, fh + 0x14);
-                need(lv >= 3 && lv <= 7, n.name + ": section " + i + ": " + lv + " IVFC levels");
+                need(lv >= 3 && lv <= 7, n.name + ": section " + i + ": " + lv + " IVFC 层级");
                 int at = fh + 0x18 + 24 * (int) (lv - 2);
                 long o = u64(h, at), z = u64(h, at + 8);
                 need(o >= 0 && z >= 0 && o <= span && z <= span - o, n.name + ": section " + i + ": the RomFS is outside it");
@@ -153,7 +153,7 @@ final class Nsp {
     }
 
     private static int walk(Walk w, int d, byte[] nm, int depth) throws IOException {
-        need(depth <= 255, "RomFS nested too deep");
+        need(depth <= 255, "RomFS 嵌套过深");
         B b = w.b;
         int me = b.dirs.size();
         b.dirs.add(new long[] {b.name(nm), nm.length, 0, 0});
@@ -181,7 +181,7 @@ final class Nsp {
             need(k.name.length > 0 && k.name.length <= 0x300 && s.indexOf('/') < 0 && s.indexOf('\0') < 0 && !s.equals(".") && !s.equals(".."), "a RomFS name that is not a plain file name");
         }
         kids.sort(BY_NAME);
-        for (int i = 1; i < kids.size(); i++) need(BY_NAME.compare(kids.get(i - 1), kids.get(i)) != 0, "a RomFS name twice in a directory");
+        for (int i = 1; i < kids.size(); i++) need(BY_NAME.compare(kids.get(i - 1), kids.get(i)) != 0, "目录中出现两次 RomFS 名称");
         long[] rec = b.dirs.get(me);
         rec[2] = b.kids.size(); rec[3] = kids.size();
         for (Kid k : kids) b.kids.add(k.file ? FILE | k.id : (long) k.id);
@@ -247,7 +247,7 @@ final class Nsp {
         for (Ent m : metas) {
             long[] it = new long[2];
             List<Sec> ms = nca(r, m, it);
-            need(it[1] == 1 && !ms.isEmpty() && !ms.get(0).romfs, m.name + ": not a metadata NCA");
+            need(it[1] == 1 && !ms.isEmpty() && !ms.get(0).romfs, m.name + "：不是元数据 NCA");
             List<Ent> cn = pfs(r, ms.get(0).off, ms.get(0).size, m.name);
             need(cn.size() == 1 && cn.get(0).size >= 0x30 && cn.get(0).size <= (1 << 20), m.name + ": expected one .cnmt");
             byte[] c = rd(r, cn.get(0).off, cn.get(0).size, m.name);
@@ -265,10 +265,10 @@ final class Nsp {
                 nm.append(".nca");
                 Ent n = null;
                 for (Ent e : ents) if (e.name.equals(nm.toString())) n = e;
-                need(n != null, "content " + nm + " is not in the NSP");
+                need(n != null, "content " + nm + " 不在 NSP 中");
                 long[] t2 = new long[2];
                 List<Sec> ss = nca(r, n, t2);
-                need(t2[0] == id, nm + ": program ID " + Long.toHexString(t2[0]) + ", the record's is " + Long.toHexString(id));
+                need(t2[0] == id, nm + ": program ID " + Long.toHexString(t2[0]) + "，记录的是 " + Long.toHexString(id));
                 for (Sec s : ss) {
                     if (s.romfs && romfs < 0) romfs = romfs(r, b, s);
                     else if (!s.romfs && typ == 0x80 && exefs < 0) exefs = exefs(r, b, s, nm.toString());

@@ -30,7 +30,7 @@ final class UsersUi {
         for (int i = 0; i < l.size(); i++) items[i] = l.get(i).name + (l.get(i).uid.equals(def) ? ui(a, R.string.files_games_start_with_this_user) : "");
         dev.peanuts.ui.Sheet b = new dev.peanuts.ui.Sheet(a);
         b.setTitle(ui(a, R.string.setting_users_users_title)).setItems(items, (d, w) -> user(a, l.get(w), changed)).setNegativeButton(ui(a, R.string.look_close), null);
-        if (l.size() < Users.MAX) b.setPositiveButton(ui(a, R.string.files_add_user), (d, w) -> name(a, "Add user", "", n -> { Users.add(a, n); changed.run(); dialog(a, changed); }));
+        if (l.size() < Users.MAX) b.setPositiveButton(ui(a, R.string.files_add_user), (d, w) -> name(a, "添加用户", "", n -> { Users.add(a, n); changed.run(); dialog(a, changed); }));
         b.show();
     }
 
@@ -38,7 +38,7 @@ final class UsersUi {
         boolean first = u.uid.equals(Users.FIRST), isDef = u.uid.equals(Users.defaultUid(a));
         String[] items = first ? new String[] {ui(a, R.string.label_rename), ui(a, R.string.files_games_start_with_this_user_2)} : new String[] {ui(a, R.string.label_rename), ui(a, R.string.files_games_start_with_this_user_2), ui(a, R.string.cheats_remove)};
         new dev.peanuts.ui.Sheet(a).setTitle(u.name).setItems(items, (d, w) -> {
-            if (w == 0) name(a, "Rename", u.name, n -> { Users.rename(a, u.uid, n); changed.run(); dialog(a, changed); });
+            if (w == 0) name(a, "重命名", u.name, n -> { Users.rename(a, u.uid, n); changed.run(); dialog(a, changed); });
             else if (w == 1) { if (!isDef) Users.setDefault(a, u.uid); changed.run(); dialog(a, changed); }
             else Ui.confirmDanger(a, ui(a, R.string.home_remove, u.name), ui(a, R.string.files_games_no_longer_offer_this_user, u.uid.substring(0, 8)), ui(a, R.string.cheats_remove), () -> { Users.remove(a, u.uid); changed.run(); dialog(a, changed); });
         }).setNegativeButton(ui(a, R.string.look_back), (d, w) -> dialog(a, changed)).show();

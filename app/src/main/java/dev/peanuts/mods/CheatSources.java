@@ -87,7 +87,7 @@ public final class CheatSources {
             return out;
         }
 
-        @Override public String toString() { return id + "(" + name + (enabled ? "" : ", off") + ")"; }
+        @Override public String toString() { return id + "(" + name + (enabled ? "" : "，关闭") + ")"; }
     }
 
     static File root(File folder) { return new File(folder, "sources"); }
@@ -170,7 +170,7 @@ public final class CheatSources {
     static String uniqueName(List<Source> have, String name) {
         Set<String> low = new HashSet<>();
         for (Source s : have) low.add(s.name.toLowerCase(Locale.ROOT));
-        String n = name.trim().isEmpty() ? "Cheats" : name.trim();
+        String n = name.trim().isEmpty() ? "金手指" : name.trim();
         if (n.length() > 60) n = n.substring(0, 60).trim();
         String base = n;
         for (int k = 2; low.contains(n.toLowerCase(Locale.ROOT)); k++) n = base + " " + k;
@@ -494,7 +494,7 @@ public final class CheatSources {
      */
     public static List<Block> blocks(File folder, String appText, boolean appOn, String build, long textEnd) {
         List<Block> out = new ArrayList<>();
-        if (appText != null && !appText.isEmpty()) out.add(new Block(APP, "Comes with the app", appOn, CheatFile.parse(appText, textEnd)));
+        if (appText != null && !appText.isEmpty()) out.add(new Block(APP, "应用自带", appOn, CheatFile.parse(appText, textEnd)));
         for (Source s : list(folder)) {
             try {
                 String t = s.text(build);

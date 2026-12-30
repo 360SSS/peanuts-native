@@ -33,7 +33,7 @@ import dev.peanuts.ui.Sheet;
 /**
  * The launcher's side of a files mod's shaders (dev.peanuts.mods.ModShaders): before a game starts (MainActivity.launch, after the shader upgrade) and after a
  * mod's install (ModsSection), the mods whose files the packer has not looked at for this app's shader version are sent to it (PackService MSG_MOD_SHADERS)
- * behind a wait dialog with the progress, "Translating mod shaders", and then the game starts (play) or nothing more happens. "Play without them" / "Not now"
+ * behind a wait dialog with the progress, "正在转换模组着色器", and then the game starts (play) or nothing more happens. "不使用模组游玩" / "暂不"
  * stops the packer's tool: the game then starts without the mods' new shaders (their models' draws are left out, as before), and the next start asks again.
  * A tool that failed is not asked again in this process (its log says why); the packer busy with a build or a check: the start goes on, and asks next time.
  */

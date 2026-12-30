@@ -108,9 +108,9 @@ public final class TouchColors extends Activity {
 
     private static String name(String id) {
         switch (id) {
-            case "stick_l": return "Left stick";
-            case "stick_r": return "Right stick";
-            case "dpad": return "D-pad";
+            case "stick_l": return "左摇杆";
+            case "stick_r": return "右摇杆";
+            case "dpad": return "方向键";
             case "minus": return "−";
             case "plus": return "+";
             default: return id.toUpperCase(java.util.Locale.ROOT);

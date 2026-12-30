@@ -50,7 +50,7 @@ public final class SetupSteps {
 
     /** The words for the current step, in the controller's labels once the layout is known */
     public String prompt() {
-        if (done()) return "All set. Try it.";
+        if (done()) return "设置完成。试一试吧。";
         String[] lab = thor && layout() == PadSetup.NINTENDO ? new String[] {"L1", "R1", "L2", "R2"} : layout() == PadSetup.NINTENDO ? new String[] {"L", "R", "ZL", "ZR"} : layout() == PadSetup.PLAYSTATION ? new String[] {"L1", "R1", "L2", "R2"}
                 : layout() == PadSetup.XBOX ? new String[] {"LB", "RB", "LT", "RT"} : new String[] {"L", "R", "ZL", "ZR"};
         switch (at) {
@@ -154,12 +154,12 @@ public final class SetupSteps {
     public String groupName(int g) {
         switch (g) {
             case 0: return "Face buttons";
-            case 1: return "Layout";
+            case 1: return "布局";
             case 2: return layout() == PadSetup.XBOX ? "LB, RB, LT, RT" : layout() == PadSetup.PLAYSTATION || thor && layout() == PadSetup.NINTENDO ? "L1, R1, L2, R2" : "L, R, ZL, ZR";
-            case 3: return "Left stick";
-            case 4: return "Right stick";
+            case 3: return "左摇杆";
+            case 4: return "右摇杆";
             case 5: return "Stick presses";
-            case 6: return "D-pad";
+            case 6: return "方向键";
             default: return "+ and −";
         }
     }

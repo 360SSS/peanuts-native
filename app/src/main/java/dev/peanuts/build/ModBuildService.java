@@ -20,7 +20,7 @@ import java.io.File;
 import java.io.IOException;
 
 /**
- * "Build with mods": a foreground service ("Building &lt;name&gt; with mods") that runs {@link Prepare#runModded} for one variant at a time — the
+ * "构建含模组的版本": a foreground service ("Building &lt;name&gt; with mods") that runs {@link Prepare#runModded} for one variant at a time — the
  * modded-variant counterpart of {@link BuildService}, but with none of its import/companion steps: a modded build always starts from a dump that is
  * already imported (the normal build's own), so there is nothing to import, and a companion is not mod content (DESIGN-MODS.md "Code injection").
  * ACTION_CANCEL stops the running build between progress updates (the packer's job stays saved; Retry from the Mods section resumes it).
@@ -170,7 +170,7 @@ public final class ModBuildService extends Service {
         Intent cancel = new Intent(this, ModBuildService.class).setAction(ACTION_CANCEL);
         Notification.Builder b = new Notification.Builder(this, CHANNEL).setSmallIcon(android.R.drawable.stat_sys_download).setContentTitle(ui(ModBuildService.this, R.string.build_building_with_mods, name))
                 .setContentText(detail).setOnlyAlertOnce(true).setOngoing(true).setProgress(100, Math.max(0, Math.min(100, percent)), false)
-                .addAction(new Notification.Action.Builder(null, "Cancel", PendingIntent.getService(this, 1, cancel, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT)).build());
+                .addAction(new Notification.Action.Builder(null, "取消", PendingIntent.getService(this, 1, cancel, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT)).build());
         Intent open = getPackageManager().getLaunchIntentForPackage(getPackageName());
         if (open != null) b.setContentIntent(PendingIntent.getActivity(this, 0, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
         return b.build();

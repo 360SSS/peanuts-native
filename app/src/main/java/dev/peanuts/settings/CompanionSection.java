@@ -12,7 +12,7 @@ import java.io.File;
 import java.io.IOException;
 
 /**
- * The Companion section of a game's page (its Game tab, GameSettings.build; a hook, HOOKS.md): the companion's row, and whether the companion loads ("Second screen": Physical / Off, On by default on every device, kept in the "peanuts" prefs as second_screen_&lt;title ID&gt; for
+ * The Companion section of a game's page (its Game tab, GameSettings.build; a hook, HOOKS.md): the companion's row, and whether the companion loads ("第二屏幕": Physical / Off, On by default on every device, kept in the "peanuts" prefs as second_screen_&lt;title ID&gt; for
  * dev.peanuts.companion.Companion to read: a second screen shows it, else a TV or the in-game menu's Companion row). Rows are upstream's Ui.Setting and Ui.button, reached through SectionUi.
  */
 public final class CompanionSection {

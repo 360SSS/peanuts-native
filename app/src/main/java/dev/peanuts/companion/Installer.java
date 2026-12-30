@@ -366,7 +366,7 @@ public final class Installer {
             if (!new File(fresh, "package.json").isFile() || !new File(fresh, "dualscreen/manifest.json").isFile()) throw new IOException("this file is not a dual-screen companion (no package.json and dualscreen/manifest.json)");
             String manifest = new String(Files.readAllBytes(new File(fresh, "dualscreen/manifest.json").toPath()), StandardCharsets.UTF_8);
             String title = new JSONObject(manifest).optString("title_id", "").toUpperCase(Locale.ROOT);
-            if (!title.isEmpty() && !title.equals(titleId)) throw new IOException("package is for title " + title + ", not " + titleId);
+            if (!title.isEmpty() && !title.equals(titleId)) throw new IOException("package is for title " + title + "，不是 " + titleId);
             refuseIfIncompatible(fresh);   // before anything is activated - fresh is still just a staging folder, safe to abandon on throw (the finally below deletes it)
             String warning = buildIdWarning(fresh, knownBuildId);
             try (OutputStream o = new FileOutputStream(new File(fresh, "installed.json"))) {

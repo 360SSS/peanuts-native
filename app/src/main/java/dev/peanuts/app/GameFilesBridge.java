@@ -47,7 +47,7 @@ public final class GameFilesBridge {
             byte[] b = dev.peanuts.build.NspDirect.readRomfsFileOrFail(romfs, path, DIRECT_MAX);
             if (b != null && b.length >= DIRECT_MAX)
                 throw new IOException(path + " of the game is " + (DIRECT_MAX >> 20) + " MB or more, more than the app reads at once from NSP or XCI files. Turn off"
-                        + " Load NSP / XCI directly (Settings › Library), build the game again, then try again.");
+                        + " 直接加载 NSP / XCI（设置 › 游戏库），再次构建游戏，然后重试。");
             return b;
         }
         Nup.Ref r = Nup.parse(romfs);

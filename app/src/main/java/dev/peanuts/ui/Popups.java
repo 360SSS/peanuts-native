@@ -116,7 +116,7 @@ public final class Popups {
 
     // ---- Settings › App › Pop-ups
 
-    static final String[] PLACES = {"Top center", "Top left", "Top right", "Bottom left", "Bottom center", "Bottom right"};
+    static final String[] PLACES = {"顶部居中", "左上角", "右上角", "左下角", "底部居中", "右下角"};
     private static final int[] GRAVITY = {Gravity.TOP | Gravity.CENTER_HORIZONTAL, Gravity.TOP | Gravity.LEFT, Gravity.TOP | Gravity.RIGHT,
             Gravity.BOTTOM | Gravity.LEFT, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL, Gravity.BOTTOM | Gravity.RIGHT};
 
@@ -124,11 +124,11 @@ public final class Popups {
     private enum Edge { TOP, LEFT, BOTTOM, RIGHT }
 
     private static final Edge[] EDGE = {Edge.TOP, Edge.TOP, Edge.TOP, Edge.LEFT, Edge.BOTTOM, Edge.RIGHT};
-    static final String[] TIMES = {"2 seconds", "3 seconds", "5 seconds", "8 seconds"};
+    static final String[] TIMES = {"2 seconds", "3 秒", "5 seconds", "8 seconds"};
     private static final int[] SECONDS = {2, 3, 5, 8};
-    static final String[] SIZES = {"Small", "Normal", "Large"};
+    static final String[] SIZES = {"小", "标准", "大"};
     private static final float[] SP = {13, 15.5f, 18};
-    static final String[] AT_ONCE = {"Up to four", "Up to two", "One at a time"};
+    static final String[] AT_ONCE = {"最多四个", "最多两个", "每次一个"};
     private static final int[] MAX = {PopupQueue.ON_SCREEN, 2, 1};
 
     @SuppressWarnings("deprecation")
@@ -143,12 +143,12 @@ public final class Popups {
 
     /** The rows of Settings › App › Pop-ups, added to the card Settings builds its rows in (SettingsSections puts them in their group) */
     public static void rows(Activity a, LinearLayout card) {
-        toggle(a, card, "Pop-ups", "popups_on", "Short messages over the game and in the app, like when the second screen hides or comes back.");
-        choice(a, card, "Place in games", "popups_place", PLACES, 0);
-        choice(a, card, "Pop-up time", "popups_time", TIMES, 1);
-        choice(a, card, "Pop-up size", "popups_size", SIZES, 1);
-        choice(a, card, "Pop-ups at once", "popups_at_once", AT_ONCE, 0);
-        toggle(a, card, "Pop-up sound", "popups_sound", "The menus' soft open sound when a pop-up comes, while Sounds is on.");
+        toggle(a, card, "弹窗", "popups_on", "在应用和游戏画面上显示简短提示，例如副屏隐藏或恢复时。");
+        choice(a, card, "游戏内位置", "popups_place", PLACES, 0);
+        choice(a, card, "弹窗时长", "popups_time", TIMES, 1);
+        choice(a, card, "弹窗大小", "popups_size", SIZES, 1);
+        choice(a, card, "同时显示的弹窗数", "popups_at_once", AT_ONCE, 0);
+        toggle(a, card, "弹窗声音", "popups_sound", "开启音效时，弹窗出现时菜单的轻柔开启声。");
     }
 
     private static void toggle(Activity a, LinearLayout card, String title, String key, String line) {
@@ -174,8 +174,8 @@ public final class Popups {
 
     // the samples: each kind once, one with a second line, and the one that waits its turn
     private static final PopupQueue.Kind[] SAMPLE_KIND = {PopupQueue.Kind.INFO, PopupQueue.Kind.SUCCESS, PopupQueue.Kind.WARNING, PopupQueue.Kind.INFO};
-    private static final String[] SAMPLE_TEXT = {"Pop-ups look like this", "Something worked", "A warning stays longer", "A pop-up can have a second line"};
-    private static final String[] SAMPLE_LINE = {null, null, null, "Quieter, under it"};
+    private static final String[] SAMPLE_TEXT = {"弹窗长这样", "操作成功", "警告会停留更久", "弹窗可以有第二行"};
+    private static final String[] SAMPLE_LINE = {null, null, null, "较淡的文字，在下方"};
 
     /**
      * Pop-ups as the settings make them now, after one changed: the launcher's own, as every screen of the app shows them. One at a time shows one; more

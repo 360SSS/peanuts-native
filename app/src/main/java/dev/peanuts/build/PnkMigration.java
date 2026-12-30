@@ -128,7 +128,7 @@ public final class PnkMigration {
             PnkFeedClient.Progress progress) {
         Set<String> legacyIds = findLegacyTitleIds(legacyKitsDir);
         if (legacyIds.isEmpty()) {
-            return new MigrationSummary(0, 0, 0, Collections.emptyList(), "No legacy kit data found.");
+            return new MigrationSummary(0, 0, 0, Collections.emptyList(), "未找到旧版构建套件数据。");
         }
 
         int migrated = 0;
@@ -149,7 +149,7 @@ public final class PnkMigration {
 
         for (String id : legacyIds) {
             if (progress != null && progress.stopped()) {
-                return new MigrationSummary(migrated, skipped, failed, rebuildIds, "Migration cancelled.");
+                return new MigrationSummary(migrated, skipped, failed, rebuildIds, "迁移已取消。");
             }
             idx++;
             if (progress != null) progress.at(idx, total);

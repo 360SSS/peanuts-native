@@ -64,7 +64,7 @@ public final class CheatPick {
                 } else {
                     byte[] b;
                     try (InputStream s = open(a, u)) { b = readMax(s, CheatImport.MAX_FILE + 1); }
-                    if (b.length > CheatImport.MAX_FILE) throw new IOException("It is larger than " + CheatImport.MAX_FILE / 1024 + " KB: not a cheat file.");
+                    if (b.length > CheatImport.MAX_FILE) throw new IOException("它大于 " + CheatImport.MAX_FILE / 1024 + " KB：不是作弊文件。");
                     String n = display != null ? display : "cheats.txt";
                     in = new ArrayList<>();
                     in.add(new CheatImport.In(n, b));

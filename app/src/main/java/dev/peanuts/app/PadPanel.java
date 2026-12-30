@@ -18,7 +18,7 @@ final class PadPanel {
 
     /** Settings › Controller: in-game panel (Prefs.panelPad), for every game */
     static final int OPEN_BOTH = 0, OPEN_HOME = 1, OPEN_MINUS_PLUS = 2, OPEN_OFF = 3;
-    static final String[] OPEN_NAMES = {"Home, or hold − and + (half a second)", "Home button only", "Hold − and + only (half a second)", "Off"};
+    static final String[] OPEN_NAMES = {"Home，或同时按住 − 和 +（半秒）", "仅使用 Home 键", "仅按住 − 和 +（半秒）", "关闭"};
     static final long HOLD_MS = 500;
 
     static int open(int v) { return v >= 0 && v < OPEN_NAMES.length ? v : OPEN_BOTH; }
@@ -103,7 +103,7 @@ final class PadPanel {
 
     /**
      * The panel's confirm and back keys: the controller buttons that are the Switch's A and B in this game (DM_PAD_MAP over the default for labelled, as the host
-     * reads them), so the panel confirms where the game does (by position, the right button; with Xbox button label swap's "swap buttons A/B", the one labelled A).
+     * reads them), so the panel confirms where the game does (by position, the right button; with Xbox button label swap's "交换 A/B 按钮", the one labelled A).
      * A D-pad or shoulder source is skipped (they move through the panel); without one, the positions' default.
      */
     static int[] confirmBack(String spec, int labelled) {

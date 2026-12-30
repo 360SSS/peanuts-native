@@ -130,25 +130,25 @@ public final class KitImportUi {
 
     private static void showRawProfileRejected(Activity a, Runnable onDone) {
         Feel.refused(a);
-        Sheet s = new Sheet(a).setTitle("Kit file not used")
-                .setMessage("Pick a .pnk kit archive. Raw profile.bin files are compiled automatically inside the app.")
-                .setPositiveButton("OK", null);
+        Sheet s = new Sheet(a).setTitle("未使用套件文件")
+                .setMessage("请选择 .pnk 构建包存档。原始 profile.bin 文件会在应用内自动编译。")
+                .setPositiveButton("确定", null);
         if (onDone != null) s.setOnDismissListener(d -> onDone.run());
         s.show();
     }
 
     /** What the player reads when a kit is not used: the library's own reason (pnk's error message), with a word of what to do for the few that need one */
     static String userErrorMessage(String code, String message, Throwable error) {
-        if ("native_unavailable".equals(code)) return "This app build cannot read .pnk kits.";
-        if ("tier_gate".equals(code)) return "This kit is not signed.";
+        if ("native_unavailable".equals(code)) return "此应用版本无法读取 .pnk 构建包。";
+        if ("tier_gate".equals(code)) return "此构建包未签名。";
         if ("needs_newer_app".equals(code)) {
             java.util.regex.Matcher m = java.util.regex.Pattern.compile("newer app, (\\d[\\w.-]*) or later").matcher(message == null ? "" : message);   // (pnk-crates' sentence)
-            return "This kit needs " + (m.find() ? "Peanuts Native " + m.group(1) + " or newer" : "a newer app") + ". Update the app, then try again.";
+            return "此套件需要 " + (m.find() ? "Peanuts Native " + m.group(1) + " or newer" : "a newer app") + "。请更新应用后重试。";
         }
-        if (message != null && !message.trim().isEmpty()) return "This kit was not used: " + message.trim();
-        if (error instanceof SecurityException) return "The app could not read the selected file.";
-        if (error instanceof IOException) return "This file could not be read or opened.";
-        return "This kit file could not be used.";
+        if (message != null && !message.trim().isEmpty()) return "未使用此构建包：" + message.trim();
+        if (error instanceof SecurityException) return "应用无法读取所选文件。";
+        if (error instanceof IOException) return "无法读取或打开此文件。";
+        return "此套件文件无法使用。";
     }
 
     /**

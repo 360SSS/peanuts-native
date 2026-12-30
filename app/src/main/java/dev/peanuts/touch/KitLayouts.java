@@ -76,7 +76,7 @@ public final class KitLayouts {
                 if (d.screens.isEmpty() || out.size() >= Presets.MAX) continue;
                 ControlsDoc c = ControlsDoc.read(d.write());
                 String n = Presets.clean(c.name);
-                if (n.isEmpty()) n = "Layout";
+                if (n.isEmpty()) n = "布局";
                 String u = n;
                 for (int k = 2; taken.contains(u); k++) u = n + " " + k;
                 c.name = u;
@@ -158,8 +158,8 @@ public final class KitLayouts {
 
     /** A choice as the player reads it: Standard, Yours, or "Racing, from the Mario Kart 8 Deluxe kit" (a comma: the app's screens join values with PUi.joined, which this plain Java has not) */
     public static String label(Map<String, ?> prefs, String titleId, String choice) {
-        if (OWN.equals(choice)) return "Yours";
-        if (choice == null || !choice.startsWith(KIT)) return "Standard";
+        if (OWN.equals(choice)) return "我的";
+        if (choice == null || !choice.startsWith(KIT)) return "标准";
         String kit = read(prefs, titleId).name;
         return choice.substring(KIT.length()) + (kit.isEmpty() ? ", from its kit" : ", from the " + kit + " kit");
     }

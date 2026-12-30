@@ -21,7 +21,7 @@ final class CompanionNotes {
     private static final Pattern SENTENCE_END = Pattern.compile("(?<=[.!?])\\s+(?=\\S)");
     private static final Pattern LIST_LINE = Pattern.compile("(?m)^\\s*(?:[-*+•]\\s|\\d{1,9}[.)]\\s)");
 
-    /** The game versions the release is for, as its first sentence says them ("4.0.1, 4.0.0 or 3.0.3"); "" when the notes do not say */
+    /** The game versions the release is for, as its first sentence says them ("4.0.1、4.0.0 或 3.0.3"); "" when the notes do not say */
     static String gameVersion(String notes) {
         if (notes == null) return "";
         Matcher m = GAME.matcher(first(paragraphs(notes)));
@@ -42,7 +42,7 @@ final class CompanionNotes {
         return String.join("\n\n", out);
     }
 
-    /** One line for the versions list: the first thing the release says that is not the game sentence, a credit ("🥇 Commissioned by …", "By …") or a
+    /** One line for the versions list: the first thing the release says that is not the game sentence, a credit ("🥇 由 … 委托制作", "作者 …") or a
      *  label ("Fixes:"); the first line at all when it says nothing else */
     static String summary(String notes) {
         List<GitHubText.Block> bs = GitHubText.parse(body(notes));

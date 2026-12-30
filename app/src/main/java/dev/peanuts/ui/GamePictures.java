@@ -39,12 +39,12 @@ import java.util.Locale;
  * Game options › Pictures: a game's cover and its banner, chosen from the device. The game itself only brings a square cover (control data, one per
  * language; Peanuts keeps the English one as files/icons/&lt;title ID&gt;.png). A cover the player chooses takes that file's place, so Home, the game page,
  * the bottom screen's card, the start ring, the in-game menu and the home-screen shortcut all show it with no change of their own; the game's cover is
- * kept beside it and comes back with "From the game". A banner is a wide picture Game art shows behind both screens instead of the blurred cover.
+ * kept beside it and comes back with "来自游戏". A banner is a wide picture Game art shows behind both screens instead of the blurred cover.
  * Everything stays in the app's storage, per game (files/peanuts-pictures/&lt;title ID&gt;/).
  * <p>
  * With a Frontend pictures folder (Settings › Library, FolderKinds.MEDIA) the pictures a frontend such as ES-DE or Cocoon scraped come first: each scan
- * ({@link #sync}) copies a game's cover and banner from there, and again when the frontend's file changes. A picture the player chose, or "From the game"
- * and "Remove", stays until "Fetch from the frontend again". Where each picture came from is a small file beside it (cover.from, banner.from): no file is
+ * ({@link #sync}) copies a game's cover and banner from there, and again when the frontend's file changes. A picture the player chose, or "来自游戏"
+ * and "移除", stays until "再次从前端获取". Where each picture came from is a small file beside it (cover.from, banner.from): no file is
  * the player's own picture, or the game's when there is none.
  */
 public final class GamePictures {
@@ -85,7 +85,7 @@ public final class GamePictures {
         Files.write(f.toPath(), v.getBytes(StandardCharsets.UTF_8));
     }
 
-    /** "ES-DE" or "Cocoon" when the frontend's picture is the one shown, else null */
+    /** "ES-DE" or "茧" when the frontend's picture is the one shown, else null */
     private static String frontendOf(String m) { return m != null && m.startsWith(FRONTEND) ? m.split("\t", 3)[1] : null; }
 
     /** The group at the top of Game options (GamePage): Cover and Banner, each opening its choice */
@@ -93,12 +93,12 @@ public final class GamePictures {
         PUi.add(body, PUi.section(a, ui(a, R.string.label_pictures)), body.getChildCount() == 0 ? 6 : 18);
         LinearLayout card = PUi.add(body, PUi.listCard(a), 6);
         String cf = frontendOf(mark(from(a, id, "cover"))), bf = frontendOf(mark(from(a, id, "banner")));
-        PUi.Setting cover = new PUi.Setting(a, "", "Cover", Haptics.on(Haptics.Word.TICK, v -> coverChoice(a, id, again)))
+        PUi.Setting cover = new PUi.Setting(a, "", "封面", Haptics.on(Haptics.Word.TICK, v -> coverChoice(a, id, again)))
                 .value(cf != null ? ui(a, R.string.game_from, cf) : ownCover(a, id) ? ui(a, R.string.game_your_picture) : ui(a, R.string.game_from_the_game)).chevron(a);
         look(cover.view, "picture");
         card.addView(cover.view);
         String where = ui(a, R.string.game_behind_both_screens_in_game_art);
-        PUi.Setting banner = new PUi.Setting(a, "", "Banner", Haptics.on(Haptics.Word.TICK, v -> bannerChoice(a, id, again)))
+        PUi.Setting banner = new PUi.Setting(a, "", "横幅", Haptics.on(Haptics.Word.TICK, v -> bannerChoice(a, id, again)))
                 .value(!banner(a, id).isFile() ? ui(a, R.string.label_none) : (bf != null ? ui(a, R.string.game_from, bf) : ui(a, R.string.game_your_picture)) + where).chevron(a);
         look(banner.view, "screen_landscape");
         card.addView(banner.view);
@@ -124,7 +124,7 @@ public final class GamePictures {
         Icons.tile((android.widget.TextView) tile, icon);
     }
 
-    private static final String FETCH = "Fetch from the frontend again";
+    private static final String FETCH = "再次从前端获取";
 
     private static void coverChoice(Activity a, String id, Runnable again) {
         List<String> items = new ArrayList<>(Collections.singletonList(ui(a, R.string.game_choose_a_picture)));
@@ -150,7 +150,7 @@ public final class GamePictures {
         }).show();
     }
 
-    /** "Fetch from the frontend again": the frontend's picture now, whatever was chosen before; when it has none yet, a note and nothing changes */
+    /** "再次从前端获取": the frontend's picture now, whatever was chosen before; when it has none yet, a note and nothing changes */
     private static void fetch(Activity a, String id, boolean cover, Runnable again) {
         boolean[] found = {false};
         work(a, () -> {
@@ -219,7 +219,7 @@ public final class GamePictures {
 
     /**
      * After each scan (Library.scan, its own thread): every game whose cover or banner follows the frontend (no picture of the player's, no "From the
-     * game" or "Remove") takes the frontend's, read again only when that file changed. A picture that fails to read is left out, the others go on
+     * game" or "移除") takes the frontend's, read again only when that file changed. A picture that fails to read is left out, the others go on
      */
     static void sync(Context c, List<LibraryScanner.Title> titles, List<Upstream.Entry> list) {
         if (PeanutsPrefs.mediaDirs(c).isEmpty()) return;
@@ -291,7 +291,7 @@ public final class GamePictures {
                 new RectF(0, 0, COVER_PX, COVER_PX), new Paint(Paint.FILTER_BITMAP_FLAG));
         File shown = shown(c, id), kept = gameCover(c, id);
         kept.getParentFile().mkdirs();
-        if (!kept.isFile() && shown.isFile()) Files.copy(shown.toPath(), kept.toPath());   // the game's cover, once: "From the game" brings it back
+        if (!kept.isFile() && shown.isFile()) Files.copy(shown.toPath(), kept.toPath());   // the game's cover, once: "来自游戏" brings it back
         write(sq, Bitmap.CompressFormat.PNG, shown);
         changed(c, id, sq);
     }

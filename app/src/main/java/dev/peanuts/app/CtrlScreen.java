@@ -116,8 +116,8 @@ final class CtrlScreen {
         Native.note("controller applet: asked again right after two or more players joined in handheld mode: the window offers Docked");
         join.again(() -> {
             ScreenMode.set(a, id, 0);
-            if (!Native.graphicsModeSet(-1, 1)) Native.note("Console mode: this host cannot change it while the game runs; it applies at the next start");
-            else Native.note("Console mode: Docked from the Players window");
+            if (!Native.graphicsModeSet(-1, 1)) Native.note("主机模式：游戏运行时此主机无法更改；下次启动时生效");
+            else Native.note("主机模式：从玩家窗口底座模式");
         });
     }
 

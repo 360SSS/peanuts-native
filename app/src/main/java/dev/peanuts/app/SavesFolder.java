@@ -55,7 +55,7 @@ final class SavesFolder {
         File f = new File(path);
         String n = f.getName();
         if (idOf(n) != null || n.endsWith(SaveStore.DEVICE_SUFFIX) || n.contains(SaveStore.USER_SUFFIX))
-            return "That looks like one game's save folder. Pick the folder that should hold every game's save (an empty folder such as \"Switch saves\"): "
+            return "看起来像单个游戏的存档文件夹。请选择应存放每个游戏存档的文件夹（空文件夹，如 \"Switch saves\"）："
                     + "each game gets a folder of its own inside it.";
         String overlap = overlapReason(f, gameDirs, "games");
         if (overlap != null) return overlap;
@@ -64,8 +64,8 @@ final class SavesFolder {
         overlap = overlapReason(f, addonDirs, "add-ons");
         if (overlap != null) return overlap;
         if (holdsGameFiles(f))
-            return "This folder holds game files. Pick a separate folder for your saves (such as \"Switch saves\"): "
-                    + "each game's save lives in a folder named after its title ID, and sharing a folder with games or builds would copy the game files when a save is mounted.";
+            return "此文件夹包含游戏文件。请为存档选择单独的文件夹（如 \"Switch saves\"）："
+                    + "每个游戏的存档位于以其标题 ID 命名的文件夹中，与游戏或构建共享文件夹会在挂载存档时复制游戏文件。";
         return null;
     }
 
@@ -76,7 +76,7 @@ final class SavesFolder {
     static String refuseLibraryDir(String path, String kind, String saveDir) {
         if (path == null || path.isEmpty() || saveDir == null || saveDir.isEmpty()) return null;
         if (SaveStore.inside(new File(path), new File(saveDir)))
-            return "This " + kind + " folder overlaps with your saves folder (" + saveDir + "). Pick a separate folder, or change Settings › Library › Saves folder first.";
+            return "This " + kind + " 文件夹与你的存档文件夹重叠（" + saveDir + "）。请选择一个单独的文件夹，或先更改「设置 › 游戏库 › 存档文件夹」。";
         return null;
     }
 
@@ -84,8 +84,8 @@ final class SavesFolder {
     static String gameOverlap(File saveDir, File game) {
         if (saveDir == null || game == null) return null;
         if (SaveStore.inside(game, saveDir) || SaveStore.inside(saveDir, game))
-            return "The save folder " + saveDir + " overlaps with the game files (" + game + "), so the game files are copied when the save is mounted. "
-                    + "Pick a separate folder in Settings › Library › Saves folder, or in this game's Folders › Save folder.";
+            return "存档文件夹 " + saveDir + " 与游戏文件重叠（" + game + "），因此挂载存档时会复制游戏文件。 "
+                    + "在设置 › 游戏库 › 存档文件夹中，或在此游戏的文件夹 › 存档文件夹中选择单独的文件夹。";
         return null;
     }
 
@@ -97,8 +97,8 @@ final class SavesFolder {
             // Same folder as games/builds/add-ons, or a parent of it: <saveRoot>/<TITLE ID> can collide with a game folder.
             // A clean dedicated subfolder inside a games folder (e.g. ROMS/switch/saves) does not collide and is allowed unless it holds game files.
             if (SaveStore.inside(other, saveRoot))
-                return "This folder overlaps with your " + kind + " folder (" + d + "). Pick a separate folder for your saves (such as \"Switch saves\"): "
-                        + "each game's save lives in a folder named after its title ID, and sharing a folder with games or builds would copy the game files when a save is mounted.";
+                return "此文件夹与你的以下内容重叠：" + kind + " 文件夹（" + d + "）。请为存档选择一个单独的文件夹（例如“Switch saves”）："
+                        + "每个游戏的存档位于以其标题 ID 命名的文件夹中，与游戏或构建共享文件夹会在挂载存档时复制游戏文件。";
         }
         return null;
     }
@@ -144,10 +144,10 @@ final class SavesFolder {
         if (root == null || root.isEmpty()) return null;
         File r = new File(root);
         if (!allFiles && !SaveStore.inside(r, appRoot))
-            return "The saves folder " + root + " needs All files access, which the app does not have now. Allow it again in Settings › Library › Allow file access.";
+            return "存档文件夹 " + root + " 需要“所有文件访问权限”，而应用目前没有。请在“设置 › 游戏库 › 允许文件访问”中重新允许。";
         if (!r.isDirectory())
-            return "The saves folder " + root + " cannot be reached: an SD card that is out, or a folder renamed or moved? Put it back where it was. "
-                    + "If it is gone for good, Settings › Library › Saves folder › Turn off asks what to do.";
+            return "存档文件夹 " + root + " 无法到达：SD 卡已拔出，或文件夹已重命名或移动？请将其放回原处。"
+                    + "如果它已永久消失，「设置 › 游戏库 › 存档文件夹 › 关闭」会询问如何处理。";
         return null;
     }
 
@@ -156,8 +156,8 @@ final class SavesFolder {
         if (!lives) return null;
         File d = folderIn(root, id);
         if (d.isDirectory()) return null;
-        return "The folder " + d.getName() + " in the saves folder " + root + " is gone, and " + name.get() + " played its save from there. "
-                + "Was it moved, deleted, or removed by a sync app? Put it back.";
+        return "文件夹 " + d.getName() + " in the saves folder " + root + " 不见了，而 " + name.get() + " played its save from there. "
+                + "它被移动、删除，还是被同步应用移除了？请放回去。";
     }
 
     /** One part into place through a staging folder beside it; a part with no file is skipped, and so is a target part that holds a file already */

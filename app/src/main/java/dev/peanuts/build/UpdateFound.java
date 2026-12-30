@@ -28,7 +28,7 @@ public final class UpdateFound {
     public static final class Found {
         public final long update; public final List<String> dlcs;
         Found(long update, List<String> dlcs) { this.update = update; this.dlcs = dlcs; }
-        /** What "Not now" remembers: the same finds ask no more, a newer one asks again */
+        /** What "暂不" remembers: the same finds ask no more, a newer one asks again */
         public String key() { return update + "|" + String.join(",", dlcs); }
     }
 
@@ -58,14 +58,14 @@ public final class UpdateFound {
     public static String what(Found f, String updateName) {
         String d = f.dlcs.isEmpty() ? "" : f.dlcs.size() == 1 ? "1 add-on" : f.dlcs.size() + " add-ons";
         if (f.update > 0) return "Update " + updateName + (d.isEmpty() ? "" : " and " + d) + " found";
-        return (f.dlcs.size() == 1 ? "An add-on" : d.substring(0, 1).toUpperCase(Locale.ROOT) + d.substring(1)) + " found";
+        return (f.dlcs.size() == 1 ? "一个附加内容" : d.substring(0, 1).toUpperCase(Locale.ROOT) + d.substring(1)) + " found";
     }
 
     /** The dialog's text below the title */
     public static String ask(Found f, String name) {
-        return (f.update > 0 && !f.dlcs.isEmpty() ? "They are" : f.update > 0 || f.dlcs.size() == 1 ? "It is" : "They are") + " beside the game file of " + name
-                + ", which does not hold " + (f.update > 0 && !f.dlcs.isEmpty() || f.dlcs.size() > 1 ? "them" : "it") + " yet. Build takes "
-                + (f.update > 0 && !f.dlcs.isEmpty() || f.dlcs.size() > 1 ? "them" : "it") + " in with Import again. What did not change since the last build is "
-                + "kept from before, so it is much quicker than a first build. Your saves stay.";
+        return (f.update > 0 && !f.dlcs.isEmpty() ? "它们" : f.update > 0 || f.dlcs.size() == 1 ? "它" : "它们") + " beside the game file of " + name
+                + ", which does not hold " + (f.update > 0 && !f.dlcs.isEmpty() || f.dlcs.size() > 1 ? "them" : "it") + "。构建时会把"
+                + (f.update > 0 && !f.dlcs.isEmpty() || f.dlcs.size() > 1 ? "them" : "it") + "通过「重新导入」纳入。自上次构建以来未变化的部分"
+                + "会保留下来，所以比首次构建快得多。你的存档会保留。";
     }
 }

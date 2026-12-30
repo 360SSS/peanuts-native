@@ -42,7 +42,7 @@ public final class AppText {
     // Separators in the launcher's original English values.
     private static final char MIDDLE_DOT = '\u00b7';
     private static final String SEPARATOR = " " + MIDDLE_DOT + " ";
-    private static final Pattern OVERLAY = Pattern.compile("On" + SEPARATOR + "([0-9]+) of ([0-9]+) items");
+    private static final Pattern OVERLAY = Pattern.compile("开启" + SEPARATOR + "([0-9]+) of ([0-9]+) items");
     private static final Pattern SCANNING = Pattern.compile("Looking in ([0-9]{1,9}) folders?…");
     private static final Pattern SCANNED = Pattern.compile("Done: ([0-9]{1,9}) games? in your library[.] Tap to read the folders again[.]");
     private static final Pattern FRAME_RATE = Pattern.compile("([0-9]{1,4}) fps");
@@ -81,7 +81,7 @@ public final class AppText {
     private static String display(Resources r, String english) {
         Integer id = terms(r).get(english);
         if (id != null) return r.getString(id);
-        String prefix = "Phone's language" + SEPARATOR;
+        String prefix = "手机语言" + SEPARATOR;
         if (english.startsWith(prefix))
             return r.getString(R.string.ui_device_language, display(r, english.substring(prefix.length())));
         Matcher m = FRAME_RATE.matcher(english);
@@ -102,11 +102,11 @@ public final class AppText {
         if (m.matches()) return count(r, R.plurals.ui_scanning, m.group(1));
         m = SCANNED.matcher(english);
         if (m.matches()) return count(r, R.plurals.ui_scanned, m.group(1));
-        if (english.startsWith("What is new in ")) return r.getString(R.string.ui_whats_new, english.substring("What is new in ".length()));
-        if (english.startsWith("Peanuts Native ") && english.endsWith(SEPARATOR + "release app only"))
+        if (english.startsWith("的新内容")) return r.getString(R.string.ui_whats_new, english.substring("的新内容".length()));
+        if (english.startsWith("Peanuts Native ") && english.endsWith(SEPARATOR + "仅限正式版"))
             return r.getString(R.string.ui_release_only, english.substring(0, english.lastIndexOf(SEPARATOR)));
-        if (english.startsWith("Firmware added from ")) return r.getString(R.string.ui_firmware_source, english.substring("Firmware added from ".length()));
-        if (english.startsWith("On" + SEPARATOR)) return r.getString(R.string.ui_on_detail, english.substring(2 + SEPARATOR.length()));
+        if (english.startsWith("固件添加自 ")) return r.getString(R.string.ui_firmware_source, english.substring("固件添加自 ".length()));
+        if (english.startsWith("开启" + SEPARATOR)) return r.getString(R.string.ui_on_detail, english.substring(2 + SEPARATOR.length()));
         return english;
     }
 

@@ -36,7 +36,7 @@ public final class PcLink {
         public final long written;
         public final String barText;     // null: no bar
         public final Double progress;    // 0..1, null: no progress line
-        public final boolean hold;       // "Do not unplug"
+        public final boolean hold;       // "请勿拔出"
         public final List<Offer> offers;
         public final List<String> handled;
         Pc(String name, long written, String barText, Double progress, boolean hold, List<Offer> offers, List<String> handled) {

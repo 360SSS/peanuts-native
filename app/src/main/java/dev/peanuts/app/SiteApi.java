@@ -66,7 +66,7 @@ final class SiteApi {
             h.setInstanceFollowRedirects(false);
             h.setUseCaches(false);
             h.setRequestMethod(method);
-            h.setRequestProperty("Accept", "application/json");
+            h.setRequestProperty("接受", "application/json");
             if (headers != null) for (Map.Entry<String, String> e : headers.entrySet()) h.setRequestProperty(e.getKey(), e.getValue());
             if (token != null) {
                 if (!token.matches("[\\x21-\\x7E]{1,4096}")) throw new IOException("a token that does not read");

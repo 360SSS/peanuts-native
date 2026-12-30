@@ -349,7 +349,7 @@ public final class Updates {
     /** Android's question waits for an answer (the page's button shows it again) */
     public static boolean asks() { return phase == Phase.INSTALLING && confirm != null; }
 
-    /** The app's screen in front: Android's question that came while there was none, and the way back from "Install unknown apps" */
+    /** The app's screen in front: Android's question that came while there was none, and the way back from "安装未知应用" */
     private static final Application.ActivityLifecycleCallbacks FRONT = new Application.ActivityLifecycleCallbacks() {
         @Override public void onActivityResumed(Activity a) {
             front = new WeakReference<>(a);
@@ -367,7 +367,7 @@ public final class Updates {
         @Override public void onActivityDestroyed(Activity a) { }
     };
 
-    /** Android's "Install unknown apps" page for this app; resume goes on */
+    /** Android's "安装未知应用" page for this app; resume goes on */
     public static void openPermission(Activity a) {
         askedPermission = true;
         open(a, new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + a.getPackageName())));

@@ -156,8 +156,8 @@ public final class ReadinessActivity extends Activity {
         List<Readiness.Check> gpu = new ArrayList<>();
         gpu.add(new Readiness.Check(ui(c, R.string.diagnostics_gpu_and_driver), stale ? Readiness.Status.WARNING : f.containsKey("gpu.name") ? Readiness.Status.INFO : f.containsKey("error") ? Readiness.Status.FAIL : Readiness.Status.WARNING, Readiness.gpu(f)
                 + (stale ? ui(c, R.string.diagnostics_the_gpu_driver_was_changed_while) : ""), "driver"));
-        gpu.add(new Readiness.Check(ui(c, R.string.diagnostics_gpu_driver_picked), Readiness.Status.INFO, ui(c, R.string.diagnostics_settings_gpu_driver, (d == null ? "System" : d.label())), "driver"));
-        r.sections.add(new Section("This phone", phone));
+        gpu.add(new Readiness.Check(ui(c, R.string.diagnostics_gpu_driver_picked), Readiness.Status.INFO, ui(c, R.string.diagnostics_settings_gpu_driver, (d == null ? "跟随系统" : d.label())), "driver"));
+        r.sections.add(new Section("此手机", phone));
         r.sections.add(new Section("GPU", gpu));
         StringBuilder rep = new StringBuilder(header(c, null)).append('\n');
         int fails = 0, warns = 0;
@@ -175,7 +175,7 @@ public final class ReadinessActivity extends Activity {
                 // This screen probes the main screen's driver only (the driver opens once a process, vka_driver_open): a game with another driver of its own is
                 // checked on that one when it starts, and that check can differ from this screen's
                 GpuDriver.Info g = GpuDriver.selected(c, p.titleId);
-                String gl = g == null ? "System" : g.label(), ml = d == null ? "System" : d.label();
+                String gl = g == null ? "跟随系统" : g.label(), ml = d == null ? "跟随系统" : d.label();
                 boolean same = g == null ? d == null : d != null && g.dir.equals(d.dir);
                 l.add(same ? new Readiness.Check(ui(c, R.string.diagnostics_its_own_gpu_driver), Readiness.Status.INFO, ui(c, R.string.diagnostics_the_one_this_screen_checked, gl), "driver")
                         : new Readiness.Check(ui(c, R.string.diagnostics_its_own_gpu_driver), Readiness.Status.WARNING, ui(c, R.string.diagnostics_this_game_uses_its_own_gpu, gl, ml), "driver"));
@@ -270,9 +270,9 @@ public final class ReadinessActivity extends Activity {
 
     private static String fixLabel(String fix) {
         switch (fix) {
-            case "driver": return "Pick a GPU driver";
-            case "access": return "Allow file access";
-            default: return "Open the app's settings";
+            case "driver": return "选择 GPU 驱动";
+            case "access": return "允许访问文件";
+            default: return "打开应用设置";
         }
     }
 
@@ -346,12 +346,12 @@ public final class ReadinessActivity extends Activity {
 
     /** The report's first lines: the build, the phone, Android, and the game when there is one */
     static String header(Context c, String game) {
-        return "nxnative readiness report: " + Prefs.buildTag(c) + "\nSigner: " + Prefs.signerId(c) + " (SHA-256 of the signing certificate, first 16 hex digits)\nPhone: " + Build.MANUFACTURER + " " + Build.MODEL + " (" + Build.SOC_MANUFACTURER + " " + Build.SOC_MODEL + "), Android "
+        return "nxnative readiness report: " + Prefs.buildTag(c) + "\nSigner: " + Prefs.signerId(c) + "（签名证书的 SHA-256，前 16 位十六进制数字）\n手机：" + Build.MANUFACTURER + " " + Build.MODEL + " (" + Build.SOC_MANUFACTURER + " " + Build.SOC_MODEL + "），Android "
                 + Build.VERSION.RELEASE + " (SDK " + Build.VERSION.SDK_INT + "), " + Build.SUPPORTED_ABIS[0] + (game == null ? "" : "\nGame: " + game);
     }
 
     /**
-     * The report's "Settings changed from the defaults" block (the same words as the run log's digest): the Advanced rows set, for every game (titleId null) or the
+     * The report's "已崩溃（应用）" block (the same words as the run log's digest): the Advanced rows set, for every game (titleId null) or the
      * game's own (gameOnly: the global ones are in the first block); values as the run log prints them (paths and secrets redacted). "none" once, by the first block
      */
     static String advanced(Context c, String titleId, boolean gameOnly) {
@@ -362,7 +362,7 @@ public final class ReadinessActivity extends Activity {
             rows.add(e.getKey() + "=" + AdvancedTable.redact(e.getKey(), e.getValue()[0]) + " (Advanced, " + e.getValue()[1] + ")");
         }
         if (gameOnly && rows.isEmpty()) return "";   // "none" is said once, by the first block
-        s.append("-- Settings changed from the defaults").append(titleId == null ? " (every game)" : " (this game)");
+        s.append("-- 与默认值不同的设置").append(titleId == null ? " （每个游戏）" : "（此游戏）");
         if (rows.isEmpty()) return s.append(": none --\n").toString();
         s.append(" (").append(rows.size()).append(") --\n");
         for (String r : rows) s.append(r).append('\n');
@@ -390,13 +390,13 @@ public final class ReadinessActivity extends Activity {
     private static List<Readiness.Check> phoneChecks(Context c) {
         List<Readiness.Check> l = new ArrayList<>();
         boolean arm64 = java.util.Arrays.asList(Build.SUPPORTED_64_BIT_ABIS).contains("arm64-v8a");
-        l.add(new Readiness.Check("Phone", arm64 ? Readiness.Status.PASS : Readiness.Status.FAIL,
+        l.add(new Readiness.Check("手机", arm64 ? Readiness.Status.PASS : Readiness.Status.FAIL,
                 ui(c, R.string.diagnostics_android, Build.MANUFACTURER, Build.MODEL, Build.VERSION.RELEASE, (arm64 ? ui(c, R.string.diagnostics_64_bit_arm) : ui(c, R.string.diagnostics_not_a_64_bit_arm_phone))), null));
         ActivityManager am = c.getSystemService(ActivityManager.class);
         ActivityManager.MemoryInfo m = new ActivityManager.MemoryInfo();
         am.getMemoryInfo(m);
-        l.add(new Readiness.Check(ui(c, R.string.diagnostics_memory), Readiness.Status.INFO, String.format(Locale.ROOT, "%.1f GiB as Android reports it (less than the label), %.1f GiB free now%s.",
-                m.totalMem / (double) (1L << 30), m.availMem / (double) (1L << 30), m.lowMemory ? ", which Android counts as low" : ""), null));
+        l.add(new Readiness.Check(ui(c, R.string.diagnostics_memory), Readiness.Status.INFO, String.format(Locale.ROOT, "%.1f GiB（Android 报告值，小于标签标示），当前可用 %.1f GiB%s。",
+                m.totalMem / (double) (1L << 30), m.availMem / (double) (1L << 30), m.lowMemory ? "，Android 认为这很低" : ""), null));
         boolean access = Environment.isExternalStorageManager();
         l.add(new Readiness.Check(ui(c, R.string.diagnostics_all_files_access), access ? Readiness.Status.PASS : Readiness.Status.WARNING,   // games copied into the app (GameCopy) run without it
                 access ? ui(c, R.string.diagnostics_granted) : ui(c, R.string.diagnostics_not_granted_the_app_reads_nup), "access"));
@@ -404,8 +404,8 @@ public final class ReadinessActivity extends Activity {
             File ext = c.getExternalFilesDir(null);
             long free = new StatFs((ext != null ? ext : c.getFilesDir()).getPath()).getAvailableBytes();
             double gb = free / 1e9;
-            l.add(new Readiness.Check(ui(c, R.string.diagnostics_free_storage), gb >= 10 ? Readiness.Status.PASS : Readiness.Status.WARNING, String.format(Locale.ROOT, "%.1f GB free%s", gb,
-                    gb >= 10 ? "." : ": a game's pack takes several GB."), null));
+            l.add(new Readiness.Check(ui(c, R.string.diagnostics_free_storage), gb >= 10 ? Readiness.Status.PASS : Readiness.Status.WARNING, String.format(Locale.ROOT, "%.1f GB 可用%s", gb,
+                    gb >= 10 ? "." : "：一个游戏的 pack 需要好几 GB。"), null));
         } catch (IllegalArgumentException e) { /* no such folder: left out */ }
         UsageStatsManager us = c.getSystemService(UsageStatsManager.class);
         if (am.isBackgroundRestricted()) l.add(new Readiness.Check(ui(c, R.string.screens_battery), Readiness.Status.WARNING, ui(c, R.string.diagnostics_battery_use_is_restricted_android_may), "app"));

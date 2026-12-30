@@ -110,19 +110,19 @@ public final class Catalog {
     private static String getPage(String url, String[] nextUrlOut) throws IOException {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setRequestProperty("User-Agent", "PeanutsNative");
-        c.setRequestProperty("Accept", "application/vnd.github+json");
+        c.setRequestProperty("接受", "application/vnd.github+json");
         c.setConnectTimeout(15000); c.setReadTimeout(30000);
         try (InputStream in = c.getInputStream()) {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             byte[] buf = new byte[16384]; int n;
             while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
             if (c.getResponseCode() != 200) throw new IOException("HTTP " + c.getResponseCode() + " for " + url);
-            nextUrlOut[0] = nextLink(c.getHeaderField("Link"));
+            nextUrlOut[0] = nextLink(c.getHeaderField("关联"));
             return out.toString("UTF-8");
         } finally { c.disconnect(); }
     }
 
-    /** The "rel=\"next\"" URL out of a GitHub "Link" response header (RFC 8288), or null without one (the last/only page) */
+    /** The "rel=\"next\"" URL out of a GitHub "关联" response header (RFC 8288), or null without one (the last/only page) */
     private static String nextLink(String linkHeader) {
         if (linkHeader == null) return null;
         for (String part : linkHeader.split(",")) {
@@ -149,7 +149,7 @@ public final class Catalog {
     public static String get(String url) throws IOException {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setRequestProperty("User-Agent", "PeanutsNative");
-        c.setRequestProperty("Accept", "application/vnd.github+json");
+        c.setRequestProperty("接受", "application/vnd.github+json");
         c.setConnectTimeout(15000); c.setReadTimeout(30000);
         try (InputStream in = c.getInputStream()) {
             ByteArrayOutputStream out = new ByteArrayOutputStream();

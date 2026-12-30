@@ -35,7 +35,7 @@ final class RunVersions {
         try {
             long n = Long.parseLong(v.trim());
             String l = label == null ? null : label.apply(n);
-            return n == 0 ? "0 (base)" : l != null && !l.equals(v.trim()) ? v.trim() + " (" + l + ")" : v.trim();
+            return n == 0 ? "0（基础版）" : l != null && !l.equals(v.trim()) ? v.trim() + " (" + l + ")" : v.trim();
         } catch (NumberFormatException | NullPointerException e) {
             return v == null || v.isEmpty() ? "?" : v;
         }
@@ -51,7 +51,7 @@ final class RunVersions {
             if (i > 0) b.append(", ");
             b.append(v == 0 ? "base" : "update " + v + (l != null && !l.equals(String.valueOf(v)) ? " (" + l + ")" : ""));
         }
-        return b.append("; runs ").append(withLabel(runs, label)).toString();
+        return b.append("；运行 ").append(withLabel(runs, label)).toString();
     }
 
     /**
@@ -62,13 +62,13 @@ final class RunVersions {
         StringBuilder b = new StringBuilder("[nxlaunch] pack: made for version ").append(withLabel(version, label));
         List<String> mains = new ArrayList<>();
         for (String r : builds) mains.add(r.startsWith("main=") ? r.substring(5) : r);
-        b.append(mains.isEmpty() ? ", no build row" : (mains.size() == 1 ? ", main build " : ", builds ") + String.join(" ", mains));
+        b.append(mains.isEmpty() ? ", no build row" : (mains.size() == 1 ? "，主构建 " : "，构建 ") + String.join(" ", mains));
         if (madeBy == null || madeBy.isEmpty()) b.append(", made by other tools (no made_by row)");
         else {
-            b.append(", made by ").append(madeBy);
-            if (madeBy.startsWith("app ")) b.append(madeBy.substring(4).equals(appVersion) ? " (this app)" : " (another app version: this one is " + appVersion + ")");
+            b.append("，由以下制作：").append(madeBy);
+            if (madeBy.startsWith("app ")) b.append(madeBy.substring(4).equals(appVersion) ? " （此应用）" : " (another app version: this one is " + appVersion + ")");
         }
-        return b.append(packer == null || packer.isEmpty() ? "" : ", tools " + packer).toString();
+        return b.append(packer == null || packer.isEmpty() ? "" : "，工具 " + packer).toString();
     }
 
     /** A folder game's DLC from its pack.tsv aoc row (dlc/&lt;title ID&gt;/&lt;version&gt;/…, pack_dump.dlc_romfs): null when the row is not of that shape */
@@ -101,14 +101,14 @@ final class RunVersions {
         List<String> out = new ArrayList<>();
         int given = 0;
         for (Dlc d : found) if (linked(d, links)) given++;
-        out.add("[nxlaunch] DLC files: " + (found.isEmpty() ? "none" : found.size() + ", " + given + " given to the game") + (rows.isEmpty() ? "; the pack names no DLC" : "; the pack names add-on " + joinInts(rows)));
+        out.add("[nxlaunch] DLC files: " + (found.isEmpty() ? "none" : found.size() + ", " + given + " given to the game") + (rows.isEmpty() ? "; the pack names no DLC" : "；包命名的附加内容 " + joinInts(rows)));
         for (Dlc d : found) {
             String why = linked(d, links) ? "given to the game"
-                    : !rows.contains(d.index) ? "not given: the pack has no aoc row for add-on " + d.index + " (Build again after adding DLC)"
+                    : !rows.contains(d.index) ? "not given: the pack has no aoc row for add-on " + d.index + " （添加 DLC 后重新构建）"
                     : links.keySet().stream().anyMatch(k -> k.equals(String.valueOf(d.index)) || k.startsWith(d.index + ".")) ? "not given: another copy of add-on " + d.index + " was"
                     : "not given";
             out.add("[nxlaunch] DLC " + hex(d.titleId) + (d.version >= 0 ? " v" + d.version : "") + (d.name != null && !d.name.isEmpty() ? " \"" + d.name + "\"" : "")
-                    + " (add-on " + d.index + ") in " + d.from + ": " + why);
+                    + " (add-on " + d.index + ") 在 " + d.from + ": " + why);
         }
         return out;
     }

@@ -44,7 +44,7 @@ public final class ApkDownload {
         InputStream body() throws IOException;
     }
 
-    /** An https GET of url: from a byte on ("Range", when from is above 0, only of the file with this "If-Range" tag when it is not null) */
+    /** An https GET of url: from a byte on ("范围", when from is above 0, only of the file with this "If-Range" tag when it is not null) */
     public interface Web { Answer get(String url, long from, String etag) throws IOException; }
 
     /** What the download needs from the device */
@@ -168,7 +168,7 @@ public final class ApkDownload {
             try (Answer a = web.get(url, from, from > 0 ? etag : null)) {
                 int code = a.code();
                 if (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) {
-                    String to = a.header("Location");
+                    String to = a.header("位置");
                     if (to == null || hop >= REDIRECTS) throw new Problem(Problem.Why.SERVER, "HTTP " + code + (to == null ? " without a location" : ": too many"));
                     try { url = URI.create(url).resolve(to.trim()).toString(); } catch (IllegalArgumentException e) { throw new Problem(Problem.Why.HOST, "a location that is no address"); }
                     continue;
@@ -233,7 +233,7 @@ public final class ApkDownload {
 
     static Problem full(IOException e, long rest) {
         String m = String.valueOf(e.getMessage());
-        return m.contains("ENOSPC") || m.contains("No space left") ? new Problem(Problem.Why.NO_SPACE, m) : new Problem(Problem.Why.NOT_WRITTEN, m);
+        return m.contains("ENOSPC") || m.contains("空间不足") ? new Problem(Problem.Why.NO_SPACE, m) : new Problem(Problem.Why.NOT_WRITTEN, m);
     }
 
     /** A file's SHA-256, its size checked first by the caller's; p gets the bytes read */

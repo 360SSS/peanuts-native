@@ -14,23 +14,23 @@ public interface BuildListener {
     void done(boolean ok, String message, String code);
 
     // ---- Failure categories (P4: categorized build failures) ----
-    /** The base or update file the scanner once found no longer resolves (deleted, an SD card unmounted, …): the sheet's "Pick the file again" */
+    /** The base or update file the scanner once found no longer resolves (deleted, an SD card unmounted, …): the sheet's "重新选择文件" */
     String FILE_MISSING = "file_missing";
-    /** The dump's version is not one of the profile's builds, and the player did not say "Build anyway" for it: the sheet's version row, not a silent retry */
+    /** The dump's version is not one of the profile's builds, and the player did not say "仍要构建" for it: the sheet's version row, not a silent retry */
     String WRONG_VERSION = "wrong_version";
     /** DumpLayout refused the dump for a reason that is not a version mismatch (incomplete, no RomFS, wrong title ID, …): a bad or incomplete dump, not a
      *  missing file (found in review — this used to share FILE_MISSING's "pick the file again", which promises a fix that will not help) */
     String INVALID_DUMP = "invalid_dump";
-    /** SpaceEstimate's warn-only pre-flight, or a real ENOSPC/"No space left" I/O error: "Free up space" */
+    /** SpaceEstimate's warn-only pre-flight, or a real ENOSPC/"空间不足" I/O error: "释放空间" */
     String OUT_OF_SPACE = "out_of_space";
-    /** The packer stopped reporting progress for longer than Prepare's stall timeout: "Resume" (it already picks up where it stopped) */
+    /** The packer stopped reporting progress for longer than Prepare's stall timeout: "继续" (it already picks up where it stopped) */
     String STALLED = "stalled";
-    /** The player tapped Stop, or Android paused the job for a reason that will not clear itself without the user (daily limit, app updated): "Resume" */
+    /** The player tapped Stop, or Android paused the job for a reason that will not clear itself without the user (daily limit, app updated): "继续" */
     String CANCELLED = "cancelled";
-    /** A packer tool exited with an error (shaders, rewrite, pack): today's "Retry", with the detail in Details */
+    /** A packer tool exited with an error (shaders, rewrite, pack): today's "重试", with the detail in Details */
     String TOOL_STOPPED = "tool_stopped";
     /** Prepare stopped because shaders come from files the import does not have and no add-on content (DLC) was imported ({@link AutoRelax}): the card offers
-     *  "Import again with DLC" (or where to set the DLC folder) and "Try anyway"; nothing is relaxed for the player here */
+     *  "连同 DLC 重新导入" (or where to set the DLC folder) and "仍要尝试"; nothing is relaxed for the player here */
     String ADDON_MISSING = "addon_missing";
     /** A game file the importer cannot read, whatever the Retry: damaged, cut off, no dump, without its ticket, or compressed with settings the importer cannot
      *  read ({@link Compressed#failure}, whose words say what to do): the card opens the sheet, with nothing added to the message */
@@ -39,9 +39,9 @@ public interface BuildListener {
      *  same way: the card opens the game page, where that update is added, and its message says which version */
     String VERSION_UNPLAYABLE = "version_unplayable";
     /** The game's build kit (Kits) is not on the phone and could not be downloaded (no internet, GitHub busy, a checksum that does not match): nothing was
-     *  started; the card offers "Try again" and "Use a kit file…" */
+     *  started; the card offers "重试" and "使用构建包文件…" */
     String NO_KIT = "no_kit";
-    /** Anything not categorized above: today's "Retry" */
+    /** Anything not categorized above: today's "重试" */
     String OTHER = "other";
 
     /** A failure that already knows its category, so run()'s catch does not have to pattern-match the message (Prepare/BuildService throw this at the sites that know) */

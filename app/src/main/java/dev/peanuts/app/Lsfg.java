@@ -66,7 +66,7 @@ final class Lsfg {
     }
     static boolean on(Context c) { return choice(c) != FrameGenChoice.OFF; }
     static boolean on(Context c, String titleId) { return choice(c, titleId) != FrameGenChoice.OFF; }
-    /** LSFG chosen and no Lossless.dll found: the rows and Settings say so, and the host reports "no Lossless.dll" (never ZeroFG in its place) */
+    /** LSFG chosen and no Lossless.dll found: the rows and Settings say so, and the host reports "没有 Lossless.dll" (never ZeroFG in its place) */
     static boolean needsDll(Context c, String titleId) { return choice(c, titleId) == FrameGenChoice.LSFG && find(c) == null; }
     /** Settings' row and the game page's row: Off, ZeroFG with 2x, LSFG with 60 fps, or LSFG needing your Lossless.dll */
     static String summary(Context c, String titleId) {
@@ -202,7 +202,7 @@ final class Lsfg {
         st.setTextSize(12);
         box.addView(st);
         TextView l2 = new TextView(c); l2.setText(ui(c, R.string.game_target_frame_rate)); opts.addView(l2);
-        opts.addView(radios(c, TARGETS, target(c), new String[]{"Fixed", "60", "90", "120"}, v -> { target(c, v); vis.run(); apply.run(); }));
+        opts.addView(radios(c, TARGETS, target(c), new String[]{"固定", "60", "90", "120"}, v -> { target(c, v); vis.run(); apply.run(); }));
         TextView l1 = new TextView(c); l1.setText(ui(c, R.string.game_frames_per_game_frame)); fixed.addView(l1);
         fixed.addView(radios(c, MULTS, multiplier(c), new String[]{"2x", "3x", "4x"}, v -> { multiplier(c, v); apply.run(); }));
         opts.addView(fixed);

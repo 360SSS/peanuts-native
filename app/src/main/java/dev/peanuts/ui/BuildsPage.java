@@ -232,7 +232,7 @@ public final class BuildsPage {
             h.addView(off, ol);
         }
         View set = Library.headerAction(a, R.drawable.ic_settings, ui(a, R.string.look_settings), ui(a, R.string.build_settings_the_build_folder_only_while), null,
-                Haptics.on(Haptics.Word.CLICK, v -> dev.peanuts.app.GamePagePort.showSettings(a, "Folders")));
+                Haptics.on(Haptics.Word.CLICK, v -> dev.peanuts.app.GamePagePort.showSettings(a, "文件夹")));
         h.addView(set, PUi.wrap());
         PUi.add(c, h, 0);
     }
@@ -430,7 +430,7 @@ public final class BuildsPage {
             else t.setText("");
         }
         boolean hot = BuildPipeline.goOnOffered(n.titleId);
-        String paused = hot ? "Waiting: the phone is hot. It goes on from where it stopped when it has cooled down. If it does not feel hot, tap Go on anyway." : null;
+        String paused = hot ? "等待中：手机过热。冷却后会从停下的地方继续。如果摸起来不热，点「仍要继续」。" : null;
         if (nowWait != null) { nowWait.setText(paused); nowWait.setVisibility(paused == null ? View.GONE : View.VISIBLE); }
         if (nowGoOn != null) nowGoOn.setVisibility(hot ? View.VISIBLE : View.GONE);
     }
@@ -479,7 +479,7 @@ public final class BuildsPage {
             keyed.add(go);
             first = go;
         } else if (BuildQueue.WAIT_CHARGER.equals(w) || BuildQueue.WAIT_NIGHT.equals(w)) {   // the player's own wait: where to turn it off
-            Button set = PUi.button(a, ui(a, R.string.look_settings), PUi.Kind.TONAL, Haptics.on(Haptics.Word.CLICK, v -> dev.peanuts.app.GamePagePort.showSettings(a, "Builds")));
+            Button set = PUi.button(a, ui(a, R.string.look_settings), PUi.Kind.TONAL, Haptics.on(Haptics.Word.CLICK, v -> dev.peanuts.app.GamePagePort.showSettings(a, "构建")));
             PUi.add(card, set, 12, PUi.wrap());
             keyed.add(set);
             first = set;
@@ -640,7 +640,7 @@ public final class BuildsPage {
         }
     }
 
-    /** "Today", "Yesterday", the weekday this week, else the date */
+    /** "今天", "昨天", the weekday this week, else the date */
     private static String dayWords(Activity a, long t) {
         Calendar now = Calendar.getInstance(), then = Calendar.getInstance();
         then.setTimeInMillis(t);
@@ -840,9 +840,9 @@ public final class BuildsPage {
         if (a == null) return;
         BuildSteps.Now n = BuildSteps.now(a);
         int waiting = BuildPipeline.queue(a).waiting().size();
-        String text = n != null ? n.name + " builds now" + (waiting == 0 ? "." : waiting == 1 ? ", and 1 game waits." : ", and " + waiting + " games wait.")
-                : waiting > 0 ? waiting + (waiting == 1 ? " game waits." : " games wait.") : "Nothing builds now. History shows the builds that ended.";
-        show(a, start("page", "build", "Builds", text, null), keys(new String[] {"B", "Home"}, new String[] {"L", ""}, new String[] {"R", "Tabs"}));
+        String text = n != null ? n.name + " builds now" + (waiting == 0 ? "." : waiting == 1 ? "，还有 1 个游戏在等待。" : "，以及 " + waiting + " games wait.")
+                : waiting > 0 ? waiting + (waiting == 1 ? " game waits." : " games wait.") : "当前没有正在构建的内容。“历史记录”会显示已结束的构建。";
+        show(a, start("page", "build", "构建", text, null), keys(new String[] {"B", "主页"}, new String[] {"L", ""}, new String[] {"R", "页签"}));
     }
 
     private static void explainRunning(Activity a) {
@@ -861,7 +861,7 @@ public final class BuildsPage {
         e.key = "builds:" + key;
         e.icon = icon;
         e.title = title;
-        e.place = NOW.equals(tab) ? "Builds, now" : "Builds, history";
+        e.place = NOW.equals(tab) ? "构建，立即" : "构建、历史记录";
         e.text = text == null ? "" : text;
         e.value = value;
         return e;

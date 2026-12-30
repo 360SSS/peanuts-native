@@ -21,7 +21,7 @@ import dev.peanuts.ctl.PcWatch;
 
 /**
  * What the PC does for this device and what it can bring (peanuts-docs/development/CONTROL.md, "A file from the PC"), while the PC's pc.json counts (PcWatch.now):
- * the PC bar at the top of Home (on a device with a second screen, a card there instead), the "On your PC" shelf at the end of Home with Get it, a game
+ * the PC bar at the top of Home (on a device with a second screen, a card there instead), the "在电脑上" shelf at the end of Home with Get it, a game
  * page's Get the update from the PC, and Settings › Library's Ignore PCs with the last PC. Each view follows PcWatch by itself while it is in a window.
  */
 final class PcBar {
@@ -86,14 +86,14 @@ final class PcBar {
         v.setVisibility(on ? View.VISIBLE : View.GONE);
         if (!on) return;
         ((TextView) v.findViewWithTag("text")).setText(pc.barText);
-        ((TextView) v.findViewWithTag("from")).setText(pc.hold ? PUi.joined(pc.name, "Do not unplug") : pc.name);
+        ((TextView) v.findViewWithTag("from")).setText(pc.hold ? PUi.joined(pc.name, "请勿拔出") : pc.name);
         ProgressBar bar = v.findViewWithTag("progress");
         bar.setVisibility(pc.progress == null ? View.GONE : View.VISIBLE);
         if (pc.progress != null) bar.setProgress((int) Math.round(pc.progress * 1000));
-        v.setContentDescription(pc.barText + ". " + pc.name + (pc.hold ? ". Do not unplug." : ""));
+        v.setContentDescription(pc.barText + ". " + pc.name + (pc.hold ? "。请勿拔出。" : ""));
     }
 
-    /** Home's "On your PC" shelf (Library.render, at the end): the PC's offers of new games, each with Get it; hidden while there are none */
+    /** Home's "在电脑上" shelf (Library.render, at the end): the PC's offers of new games, each with Get it; hidden while there are none */
     static View shelf(Activity a) {
         LinearLayout box = new LinearLayout(a);
         box.setOrientation(LinearLayout.VERTICAL);
@@ -134,7 +134,7 @@ final class PcBar {
     /** Get it was tapped on this game, or the PC already builds or copies it */
     private static boolean waits(PcLink.Offer o, String want) { return o.progress != null || PcWatch.asked(o.titleId, want); }
 
-    /** The progress line under "The PC is getting it ready": hidden until the PC says how far it is */
+    /** The progress line under "电脑正在准备": hidden until the PC says how far it is */
     private static ProgressBar progressLine(Context c, String titleId) {
         ProgressBar p = PUi.progress(c);
         p.setMax(1000);
@@ -206,7 +206,7 @@ final class PcBar {
     /** Settings › Library › Ignore PCs: its value, the last PC whose file counted and when ("Last PC: DESKTOP-4F2K, today 14:02") */
     static String lastLine(Context c) {
         Object[] last = PcWatch.last(c);
-        if (last == null) return "No PC has connected yet";
+        if (last == null) return "尚无电脑连接";
         long at = (Long) last[1];
         String when = DateUtils.isToday(at) ? ui(c, R.string.home_today, DateUtils.formatDateTime(c, at, DateUtils.FORMAT_SHOW_TIME))
                 : DateUtils.formatDateTime(c, at, DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_TIME | DateUtils.FORMAT_ABBREV_MONTH);

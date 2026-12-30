@@ -8,7 +8,7 @@ import java.util.List;
  * The ten sections of Settings (in place of one long page), as data: each section's label, icon,
  * line under its title and groups, and in each group the rows by their title as Settings builds them (upstream's MainActivity.buildSettings and
  * LibrarySettings.add), each with the Peanuts icon of its tile. SettingsPage puts the rows Settings built into these places. A row this table does not
- * know (upstream added one) goes to the section of the heading it was built under, in a group "More", so nothing is lost after an update.
+ * know (upstream added one) goes to the section of the heading it was built under, in a group "更多", so nothing is lost after an update.
  * Plain Java, no Android: tests/test_settings_sections.py runs SettingsSectionsJvmTest on it.
  */
 public final class SettingsSections {
@@ -37,7 +37,7 @@ public final class SettingsSections {
         }
     }
 
-    /** Where a row goes: its section and its group's label ("More" for a row the table does not know) */
+    /** Where a row goes: its section and its group's label ("更多" for a row the table does not know) */
     public static final class Place {
         public final Section section;
         public final String group;
@@ -46,73 +46,73 @@ public final class SettingsSections {
         @Override public String toString() { return section.key + "/" + group; }
     }
 
-    public static final String MORE = "More";
-    private static final String DEFAULTS = "For every game. A game's own settings come first.";
+    public static final String MORE = "更多";
+    private static final String DEFAULTS = "适用于所有游戏。游戏自己的设置优先。";
 
     private static Row r(String title, String icon) { return new Row(title, icon); }
 
     public static final List<Section> ALL = Collections.unmodifiableList(java.util.Arrays.asList(
-            new Section("library", "Library", "library", "Where the app finds your games, the space they take and the time you played.",
-                    new Group("Folders", r("Game folder", "folder-games"), r("Update and DLC folder", "addons"), r("Build folder", "folder-build"), r("Saves folder", "folder-saves"), r("Frontend pictures", "picture"), r("Frontend folder", "external"), r("Add folder", "add"),
-                            r("Folders", "folder"), r("Rescan", "search")),
-                    new Group("Builds", r("Only while charging", "battery"), r("Overnight", "sleep")),
-                    new Group("PC", r("Ignore PCs", "link")),
-                    new Group("Space", r("Load NSP / XCI directly", "storage"), r("Free up space", "trash"), r("Storage", "storage")),
-                    new Group("Play time", r("Played", "clock"))),
-            new Section("console", "Console", "console", "What games find on a console of their own: its keys, its firmware, its language and its clock.",
-                    new Group("Keys and firmware", r("Keys", "key"), r("Firmware", "firmware")),
-                    new Group("Language", r("Console language", "language")),
-                    new Group("Clock", r("Time of day", "clock"))),
-            new Section("graphics", "Graphics", "driver", DEFAULTS,
-                    new Group("Driver", r("GPU driver", "driver")),
-                    new Group("Picture", r("Console mode", "docked"), r("Resolution", "resolution"), r("Resolution scale", "scale"), r("Upscaler", "upscale"),
-                            r("FSR sharpness", "sharpness"), r("CRT filter", "crt"), r("CRT filter on the bottom screen", "crt"), r("Dynamic resolution", "dynamic")),
-                    new Group("Speed", r("Frame rate cap", "gauge"), r("Frame generation", "frame-gen"), r("Frame generation options", "frame-gen"), r("Use fast cores", "cores"), r("Learn shaders while playing", "shader-learn"), r("Overlay", "overlay"))),
-            new Section("controls", "Controls", "controller", DEFAULTS,
-                    new Group("Controllers", r("Controllers", "controller")),
-                    new Group("Touch", r("On-screen controller", "touch-controls")),
-                    new Group("In game", r("Controller: in-game panel", "controller"), r("Quick menu button", "menu"))),
+            new Section("library", "游戏库", "library", "管理游戏文件夹、存储空间和游玩时长。",
+                    new Group("文件夹", r("游戏文件夹", "folder-games"), r("更新与 DLC 文件夹", "addons"), r("构建文件夹", "folder-build"), r("存档文件夹", "folder-saves"), r("前端图片", "picture"), r("前端文件夹", "external"), r("添加文件夹", "add"),
+                            r("文件夹", "folder"), r("重新扫描", "search")),
+                    new Group("构建", r("仅在充电时构建", "battery"), r("夜间构建", "sleep")),
+                    new Group("电脑", r("忽略电脑", "link")),
+                    new Group("存储空间", r("直接读取 NSP / XCI", "storage"), r("释放空间", "trash"), r("存储", "storage")),
+                    new Group("游玩时间", r("游玩时长", "clock"))),
+            new Section("console", "主机", "console", "设置游戏使用的主机密钥、固件、语言和时钟。",
+                    new Group("密钥与固件", r("密钥", "key"), r("固件", "firmware")),
+                    new Group("语言", r("主机语言", "language")),
+                    new Group("时钟", r("时间", "clock"))),
+            new Section("graphics", "图像", "driver", DEFAULTS,
+                    new Group("驱动", r("GPU 驱动", "driver")),
+                    new Group("画面", r("主机模式", "docked"), r("分辨率", "resolution"), r("分辨率缩放", "scale"), r("升频器", "upscale"),
+                            r("FSR 锐度", "sharpness"), r("CRT 滤镜", "crt"), r("底屏 CRT 滤镜", "crt"), r("动态分辨率", "dynamic")),
+                    new Group("性能", r("帧率上限", "gauge"), r("帧生成", "frame-gen"), r("帧生成选项", "frame-gen"), r("使用高性能核心", "cores"), r("在游玩时学习着色器", "shader-learn"), r("游戏内叠加层", "overlay"))),
+            new Section("controls", "操控", "controller", DEFAULTS,
+                    new Group("控制器", r("控制器", "controller")),
+                    new Group("触控", r("屏幕控制器", "touch-controls")),
+                    new Group("游戏内", r("控制器：游戏内面板", "controller"), r("快捷菜单按钮", "menu"))),
             // Screens: a device without a second screen builds no row of Second screen (LibrarySettings), so the group is not there (ScreensCard names its rows)
-            new Section("screens", "Screens", "companion", "What each screen shows, where the companion goes, and when the screen stays on.",
-                    new Group("Second screen", r("Bottom screen", "companion"), r("Games without a companion", "screens-cover"), r("Swap screens", "swap-off"),
-                            r("Match main screen brightness", "sun")),
-                    new Group("Companion", r("Companion beside the game", "beside"), r("Companion on a TV", "tv-companion")),
-                    new Group("TV", r("TV and monitors", "tv")),
-                    new Group("Display", r("Screen rotation", "screen-landscape"), r("Arrange screens", "picture"), r("Keep the screen on while preparing", "awake"))),
-            new Section("users", "Users", "user", "Who plays, and the Miis and amiibo games can use.",
-                    new Group("Users", r("Users", "user")),
-                    new Group("Miis", r("Miis", "mii")),
-                    new Group("amiibo", r("amiibo", "amiibo"), r("amiibo pictures", "amiibo"))),
-            new Section("app", "App", "settings", "How the app looks and feels, its pop-ups, its in-game panel, and its updates.",
-                    new Group("For your games", r("Build kits", "kit"), r("Companions", "companion")),
-                    new Group("Look", r("Home view", "library"), r("Theme", "contrast"), r("App language", "language")),
-                    new Group("Feel", r("Haptics", "haptics"), r("Motion", "motion"), r("Sounds", "sound")),
-                    new Group("Pop-ups", r("Pop-ups", "info"), r("Place in games", "aim"), r("Pop-up time", "clock"), r("Pop-up size", "resize"),
-                            r("Pop-ups at once", "layers"), r("Pop-up sound", "sound")),
-                    new Group("In-game panel", r("Mods tab", "mods")),
-                    new Group("Updates", r("App update", "download"), r("Check for updates", "update"), r("Changelog", "log"), r("Beta updates", "update"), r("Mod kits", "kit")),
-                    new Group("Account", r("peanuts-native.dev", "user"), r("My reports", "list"), r("Report updates", "update")),
-                    new Group("Extras", r("Smooth Experience", "peanut"), r("Start screen", "play"), r("Preparing graphics notice", "hourglass"),
-                            r("Graphics driver notice", "driver"), r("Play with other apps' sound", "audio"))),
-            new Section("help", "Help", "info", "Checks for this device, the log, and answers to common questions.",
-                    new Group("Checks", r("Readiness check", "check"), r("Graphics self-test", "self-test")),
-                    new Group("Questions and logs", r("Questions and answers", "question"), r("Share log", "share"), r("Send log", "share"))),
-            new Section("developer", "Developer", "developer", "For testing and for adb. Leave these as they are unless you were asked to change one.",
-                    new Group("Testing", r("Advanced", "settings"), r("Tester settings", "flask"), r("ADB control (debug)", "usb"), r("Developer view", "terminal"))),
-            new Section("about", "About", "peanut", "The app, the games in it and the people who made it.")));
+            new Section("screens", "屏幕", "companion", "设置各屏幕的显示内容、副屏界面的位置和屏幕常亮条件。",
+                    new Group("第二屏幕", r("底屏", "companion"), r("没有副屏界面的游戏", "screens-cover"), r("交换屏幕", "swap-off"),
+                            r("匹配主屏亮度", "sun")),
+                    new Group("副屏界面", r("并排显示副屏界面", "beside"), r("在电视上显示副屏界面", "tv-companion")),
+                    new Group("电视", r("电视与显示器", "tv")),
+                    new Group("显示", r("屏幕旋转", "screen-landscape"), r("排列屏幕", "picture"), r("准备游戏时保持屏幕常亮", "awake"))),
+            new Section("users", "用户", "user", "设置玩家以及游戏可使用的 Mii 和 amiibo。",
+                    new Group("用户", r("用户", "user")),
+                    new Group("Mii", r("Mii", "mii")),
+                    new Group("amiibo", r("amiibo", "amiibo"), r("amiibo 图片", "amiibo"))),
+            new Section("app", "应用", "settings", "调整外观、操作反馈、弹窗、游戏内面板和更新。",
+                    new Group("游戏相关", r("构建套件", "kit"), r("游戏伴侣", "companion")),
+                    new Group("外观", r("主页视图", "library"), r("主题", "contrast"), r("应用语言", "language")),
+                    new Group("交互", r("触感反馈", "haptics"), r("动效", "motion"), r("音效", "sound")),
+                    new Group("弹窗", r("弹窗", "info"), r("游戏内位置", "aim"), r("弹窗时长", "clock"), r("弹窗大小", "resize"),
+                            r("同时显示的弹窗数", "layers"), r("弹窗声音", "sound")),
+                    new Group("游戏内面板", r("模组标签页", "mods")),
+                    new Group("更新", r("应用更新", "download"), r("检查更新", "update"), r("更新日志", "log"), r("测试版更新", "update"), r("模组套件", "kit")),
+                    new Group("账号", r("peanuts-native.dev", "user"), r("我的报告", "list"), r("报告更新", "update")),
+                    new Group("其他", r("流畅体验", "peanut"), r("启动画面", "play"), r("图形准备提示", "hourglass"),
+                            r("图形驱动提示", "driver"), r("与其他应用的声音一起播放", "audio"))),
+            new Section("help", "帮助", "info", "设备运行检查、日志和常见问题。",
+                    new Group("检查", r("运行环境检查", "check"), r("图形自检", "self-test")),
+                    new Group("问答与日志", r("常见问题", "question"), r("分享日志", "share"), r("发送日志", "share"))),
+            new Section("developer", "开发者", "developer", "测试和 ADB 选项。未经要求请保持原样。",
+                    new Group("测试", r("高级设置", "settings"), r("测试者设置", "flask"), r("ADB 控制（调试）", "usb"), r("开发者视图", "terminal"))),
+            new Section("about", "关于", "peanut", "关于应用、所含游戏和开发者。")));
 
     /** What each section holds, in a few words: a tablet's tile of it (SettingsPage's hub) */
     private static final String[][] SUMMARY = {
-            {"library", "Game, update and DLC folders, builds, space and play time"}, {"console", "Keys, firmware, language and the clock"},
-            {"graphics", "GPU driver, picture and speed"}, {"controls", "Buttons, touch controls and the controller"},
-            {"screens", "Both screens, the companion, a TV, rotation, keeping the screen on"}, {"users", "Users, Miis and amiibo"},
-            {"app", "Home view, theme, haptics, motion, sounds, pop-ups, the in-game panel, updates, Smooth Experience and other apps' sound"},
-            {"help", "Readiness check, self-test, log and answers"}, {"developer", "Advanced, tester settings, adb and Developer view"},
-            {"about", "The app, its games, credits, licenses and Peanuts cracked"}};
+            {"library", "游戏、更新和 DLC 文件夹、构建、存储空间与游玩时长"}, {"console", "密钥、固件、语言和时钟"},
+            {"graphics", "GPU 驱动、画面和性能"}, {"controls", "按键、触控和控制器"},
+            {"screens", "双屏、副屏界面、电视、旋转和常亮设置"}, {"users", "用户、Mii 和 amiibo"},
+            {"app", "主页视图、主题、触感、动态效果、音效、弹窗、游戏内面板、更新、Smooth Experience 和其他应用的声音"},
+            {"help", "设备检查、图像自检、日志和常见问题"}, {"developer", "高级设置、测试选项、ADB 和开发者视图"},
+            {"about", "应用信息、游戏目录、鸣谢、许可证和敲开的花生数量"}};
 
     /** A section's few words of what it holds; its line when there are none. Screens' on a device without a second screen speaks of one screen */
     public static String summary(Section s, DeviceScreens.Kind kind) {
-        if (s.key.equals("screens") && kind != DeviceScreens.Kind.TWO_SCREENS) return "The companion beside the game, a TV, rotation, keeping the screen on";
+        if (s.key.equals("screens") && kind != DeviceScreens.Kind.TWO_SCREENS) return "同屏显示副屏界面、电视、屏幕旋转和保持亮屏";
         for (String[] x : SUMMARY) if (x[0].equals(s.key)) return x[1];
         return s.line;
     }
@@ -124,8 +124,8 @@ public final class SettingsSections {
 
     /** The rows whose values a phone's card of a section shows (SettingsPage's overview), each as its row's title then the word it is shown under */
     private static final String[][] GLANCE = {
-            {"library", "Played", "Played"}, {"graphics", "GPU driver", "Driver", "Frame rate cap", "Frame rate"},
-            {"screens", "Bottom screen", "Bottom screen"}, {"app", "Theme", "Theme", "Home view", "Home"}};
+            {"library", "游玩时长", "游玩时长"}, {"graphics", "GPU 驱动", "驱动", "帧率上限", "帧率"},
+            {"screens", "底屏", "底屏"}, {"app", "主题", "主题", "主页视图", "主页"}};
 
     /** A longer value is a sentence about its row (what it does, what to pick), not what it is set to */
     static final int GLANCE_LONGEST = 26;
@@ -153,11 +153,11 @@ public final class SettingsSections {
     static CharSequence shorten(String title, CharSequence v) {
         if (v == null) return null;
         String t = v.toString();
-        if (title.equals("Played")) {
+        if (title.equals("游玩时长")) {
             int at = t.indexOf(" across ");
             return at > 0 ? t.substring(0, at) : t;
         }
-        if (title.equals("GPU driver")) {
+        if (title.equals("GPU 驱动")) {
             int at = t.indexOf(" (");
             if (at > 0 && t.endsWith(")")) t = t.substring(0, at);
             return t.length() > GLANCE_LONGEST ? t.substring(0, GLANCE_LONGEST - 1).trim() + "\u2026" : t;
@@ -167,10 +167,10 @@ public final class SettingsSections {
 
     /** What each section holds in the fewest words: a phone's card of it when it has no value to show */
     private static final String[][] BRIEF = {
-            {"library", "Folders, builds and space"}, {"console", "Keys, firmware and the clock"}, {"graphics", "Driver, picture and speed"},
-            {"controls", "Buttons, touch and controller"}, {"screens", "Companion, TV and rotation"}, {"users", "Users, Miis and amiibo"},
-            {"app", "Look, feel and updates"}, {"help", "Checks, log and answers"}, {"developer", "Advanced and testing"},
-            {"about", "The app, credits and licenses"}};
+            {"library", "文件夹、构建和存储空间"}, {"console", "密钥、固件和时钟"}, {"graphics", "驱动、画面和性能"},
+            {"controls", "按键、触控和控制器"}, {"screens", "副屏界面、电视和屏幕旋转"}, {"users", "用户、Mii 和 amiibo"},
+            {"app", "外观、反馈和更新"}, {"help", "检查、日志和常见问题"}, {"developer", "高级选项与测试"},
+            {"about", "应用信息、鸣谢和许可证"}};
 
     public static String brief(Section s) {
         for (String[] x : BRIEF) if (x[0].equals(s.key)) return x[1];
@@ -182,14 +182,14 @@ public final class SettingsSections {
      * for it. A row with a switch has the pairs "on" and "off" instead. A value that starts otherwise (upstream changed its text) keeps the table's icon
      */
     static final String[][] BY_VALUE = {
-            {"Bottom screen", "On", "companion", "Off", "screens-android"},
-            {"Games without a companion", "The game's cover", "screens-cover", "Stats", "gauge", "Android's", "screens-android", "Needs", "screens-android"},
-            {"Swap screens", "On", "swap-on", "Off", "swap-off"},
-            {"Companion beside the game", "on", "beside", "off", "screen-landscape"},
-            {"Companion on a TV", "on", "tv-companion", "off", "tv"},
-            {"Screen rotation", "Automatic", "screen-rotate", "Landscape", "screen-landscape", "Reverse", "screen-landscape-reverse"},
-            {"Keep the screen on while preparing", "on", "awake", "off", "sleep"},
-            {"Console mode", "Docked", "docked", "Handheld", "console"}};
+            {"底屏", "开启", "companion", "关闭", "screens-android"},
+            {"没有副屏界面的游戏", "游戏封面", "screens-cover", "性能数据", "gauge", "Android's", "screens-android", "需要", "screens-android"},
+            {"交换屏幕", "开启", "swap-on", "关闭", "swap-off"},
+            {"并排显示副屏界面", "on", "beside", "off", "screen-landscape"},
+            {"在电视上显示副屏界面", "on", "tv-companion", "off", "tv"},
+            {"屏幕旋转", "自动", "screen-rotate", "横屏", "screen-landscape", "反转", "screen-landscape-reverse"},
+            {"准备游戏时保持屏幕常亮", "on", "awake", "off", "sleep"},
+            {"主机模式", "底座模式", "docked", "掌机", "console"}};
 
     /** Whether the row's icon follows its value (BY_VALUE) */
     public static boolean followsValue(String title) {
@@ -216,8 +216,8 @@ public final class SettingsSections {
 
     /** Upstream's headings of the one long page, and the section their rows belong to now (for a row the table does not know, and for Ctl's old names) */
     private static final String[][] HEADINGS = {
-            {"Library", "library"}, {"Updates", "app"}, {"Display", "screens"}, {"Controls", "controls"}, {"Performance and picture", "graphics"},
-            {"Game defaults", "graphics"}, {"System", "console"}, {"Help", "help"}, {"About", "about"}};
+            {"游戏库", "library"}, {"更新", "app"}, {"显示", "screens"}, {"操控", "controls"}, {"性能与画面", "graphics"},
+            {"游戏默认设置", "graphics"}, {"跟随系统", "console"}, {"帮助", "help"}, {"关于", "about"}};
 
     public static Section section(String key) {
         for (Section s : ALL) if (s.key.equals(key)) return s;
@@ -254,7 +254,7 @@ public final class SettingsSections {
         return out;
     }
 
-    /** The group order of a section, with "More" last for rows the table does not know */
+    /** The group order of a section, with "更多" last for rows the table does not know */
     public static List<String> groupOrder(Section s) {
         List<String> out = new ArrayList<>();
         for (Group g : s.groups) out.add(g.label);

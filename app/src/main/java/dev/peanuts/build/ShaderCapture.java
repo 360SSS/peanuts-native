@@ -36,7 +36,7 @@ public final class ShaderCapture {
     public static File save(Activity a) throws IOException {
         if (!active(a)) return null;
         File save = new File(a.getIntent().getStringExtra(SAVE));
-        if (!save.isDirectory() && !save.mkdirs()) throw new IOException("Finishing graphics setup could not make its folder.");
+        if (!save.isDirectory() && !save.mkdirs()) throw new IOException("完成图形设置时无法创建其文件夹。");
         return save;
     }
 
@@ -89,7 +89,7 @@ public final class ShaderCapture {
         catch (IOException e) { android.util.Log.w("peanuts.build", "capture error: " + e); }
     }
 
-    private static final String NOT_READY = "This phone is not ready for the game, so its graphics setup cannot finish. ";
+    private static final String NOT_READY = "这台手机尚未为游戏做好准备，因此无法完成图形设置。";
 
     /** {@link #failure}'s reason on a phone that fails the readiness check, in a player's words: missing "Missing: a, b", otherDriver whether the app has other
      *  GPU drivers for this GPU; line, the check's line for the log */
@@ -98,7 +98,7 @@ public final class ShaderCapture {
     }
 
     /** What the build says for the reason the game's side wrote: the card shows the first line, Details the rest */
-    static String failed(String why) { return why.startsWith(NOT_READY) ? why : "Finishing graphics setup stopped. " + Prepare.RETRY_SHARE + "\n" + why; }
+    static String failed(String why) { return why.startsWith(NOT_READY) ? why : "完成图形设置已停止。" + Prepare.RETRY_SHARE + "\n" + why; }
 
     static File error(File dir) { return new File(dir, "capture-error.txt"); }
 }

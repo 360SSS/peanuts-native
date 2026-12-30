@@ -16,7 +16,7 @@ final class Native {
     /** Loads the host of a game this APK runs (Profile). Throws IllegalStateException with a sentence for the user when it has none, or another game's is loaded */
     static synchronized void load(String titleId) {
         if (titleId.equals(loaded)) return;
-        if (loaded != null) throw new IllegalStateException("this process runs the host of " + loaded + ", not " + titleId);
+        if (loaded != null) throw new IllegalStateException("this process runs the host of " + loaded + "，不是 " + titleId);
         String why = Profile.missing(titleId, null);
         if (why != null) throw new IllegalStateException(why);
         try {

@@ -47,9 +47,9 @@ final class UpdateHint {
     private static String word() {
         switch (Updates.phase()) {
             case RUNNING: return Updates.done() * 100 / Math.max(1, Updates.total()) + "%";
-            case PAUSED: return "Paused";
-            case READY: case INSTALLING: return "Install";
-            default: return "Update";
+            case PAUSED: return "已暂停";
+            case READY: case INSTALLING: return "安装";
+            default: return "更新";
         }
     }
 
@@ -59,12 +59,12 @@ final class UpdateHint {
         if (o == null) return "";
         String v = "Version " + UpdatePage.offered(o.version) + (o.beta ? " (beta)" : ""), part = Math.round(Updates.done() / 1048576.0) + " of " + Problem.mb(Updates.total());
         switch (Updates.phase()) {
-            case RUNNING: return v + ", downloading, " + part;
-            case PAUSED: return v + ", paused at " + part;
+            case RUNNING: return v + "，正在下载，" + part;
+            case PAUSED: return v + "，已暂停于 " + part;
             case READY: return v + " is downloaded and ready to install";
             case INSTALLING: return v + " is being installed";
             case FAILED: return v + ". " + Updates.problem().why.title;
-            default: return v + " is available, " + Problem.mb(o.apk.size);
+            default: return v + " 已可用， " + Problem.mb(o.apk.size);
         }
     }
 }

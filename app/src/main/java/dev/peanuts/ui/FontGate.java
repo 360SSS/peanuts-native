@@ -46,7 +46,7 @@ final class FontGate {
         return needs(titleId) ? ui(a, R.string.home_stops_at_startup_with_androids_fonts, name) : null;
     }
 
-    /** Runs {@code go} at once when the game can start; else a dialog with "Choose firmware…" and "Play anyway" (which runs it) */
+    /** Runs {@code go} at once when the game can start; else a dialog with "选择固件…" and "仍要游玩" (which runs it) */
     static void check(Activity a, String titleId, String name, Runnable go) {
         String why = refusal(a, titleId, name);
         if (why == null) { go.run(); return; }

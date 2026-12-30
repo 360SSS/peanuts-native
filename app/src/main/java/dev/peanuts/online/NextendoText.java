@@ -9,23 +9,23 @@ public final class NextendoText {
     private NextendoText() {}
 
     // ---- Settings › Users: the chosen user's Online account row ----
-    public static final String ROW = "Online account";
-    public static final String NOT_CONNECTED = "Nextendo, not connected. For games' own online modes.";
-    public static final String PEANUTS_ONLINE = "Peanuts Online", NOT_CONNECTED_SHORT = "Nextendo, not connected";   // a phone: the user's Peanuts Online button
-    public static final String NO_APPLICATION = "This version of Peanuts can't sign in to Nextendo.";
-    public static final String CONNECT = "Connect", DISCONNECT = "Disconnect", SIGN_IN_AGAIN = "Sign in again";
+    public static final String ROW = "在线账号";
+    public static final String NOT_CONNECTED = "Nextendo，未连接。用于游戏自身的在线模式。";
+    public static final String PEANUTS_ONLINE = "Peanuts 在线联机", NOT_CONNECTED_SHORT = "Nextendo，未连接";   // a phone: the user's Peanuts Online button
+    public static final String NO_APPLICATION = "此版本的 Peanuts 无法登录 Nextendo。";
+    public static final String CONNECT = "连接", DISCONNECT = "断开连接", SIGN_IN_AGAIN = "重新登录";
     /** While the browser has the sign-in: the player's own way out of it */
-    public static final String CANCEL = "Cancel", CANCEL_SPOKEN = "Cancel the sign-in";
+    public static final String CANCEL = "取消", CANCEL_SPOKEN = "取消登录";
 
     /** The row's line for a connected account: its Nextendo name (blank while not known yet) */
-    public static String connected(String username) { return username == null || username.isEmpty() ? "Nextendo, connected" : "Nextendo, " + username; }
+    public static String connected(String username) { return username == null || username.isEmpty() ? "Nextendo，已连接" : "Nextendo, " + username; }
 
     /** The row's line when the sign-in ran out (Nextendo.expired) */
-    public static String expired(String username) { return connected(username) + ". The sign-in ran out."; }
+    public static String expired(String username) { return connected(username) + "。登录已过期。"; }
 
     /** The row's second line for a refusal Nextendo gave the account or this application (Nextendo.refused); null for none */
     /** The button that opens nextendo.network (an account matter Peanuts cannot fix) */
-    public static final String NEXTENDO = "Open nextendo.network";
+    public static final String NEXTENDO = "打开 nextendo.network";
 
     /** Whether the player fixes Nextendo's refusal on nextendo.network (the account page's NEXTENDO button) */
     public static boolean fixedOnNextendo(OnlineStatus.Reason r) {
@@ -36,91 +36,91 @@ public final class NextendoText {
     public static String refused(OnlineStatus.Reason r) {
         if (r == null) return null;
         switch (r) {
-            case APP_SUSPENDED: return "Nextendo turned this version of Peanuts away for now.";
-            case APP_BLOCKED: return "This Nextendo account blocked Peanuts. Allow it again under the account's apps on nextendo.network.";
-            case EMAIL_NOT_VERIFIED: return "Nextendo needs a confirmed e-mail address. Confirm it on nextendo.network.";
-            case DISCORD_NOT_LINKED: return "Nextendo needs a linked Discord account. Link it on nextendo.network.";
-            case ACCOUNT_SUSPENDED: return "Nextendo suspended this account. nextendo.network says more.";
-            case ACCOUNT_CLOSED: return "This Nextendo account is closed. Connect another one.";
-            case ACCOUNT_UNKNOWN: return "Nextendo doesn't know this account anymore. Sign in again.";
-            case ONLINE_ELSEWHERE: return "This Nextendo account plays online on another device right now. Here it works a few minutes after that game ends.";
-            case ACCOUNT_REFUSED: return "Nextendo holds this account back from online play right now. nextendo.network says why.";
+            case APP_SUSPENDED: return "Nextendo 暂时拒绝了此版本的 Peanuts。";
+            case APP_BLOCKED: return "此 Nextendo 账号已屏蔽 Peanuts。请在 nextendo.network 的账号应用中重新允许。";
+            case EMAIL_NOT_VERIFIED: return "Nextendo 需要已确认的电子邮箱。请在 nextendo.network 上确认。";
+            case DISCORD_NOT_LINKED: return "Nextendo 需要关联的 Discord 账号。请在 nextendo.network 上关联。";
+            case ACCOUNT_SUSPENDED: return "Nextendo 已暂停此账户。nextendo.network 有更多说明。";
+            case ACCOUNT_CLOSED: return "此 Nextendo 账号已关闭。请连接其他账号。";
+            case ACCOUNT_UNKNOWN: return "Nextendo 不再认识此账号。请重新登录。";
+            case ONLINE_ELSEWHERE: return "此 Nextendo 账号目前正在另一台设备上在线游玩。那场游戏结束几分钟后，这里即可使用。";
+            case ACCOUNT_REFUSED: return "Nextendo 目前阻止此账号在线游玩。nextendo.network 会说明原因。";
             default: return null;
         }
     }
 
     /** The connected row opens the account's page */
-    public static final String OPEN_ACCOUNT = "Opens the account's page";
+    public static final String OPEN_ACCOUNT = "打开账号页面";
 
     // ---- The account's page (Settings › Users › a connected user's Online account) ----
-    public static String accountOf(String name) { return "Nextendo account of " + name; }
-    public static final String READY_STATE = "Ready for online play", STATE_HELD = "Held back by Nextendo", FLAG_NONE_SHORT = "None yet";
-    public static final String ACCOUNT = "Account", NEXTENDO_NAME = "Nextendo name", FRIEND_CODE = "Friend code";
-    public static final String ONLINE_PLAY = "Online play", GAMES = "Games that play online", GAMES_NONE = "None in the library";
-    public static final String FRIENDS_AND_ACTIVITY = "Friends and activity", FRIENDS = "Friends", SHOW_PLAYING = "Show friends what I play", PLAY_HISTORY = "Play history";
-    public static final String CHANGE_FLAG = "Change flag", PHONE_OWN = "Use the phone's own";
-    public static String flagHelp(String name) { return "Shown next to " + name + "'s name in online matches. Pick any country, or keep the phone's own."; }
-    public static String onNextendoLine(String account) { return (account == null || account.isEmpty() ? "Connected" : account) + " on Nextendo"; }
+    public static String accountOf(String name) { return "Nextendo 账户：" + name; }
+    public static final String READY_STATE = "已可联机游玩", STATE_HELD = "被 Nextendo 暂缓", FLAG_NONE_SHORT = "暂无";
+    public static final String ACCOUNT = "账号", NEXTENDO_NAME = "Nextendo 名称", FRIEND_CODE = "好友代码";
+    public static final String ONLINE_PLAY = "在线游玩", GAMES = "可联机游玩的游戏", GAMES_NONE = "游戏库中没有";
+    public static final String FRIENDS_AND_ACTIVITY = "好友与动态", FRIENDS = "好友", SHOW_PLAYING = "向好友显示我在玩什么", PLAY_HISTORY = "游玩历史";
+    public static final String CHANGE_FLAG = "更改旗帜", PHONE_OWN = "使用手机自身的";
+    public static String flagHelp(String name) { return "显示在 " + name + " 在在线对局中的名称。选择任意国家，或保留手机自身的。"; }
+    public static String onNextendoLine(String account) { return (account == null || account.isEmpty() ? "已连接" : account) + " 在 Nextendo 上"; }
     public static String disconnectTitle(String account, String name) { return "Disconnect " + (account == null || account.isEmpty() ? "Nextendo" : account) + " from " + name + "?"; }
     public static String disconnectText(String name, boolean shared) {
-        return shared ? "The sign-in is removed from this device. Another user here plays with the same Nextendo account, so it stays signed in at Nextendo. "
+        return shared ? "登录已从此设备移除。此处另一位用户使用同一 Nextendo 账号，因此它在 Nextendo 仍保持登录。"
                         + name + " plays offline until you connect again."
-                      : "The sign-in is removed from this device and ended at Nextendo. " + name + " plays offline until you connect again. The Nextendo account itself stays as it is.";
+                      : "此设备上的登录已移除，并在 Nextendo 结束。 " + name + " 在你再次连接前离线游玩。Nextendo 账号本身保持不变。";
     }
 
     /** TalkBack: the row in one sentence */
     public static String rowSpoken(String line, String action) { return ROW + ". " + line + (action == null ? "" : ". " + action); }
 
     // ---- After Add a user, once ----
-    public static String askTitle(String name) { return "Play online as " + name + "?"; }
+    public static String askTitle(String name) { return "以此身份在线游玩：" + name + "?"; }
     public static String askText(String name) {
-        return "Connect " + name + "'s Nextendo account to play games' own online modes, like worldwide races. The sign-in opens in the browser.";
+        return "Connect " + name + " 的 Nextendo 账户，以游玩游戏自身的在线模式，如全球竞速。登录会在浏览器中打开。";
     }
-    public static final String ASK_SMALL = "Local play with friends needs no account. You can connect later under Users.";
-    public static final String LATER = "Later";
+    public static final String ASK_SMALL = "与好友本地游玩无需账号。你可以稍后在“用户”中连接。";
+    public static final String LATER = "稍后";
     // ---- Friends (the account's page › Friends) ----
-    public static final String FRIENDS_REQUESTS = "Friend requests", FRIENDS_SENT = "Waiting for an answer", FRIENDS_BLOCKED = "Blocked";
-    public static final String ADD_FRIEND = "Add a friend", SEND_REQUEST = "Send request", ACCEPT = "Accept", DECLINE = "Decline", UNBLOCK = "Unblock";
-    public static final String FAVORITE = "Favorite", MAKE_FAVORITE = "Make a favorite", NOT_FAVORITE = "No longer a favorite", REMOVE_FRIEND = "Remove friend", BLOCK = "Block";
-    public static final String WANTS_TO_BE_FRIENDS = "Wants to be friends", WAITING_FOR_ANSWER = "Hasn't answered yet", ONLINE_NOW = "Online", OFFLINE_NOW = "Offline";
-    public static String playing(String game) { return game == null || game.isEmpty() ? "Playing" : "Playing " + game; }
-    public static String yourCode(String code) { return "Your friend code: " + code; }
-    public static final String NO_FRIENDS = "No friends on Nextendo yet. Add one with their friend code.";
-    public static final String LIST_CUT = "Nextendo sent more than 300. These are the first 300.";
+    public static final String FRIENDS_REQUESTS = "好友请求", FRIENDS_SENT = "正在等待答复", FRIENDS_BLOCKED = "已屏蔽";
+    public static final String ADD_FRIEND = "添加好友", SEND_REQUEST = "发送请求", ACCEPT = "接受", DECLINE = "拒绝", UNBLOCK = "取消屏蔽";
+    public static final String FAVORITE = "收藏", MAKE_FAVORITE = "设为收藏", NOT_FAVORITE = "不再收藏", REMOVE_FRIEND = "移除好友", BLOCK = "拉黑";
+    public static final String WANTS_TO_BE_FRIENDS = "想成为好友", WAITING_FOR_ANSWER = "尚未答复", ONLINE_NOW = "在线", OFFLINE_NOW = "离线";
+    public static String playing(String game) { return game == null || game.isEmpty() ? "当前玩家" : "Playing " + game; }
+    public static String yourCode(String code) { return "你的好友代码：" + code; }
+    public static final String NO_FRIENDS = "Nextendo 上还没有好友。用对方的好友代码添加吧。";
+    public static final String LIST_CUT = "Nextendo 发送了 300 多条。这是前 300 条。";
     public static final String FRIEND_CODE_HINT = "SW-1234-5678-9012";
-    public static final String FRIEND_CODE_LINE = "Your friend's code is on their account page in Peanuts, or on nextendo.network.";
-    public static final String CODE_FORM = "A friend code has two letters and twelve digits, like SW-1234-5678-9012.";
-    public static String sendTitle(String code) { return "Send a friend request to " + code + "?"; }
-    public static String acceptTitle(String name) { return "Accept " + name + " as a friend?"; }
-    public static String declineTitle(String name) { return "Decline " + name + "'s request?"; }
+    public static final String FRIEND_CODE_LINE = "你好友的代码在他们 Peanuts 的账号页面上，或在 nextendo.network 上。";
+    public static final String CODE_FORM = "好友代码由两个字母和十二位数字组成，如 SW-1234-5678-9012。";
+    public static String sendTitle(String code) { return "向以下用户发送好友请求：" + code + "?"; }
+    public static String acceptTitle(String name) { return "Accept " + name + " 为好友？"; }
+    public static String declineTitle(String name) { return "Decline " + name + "的请求？"; }
     public static String unblockTitle(String name) { return "Unblock " + name + "?"; }
-    public static String favoriteTitle(String name, boolean on) { return on ? "Make " + name + " a favorite?" : "Remove " + name + " from your favorites?"; }
-    public static String removeTitle(String name) { return "Remove " + name + " as a friend?"; }
-    public static String removeText(String name) { return name + " is no longer your friend on Nextendo, in every game. Either of you can send a new request later."; }
+    public static String favoriteTitle(String name, boolean on) { return on ? "Make " + name + " 收藏？" : "Remove " + name + " 从你的收藏中移除？"; }
+    public static String removeTitle(String name) { return "Remove " + name + " 为好友？"; }
+    public static String removeText(String name) { return name + " 已不再是你在 Nextendo 上的好友，在所有游戏中都是。你们任一方之后都可以发送新请求。"; }
     public static String blockTitle(String name) { return "Block " + name + "?"; }
-    public static String blockText(String name) { return "Blocking ends your friendship with " + name + " and moves them to Blocked. You can unblock them there."; }
-    public static final String NEEDS_SIGN_IN = "This needs one more sign-in";
-    public static final String SIGN_IN_RAN_OUT = "The sign-in to Nextendo ran out. Sign in again to see this.";
-    public static final String NOT_KEPT = "Peanuts couldn't keep that. Try again.";
-    public static final String NEEDS_SIGN_IN_TEXT = "This sign-in is from before Peanuts showed friends and play history. Sign in once more and allow them on Nextendo's page.";
+    public static String blockText(String name) { return "拉黑将结束你与以下用户的好友关系：" + name + " 并将其移至「已屏蔽」。你可以在那里取消屏蔽。"; }
+    public static final String NEEDS_SIGN_IN = "这需要再登录一次";
+    public static final String SIGN_IN_RAN_OUT = "Nextendo 登录已过期。请重新登录以查看。";
+    public static final String NOT_KEPT = "Peanuts 无法保存。请重试。";
+    public static final String NEEDS_SIGN_IN_TEXT = "此登录来自 Peanuts 显示好友和游玩历史之前。请再次登录并在 Nextendo 页面上允许它们。";
 
     // ---- A new flag, on Nextendo's profile too (the profil scope) ----
-    public static String profileFlagTitle(String country) { return "Show " + country + " on your Nextendo profile too?"; }
-    public static final String PROFILE_FLAG_LINE = "Other players see your profile's flag on nextendo.network. Not now keeps the one it shows.";
-    public static final String SHOW_ON_NEXTENDO = "Show on Nextendo";
-    public static String profileFlagDone(String country) { return "Your Nextendo profile shows " + country + " now."; }
+    public static String profileFlagTitle(String country) { return "Show " + country + "，在你的 Nextendo 个人资料上也如此吗？"; }
+    public static final String PROFILE_FLAG_LINE = "其他玩家会在 nextendo.network 上看到你个人资料的旗帜。「暂不」会保留当前显示的旗帜。";
+    public static final String SHOW_ON_NEXTENDO = "在 Nextendo 上显示";
+    public static String profileFlagDone(String country) { return "你的 Nextendo 个人资料显示 " + country + " now."; }
 
     // ---- A game's page: the friends who play it now ----
-    public static final String FRIENDS_PLAYING = "Friends playing now", PLAYING_NOW = "Playing now";
-    public static final String NO_FRIENDS_PLAYING = "None of your friends plays this game right now.";
+    public static final String FRIENDS_PLAYING = "正在游玩的好友", PLAYING_NOW = "当前玩家";
+    public static final String NO_FRIENDS_PLAYING = "你的好友目前没有在玩此游戏。";
 
     // ---- Play history (the account's page › Play history) ----
-    public static final String NO_HISTORY = "Nextendo has no games in this account's play history yet.";
+    public static final String NO_HISTORY = "Nextendo 中此账号的游玩历史尚无游戏。";
     /** A game's line: the hours played, then when last (lastPlayed's words, or null when Nextendo did not say) */
     public static String playedLine(long seconds, String when) {
         long h = seconds / 3600;
-        String hours = h < 1 ? "Under an hour" : h == 1 ? "1 hour" : h + " hours";
-        return when == null ? hours : hours + ", last played " + when;
+        String hours = h < 1 ? "不到一小时" : h == 1 ? "1 hour" : h + " hours";
+        return when == null ? hours : hours + "，上次游玩 " + when;
     }
     /** When a game was last played: days ago (0 today), and the date for a week and longer (the phone's own form of it) */
     public static String lastPlayed(long days, String date) { return days <= 0 ? "today" : days == 1 ? "yesterday" : days < 7 ? days + " days ago" : "on " + date; }
@@ -134,52 +134,52 @@ public final class NextendoText {
      */
     static String trouble(String outcome, int code, int kind) {
         switch (outcome) {
-            case "NETWORK": case "UNAVAILABLE": return "Nextendo didn't answer. Check the connection and try again.";
-            case "WAITING": return "Nextendo asked Peanuts to wait a moment. Try again shortly.";
+            case "NETWORK": case "UNAVAILABLE": return "Nextendo 没有响应。请检查连接后重试。";
+            case "WAITING": return "Nextendo 让 Peanuts 稍等片刻。请稍后重试。";
             case "NOT_GRANTED": return NEEDS_SIGN_IN + ".";
-            case "SIGNED_OUT": case "SIGN_IN_AGAIN": return "The sign-in to Nextendo ran out. Sign in again under Users.";
-            case "APP_SUSPENDED": return "Nextendo turned this version of Peanuts away for now.";
+            case "SIGNED_OUT": case "SIGN_IN_AGAIN": return "Nextendo 登录已过期。请在用户下重新登录。";
+            case "APP_SUSPENDED": return "Nextendo 暂时拒绝了此版本的 Peanuts。";
             default:
-                if (kind == TROUBLE_REQUEST && code == 404) return "Nextendo knows no player with this friend code.";
-                if (kind == TROUBLE_REQUEST && code == 400) return "That's your own friend code.";
-                if (kind == TROUBLE_REQUEST && code == 409) return "A friend list is full at 300 friends.";
-                return kind == TROUBLE_LIST ? "Nextendo didn't send the list." : "Nextendo didn't take that change.";
+                if (kind == TROUBLE_REQUEST && code == 404) return "Nextendo 中没有使用此好友代码的玩家。";
+                if (kind == TROUBLE_REQUEST && code == 400) return "那是你自己的好友代码。";
+                if (kind == TROUBLE_REQUEST && code == 409) return "好友列表已满，最多 300 位好友。";
+                return kind == TROUBLE_LIST ? "Nextendo 未发送列表。" : "Nextendo 未接受该更改。";
         }
     }
 
     /** A switch's state, as TalkBack says it */
-    public static final String ON = "On", OFF = "Off";
+    public static final String ON = "开启", OFF = "关闭";
 
     // ---- Nextendo's notice, once on this device before the first sign-in (Nextendo.CONSENT in the text rules) ----
-    public static final String NOTICE_TITLE = "Online play with Nextendo";
-    public static final String NOTICE_SUBTITLE = "Shown once on this device";
+    public static final String NOTICE_TITLE = "使用 Nextendo 在线游玩";
+    public static final String NOTICE_SUBTITLE = "在此设备上显示一次";
     public static final String[] NOTICE = {
-        "Online play connects a game to Nextendo Network (nextendo.network), an independent community service. It is not part of Peanuts Native or Nintendo.",
-        "Nextendo gets your Nextendo account, the game and its version, and your internet address.",
-        "In a match, the other players' consoles and phones connect to yours directly and see your name and internet address.",
-        "Your friends on Nextendo see which game you play only after you turn on Show friends what I play, on your Online account in Settings › Users.",
-        "Nextendo's own rules and privacy policy apply there. Only games tested for online play go online, and only without mods and cheats.",
-        "You sign in on nextendo.network. Peanuts never asks for your password.",
+        "在线游玩将游戏连接到 Nextendo Network（nextendo.network），一个独立的社区服务。它不属于 Peanuts Native 或 Nintendo。",
+        "Nextendo 会获取你的 Nextendo 账号、游戏及其版本，以及你的网络地址。",
+        "对局中，其他玩家的机和手机会直接连接你的设备，并看到你的名字和网络地址。",
+        "只有在你于“设置 › 用户”的在线账号中开启“向好友显示我游玩的游戏”后，你在 Nextendo 的好友才能看到你游玩的游戏。",
+        "在那里适用 Nextendo 自身的规则和隐私政策。只有经在线游玩测试的游戏才能上线，且只能在无 Mod 和作弊时。",
+        "你在 nextendo.network 上登录。Peanuts 绝不会索要你的密码。",
     };
-    public static final String NOT_NOW = "Not now", CONTINUE = "Continue";
+    public static final String NOT_NOW = "暂不", CONTINUE = "继续";
 
     // ---- After the sign-in ----
     /** The note after a sign-in that finished, over the account page it opens */
     public static String connectedNote(String name, String username) {
-        return name + " is connected to Nextendo" + (username == null || username.isEmpty() ? "." : " as " + username + ".");
+        return name + " 已连接到 Nextendo" + (username == null || username.isEmpty() ? "." : " as " + username + ".");
     }
-    public static String flagTitle(String country) { return "Your flag in games: " + country; }
-    public static final String FLAG_NONE = "Your flag in games: none yet";
-    public static final String CHANGE = "Change";
-    public static final String TESTED = "Tested", NOT_TESTED = "Not tested yet";
+    public static String flagTitle(String country) { return "你在游戏中的旗帜：" + country; }
+    public static final String FLAG_NONE = "你在游戏中的旗帜：尚无";
+    public static final String CHANGE = "更改";
+    public static final String TESTED = "已测试", NOT_TESTED = "尚未测试";
 
     // ---- The flag picker ----
-    public static final String FLAG_PICK = "Your flag in games";
-    public static String phoneFlag(String country) { return country == null ? "The phone's own" : "The phone's own (" + country + ")"; }
+    public static final String FLAG_PICK = "你在游戏中的旗帜";
+    public static String phoneFlag(String country) { return country == null ? "手机自身的" : "手机自身的（" + country + ")"; }
 
     // ---- When the sign-in did not finish ----
-    public static String failTitle(String name) { return name + " isn't connected yet"; }
-    public static final String TRY_AGAIN = "Try again", BACK = "Back";
+    public static String failTitle(String name) { return name + " 尚未连接"; }
+    public static final String TRY_AGAIN = "重试", BACK = "返回";
 
     /**
      * The failure's line from Nextendo.signIn's answer (its own words go to the log; these are the player's): the browser's sign-in turned down or not
@@ -188,50 +188,50 @@ public final class NextendoText {
      */
     public static String failLine(String why) {
         String w = why == null ? "" : why;
-        if (w.equals("timeout")) return "The browser didn't answer within 5 minutes. Nothing changed.";
+        if (w.equals("timeout")) return "浏览器在 5 分钟内没有响应。没有任何更改。";
         if (w.startsWith("no_game_token")) {
             String line = null;
             try { line = refused(OnlineStatus.Reason.valueOf(w.substring(w.indexOf(':') + 1))); } catch (IllegalArgumentException e) { /* no reason of Nextendo's */ }
-            return line != null ? line : "Signed in, but Nextendo gave no online pass yet. Try again in a moment.";
+            return line != null ? line : "已登录，但 Nextendo 尚未发放联机通行证。请稍后重试。";
         }
-        if (w.equals("wait")) return "Nextendo asked Peanuts to wait a moment. Try again in a minute. Nothing changed.";
-        if (w.equals("busy")) return "Another sign-in is still open. Finish it in the browser first.";
-        if (w.equals("denied") || w.equals("mismatch") || w.equals("no_tokens")) return "The sign-in didn't finish in the browser. Nothing changed.";
+        if (w.equals("wait")) return "Nextendo 让 Peanuts 稍等片刻。请一分钟后重试。未做任何更改。";
+        if (w.equals("busy")) return "另一个登录仍打开着。请先在浏览器中完成它。";
+        if (w.equals("denied") || w.equals("mismatch") || w.equals("no_tokens")) return "登录未在浏览器中完成。没有任何更改。";
         if (w.equals("no_application")) return NO_APPLICATION;
-        return "The sign-in didn't finish. Nothing changed. Check the internet connection and try again.";
+        return "登录未完成。没有任何更改。检查网络连接后重试。";
     }
 
     // ---- A game's page: Peanuts Online's tile and area (online play with Nextendo is one of its sections), and the quick menu's card ----
-    public static final String SECTION = "Online play with Nextendo";
-    public static final String SWITCH = "Online play";
-    public static final String SWITCH_LINE = "The game's own online menu plays on Nextendo, with players worldwide. Off: this game stays offline.";
+    public static final String SECTION = "使用 Nextendo 在线游玩";
+    public static final String SWITCH = "在线游玩";
+    public static final String SWITCH_LINE = "游戏自带的联机菜单会在 Nextendo 上与全球玩家联机。关闭后，此游戏将保持离线。";
     /** The tile while the page reads the game's version for the first time (the area shows a ring) */
-    public static final String READING_VERSION = "Checking the game's version";
-    public static String playingAs(String name) { return "Playing as " + name; }
-    public static String playingLine(String account) { return "Nextendo account " + account + ". Who plays is chosen on Home."; }
+    public static final String READING_VERSION = "正在检查游戏版本";
+    public static String playingAs(String name) { return "游玩身份：" + name; }
+    public static String playingLine(String account) { return "Nextendo 账号 " + account + "。由谁游玩在主页上选择。"; }
     public static String noAccount(String name) { return name + " has no online account."; }
     public static String version(String required, String installed) {
-        if (installed == null) return "Nextendo plays version " + required + ".";
-        return "Nextendo plays version " + required + ". " + (required.equals(installed) ? "Yours is the same." : "Yours is " + installed + ".");
+        if (installed == null) return "Nextendo 游玩版本 " + required + ".";
+        return "Nextendo 游玩版本 " + required + ". " + (required.equals(installed) ? "你的版本相同。" : "你的是 " + installed + ".");
     }
-    public static final String VERSION = "Game version";
-    public static String intro(String game) { return game + "'s online mode plays on Nextendo Network, with players worldwide."; }
+    public static final String VERSION = "游戏版本";
+    public static String intro(String game) { return game + " 的在线模式在 Nextendo Network 上运行，与全球玩家一起游玩。"; }
 
     // ---- The quick menu's Online card (Players tab) ----
-    public static final String CARD_ON = "Online with Nextendo";
-    public static final String CARD_OFF = "Online play is off for this start";
-    public static String cardAccount(String account) { return account == null || account.isEmpty() ? "Playing with your Nextendo account" : "Playing as " + account; }
-    public static String cardFlag(String country) { return country == null ? "No flag beside your name" : country + "'s flag beside your name"; }
-    public static final String RESTART = "Restart online";
-    public static final String RESTART_LINE = "Online works now. Restart the game to go online: progress since the last save is lost.";
-    public static final String SIGN_IN_FIRST = "Sign in under Settings, Users, then come back and restart the game.";
+    public static final String CARD_ON = "使用 Nextendo 在线";
+    public static final String CARD_OFF = "本次启动已关闭在线游玩";
+    public static String cardAccount(String account) { return account == null || account.isEmpty() ? "使用你的 Nextendo 账户游玩" : "游玩身份：" + account; }
+    public static String cardFlag(String country) { return country == null ? "你的名字旁没有旗帜" : country + " 名字旁的旗帜"; }
+    public static final String RESTART = "重启在线功能";
+    public static final String RESTART_LINE = "在线功能现已可用。重启游戏以上线：上次存档后的进度会丢失。";
+    public static final String SIGN_IN_FIRST = "在「设置 › 用户」中登录，然后回来重启游戏。";
 
     /** How the running game's connection to Nextendo stands: a pill's word and one line */
     public enum Connection {
-        WAITING("Not connected yet", "Pick Online in the game's menu to connect."),
-        CONNECTED("Connected", "Connected to Nextendo Network."),
-        PLAYING("Playing online", "Playing online on Nextendo Network."),
-        NO_ANSWER("No answer", "Nextendo didn't answer. Check the internet connection, then try again in the game.");
+        WAITING("尚未连接", "在游戏菜单中选择“联机”以连接。"),
+        CONNECTED("已连接", "已连接到 Nextendo Network。"),
+        PLAYING("正在在线游玩", "正在 Nextendo Network 上在线游玩。"),
+        NO_ANSWER("无响应", "Nextendo 没有响应。检查网络连接，然后在游戏中重试。");
         public final String pill, line;
         Connection(String pill, String line) { this.pill = pill; this.line = line; }
     }
@@ -285,8 +285,8 @@ public final class NextendoText {
     /** Whether online play can reach Nextendo now: the words for a ready state when it cannot (the Online account page, a game's page, the Players tab) */
     public enum Reach {
         OK(READY_STATE, null),
-        NO_NETWORK("No internet connection", "Online play needs an internet connection. Playing offline works."),
-        NO_ANSWER("Nextendo isn't reachable", "Nextendo isn't reachable right now. Playing offline works.");
+        NO_NETWORK("无网络连接", "在线游玩需要网络连接。离线游玩可用。"),
+        NO_ANSWER("无法连接到 Nextendo", "现在无法连接 Nextendo。离线游玩可用。");
         public final String pill, line;
         Reach(String pill, String line) { this.pill = pill; this.line = line; }
     }
@@ -320,35 +320,35 @@ public final class NextendoText {
      * reached now; it changes only the ready state (every other reason holds without a network too)
      */
     public static Say say(Reach reach, boolean turnedOff, OnlineStatus.Reason reason, int mods, boolean expired, String user, String account, String required, String installed) {
-        if (turnedOff) return new Say("Off for this game", "Online play is off for this game.", Way.TURN_ON, "Turn on");
+        if (turnedOff) return new Say("已对此游戏关闭", "此游戏的在线游玩已关闭。", Way.TURN_ON, "开启");
         if (reason != null && reason != OnlineStatus.Reason.AVAILABLE) switch (reason) {
-            case NO_APPLICATION: return new Say("Not in this version of Peanuts", NO_APPLICATION, Way.NONE, null);
+            case NO_APPLICATION: return new Say("此版本的 Peanuts 不支持", NO_APPLICATION, Way.NONE, null);
             case SIGNED_OUT:
-                return expired ? new Say("Sign in again", user + "'s sign-in to Nextendo ran out.", Way.SIGN_IN_AGAIN, SIGN_IN_AGAIN)
-                               : new Say("Connect an online account", noAccount(user), Way.CONNECT, CONNECT);
-            case NOT_VERIFIED: return new Say("Not on Nextendo right now", "Nextendo doesn't offer online play for this game right now.", Way.NONE, null);
-            case CATALOG_UNKNOWN: return new Say("Checking Nextendo's game list", "Peanuts hasn't read Nextendo's list of games and versions yet. It does with an internet connection.", Way.NONE, null);
+                return expired ? new Say("重新登录", user + " 的 Nextendo 登录已过期。", Way.SIGN_IN_AGAIN, SIGN_IN_AGAIN)
+                               : new Say("连接在线账号", noAccount(user), Way.CONNECT, CONNECT);
+            case NOT_VERIFIED: return new Say("目前不在 Nextendo 上", "Nextendo 目前不为此游戏提供在线游玩。", Way.NONE, null);
+            case CATALOG_UNKNOWN: return new Say("正在检查 Nextendo 的游戏列表", "Peanuts 尚未读取 Nextendo 的游戏和版本列表。联网后会读取。", Way.NONE, null);
             case NEEDS_UPDATE:
-                return new Say(required == null ? "Needs another version" : "Needs version " + required,
-                        (required == null ? "Nextendo plays another version of this game." : version(required, installed)) + " Import the update, then build the game again.",
-                        Way.BUILD, "Build");
-            case BUILD_UNKNOWN: return new Say("Build the game first", "Peanuts doesn't know this game's build yet. Build it once, then it can go online.", Way.BUILD, "Build");
-            case APP_SUSPENDED: return new Say("Turned away by Nextendo", refused(reason), Way.NONE, null);
-            case APP_BLOCKED: return new Say("Peanuts is blocked on Nextendo", user + "'s Nextendo account blocked Peanuts. Allow it again under the account's apps.", Way.NEXTENDO, NEXTENDO);
-            case EMAIL_NOT_VERIFIED: return new Say("Confirm your e-mail on Nextendo", "Nextendo needs a confirmed e-mail address before online play.", Way.NEXTENDO, NEXTENDO);
-            case DISCORD_NOT_LINKED: return new Say("Nextendo needs your Discord linked", "Nextendo needs a linked Discord account before online play.", Way.NEXTENDO, NEXTENDO);
-            case ACCOUNT_SUSPENDED: return new Say("Account suspended on Nextendo", "Nextendo suspended " + user + "'s account. nextendo.network says more.", Way.NEXTENDO, NEXTENDO);
-            case ACCOUNT_CLOSED: return new Say("Account closed on Nextendo", user + "'s Nextendo account is closed. Connect another one under Settings, Users.", Way.NONE, null);
-            case ACCOUNT_UNKNOWN: return new Say("Sign in again", "Nextendo doesn't know " + user + "'s account anymore.", Way.SIGN_IN_AGAIN, SIGN_IN_AGAIN);
-            case ONLINE_ELSEWHERE: return new Say("Online on another device", user + "'s Nextendo account plays online somewhere else right now. Here it works a few minutes after that game ends.", Way.NONE, null);
-            case ACCOUNT_REFUSED: return new Say("Held back by Nextendo", "Nextendo holds " + user + "'s account back from online play right now. nextendo.network says why.", Way.NEXTENDO, NEXTENDO);
-            case NO_GAME_TOKEN: return new Say("Renewing the online pass", user + "'s online pass needs renewing. Peanuts renews it while it has internet, then the game can go online.", Way.NONE, null);
+                return new Say(required == null ? "需要其他版本" : "需要版本 " + required,
+                        (required == null ? "Nextendo 运行的是此游戏的另一个版本。" : version(required, installed)) + " 导入更新，然后重新构建游戏。",
+                        Way.BUILD, "构建");
+            case BUILD_UNKNOWN: return new Say("请先构建游戏", "Peanuts 还不了解此游戏的构建。先构建一次，然后它就能上线了。", Way.BUILD, "构建");
+            case APP_SUSPENDED: return new Say("已被 Nextendo 拒绝", refused(reason), Way.NONE, null);
+            case APP_BLOCKED: return new Say("Peanuts 在 Nextendo 上被封禁", user + " 的 Nextendo 账号已屏蔽 Peanuts。请在该账号的应用中重新允许。", Way.NEXTENDO, NEXTENDO);
+            case EMAIL_NOT_VERIFIED: return new Say("在 Nextendo 上确认你的电子邮箱", "在线游玩前，Nextendo 需要已确认的电子邮箱地址。", Way.NEXTENDO, NEXTENDO);
+            case DISCORD_NOT_LINKED: return new Say("Nextendo 需要你关联 Discord", "联机游玩前，Nextendo 需要绑定 Discord 账号。", Way.NEXTENDO, NEXTENDO);
+            case ACCOUNT_SUSPENDED: return new Say("Nextendo 账号已被停用", "Nextendo 已暂停 " + user + " 的账号。nextendo.network 有更多说明。", Way.NEXTENDO, NEXTENDO);
+            case ACCOUNT_CLOSED: return new Say("账号已在 Nextendo 关闭", user + " 的 Nextendo 账户已关闭。在「设置 › 用户」中连接另一个。", Way.NONE, null);
+            case ACCOUNT_UNKNOWN: return new Say("重新登录", "Nextendo 已不认识 " + user + " 的账号了。", Way.SIGN_IN_AGAIN, SIGN_IN_AGAIN);
+            case ONLINE_ELSEWHERE: return new Say("正在另一台设备上在线", user + " 的 Nextendo 账号目前在其他地方在线游玩。在这里，它在那局游戏结束几分钟后可用。", Way.NONE, null);
+            case ACCOUNT_REFUSED: return new Say("被 Nextendo 暂缓", "Nextendo 保留 " + user + " 的账户暂时无法在线游玩。nextendo.network 说明了原因。", Way.NEXTENDO, NEXTENDO);
+            case NO_GAME_TOKEN: return new Say("正在续期联机通行证", user + " 的联机通行证需要续期。Peanuts 有网络时会续期，然后游戏即可联机。", Way.NONE, null);
             default: break;
         }
-        if (mods > 0) return new Say("Off while mods or cheats are on",
-                "Online play needs the game without mods and cheats." + (mods == SOME ? "" : mods == 1 ? " 1 is on." : " " + mods + " are on."), Way.MODS, "Mods & Cheats");
+        if (mods > 0) return new Say("模组或金手指开启时关闭",
+                "在线游玩需要游戏无 Mod 和作弊。" + (mods == SOME ? "" : mods == 1 ? " 1 is on." : " " + mods + " are on."), Way.MODS, "模组与金手指");
         if (reach != Reach.OK) return new Say(reach.pill, reach.line, Way.NONE, null);
         boolean named = account != null && !account.isEmpty();
-        return new Say(named ? "Plays online as " + account : "Plays online", "Ready to play online" + (named ? " as " + account : "") + ".", Way.NONE, null);
+        return new Say(named ? "以此身份在线游玩：" + account : "可在线游玩", "已可联机游玩" + (named ? " as " + account : "") + ".", Way.NONE, null);
     }
 }

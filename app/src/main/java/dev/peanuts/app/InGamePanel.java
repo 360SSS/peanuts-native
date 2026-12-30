@@ -87,7 +87,7 @@ public final class InGamePanel {
         if (dev.peanuts.companion.Companion.inMenu(a)) {
             companionRow = new GameMenu.Item("display", ui(a, R.string.label_companion), false, () -> {
                 String why = dev.peanuts.companion.Companion.notHere(a);
-                companionRow.value(why, "Did not load".equals(why));   // on the TV or still loading is no fault
+                companionRow.value(why, "未加载".equals(why));   // on the TV or still loading is no fault
                 if (why != null) return;
                 SidePanel open = one();
                 if (open != null) open.close();   // one menu at the right: Game's rows show this row as it is
@@ -940,7 +940,7 @@ public final class InGamePanel {
         int n = second ? 3 : 2, now = dev.peanuts.PeanutsPrefs.menuLayout(a);
         if (now == dev.peanuts.PeanutsPrefs.LAYOUT_BOTTOM && !second) now = dev.peanuts.PeanutsPrefs.LAYOUT_RIGHT;
         int at = now;
-        k.open(id, "window", "Opens as", "Where the menu opens.", names[at], () -> dev.peanuts.ingame.Pop.choose(a, "window", "Menu opens as",
+        k.open(id, "window", "打开为", "菜单打开的位置。", names[at], () -> dev.peanuts.ingame.Pop.choose(a, "window", "菜单打开为",
                 java.util.Arrays.copyOf(names, n), java.util.Arrays.copyOf(notes, n), at, i -> { dev.peanuts.PeanutsPrefs.menuLayout(a, i); layoutChanged(); done.run(); }));
     }
 }

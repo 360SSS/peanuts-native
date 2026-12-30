@@ -691,8 +691,8 @@ public final class StatsView extends FrameLayout {
         fps.set(Float.isNaN(shown) ? rate : shown);
         fps.view.setTextColor(Float.isNaN(shown) ? fpsCol : accent);
         fpsGame.setVisibility(Float.isNaN(shown) ? View.GONE : View.VISIBLE);
-        if (!Float.isNaN(shown)) fpsGame.setText(String.format(Locale.ROOT, "game %.0f fps", rate));
-        // the pill names the cap in effect while a game runs ("120 FPS", "Game owned": what its pop-up changes), else the target the frames are measured against
+        if (!Float.isNaN(shown)) fpsGame.setText(String.format(Locale.ROOT, "游戏 %.0f fps", rate));
+        // the pill names the cap in effect while a game runs ("120 FPS", "由游戏控制": what its pop-up changes), else the target the frames are measured against
         boolean named = h != null && cap != -1;
         target.setText(named ? capText(h) : aim > 0 ? "/" + aim : "");
         capUnit.setVisibility(named ? View.GONE : View.VISIBLE);
@@ -864,7 +864,7 @@ public final class StatsView extends FrameLayout {
         if (game > ramPeak) ramPeak = game;
         vRam.setText(game < 0 ? unit(String.format(Locale.ROOT, "%.1f", used / GIB), String.format(Locale.ROOT, "/%.0fGB", mi.totalMem / GIB))
                 : unit(String.format(Locale.ROOT, "%.1f", game / GIB), "GB"));
-        vRam.setContentDescription(String.format(Locale.ROOT, "Game RAM %.1f GB, at most %.1f GB this run; the phone %.1f of %.1f GB in use",
+        vRam.setContentDescription(String.format(Locale.ROOT, "游戏内存 %.1f GB，本次运行最高 %.1f GB；手机已用 %.1f GB，共 %.1f GB",
                 Math.max(0, game) / GIB, Math.max(0, ramPeak) / GIB, used / GIB, mi.totalMem / GIB));
         // the value is the game's; the label the phone's RAM in use over all of it, coloured when it runs short (the run's peak is the meter's tick)
         int lv = FrameStats.ramLevel(used, mi.totalMem, mi.lowMemory);
@@ -908,16 +908,16 @@ public final class StatsView extends FrameLayout {
     // ---- the guide: what each number means, in the sheet and on a long press of its tile ----
 
     private static final String[][] GUIDE = {
-            {"fps", "FPS", "Frames each second. The pill under it sets the frame rate cap.", "Frames each second. The pill sets the cap."},
-            {"pace", "On pace", "The share of the latest frames that came on time. 90 % or more feels smooth.", "Frames on time. 90 % or more feels smooth."},
-            {StatsConfig.FRAME, "Frame", "How long one frame takes. 16.7 ms is 60 FPS; lower is faster.", "Time per frame. 16.7 ms is 60 FPS."},
-            {StatsConfig.LOW, "1% low", "The frame rate of the slowest 1 % of frames. Close to the FPS means no stutter.", "Slowest 1 % of frames. Close to FPS: no stutter."},
-            {StatsConfig.GPU, "GPU", "How busy the graphics chip is, its clock, and the video memory the game uses (VRAM).", "Graphics chip load, clock and VRAM."},
-            {StatsConfig.CPU, "CPU", "The main cores' clock now and at most. CPU cap: how far the system lets them run.", "Main cores' clock. Cap: what the system allows."},
-            {StatsConfig.SOC, "Temp", "The chip's temperature. The ▲ number is the highest this run.", "Chip temperature; ▲ is this run's highest."},
-            {StatsConfig.BAT, "Power", "The battery's charge, or the power drawn in watts, and the time left.", "Charge or watts, and time left."},
-            {StatsConfig.RAM, "RAM", "The memory the game uses, and the phone's memory in use of all of it.", "Game memory, and the phone's in use."},
-            {StatsConfig.RUN, "Time", "How long this game has been running.", "How long this game has run."},
+            {"fps", "FPS", "每秒帧数。下方胶囊可设置帧率上限。", "每秒帧数。胶囊可设置上限。"},
+            {"pace", "帧率正常", "最近帧中按时送达的比例。90% 或以上感觉流畅。", "按时呈现的帧。90 % 或以上感觉流畅。"},
+            {StatsConfig.FRAME, "边框", "一帧需要多长时间。16.7 ms 即 60 FPS；越低越快。", "每帧耗时。16.7 毫秒即 60 FPS。"},
+            {StatsConfig.LOW, "1% 低帧", "最慢的 1% 帧的帧率。接近 FPS 说明没有卡顿。", "最慢的 1% 帧。接近 FPS 就没有卡顿。"},
+            {StatsConfig.GPU, "GPU", "图形芯片的繁忙程度、其时钟频率，以及游戏使用的显存（VRAM）。", "图形芯片负载、频率和显存。"},
+            {StatsConfig.CPU, "CPU", "大核当前与最高频率。CPU 上限：系统允许它们跑多高。", "大核时钟频率。上限：系统允许的最大值。"},
+            {StatsConfig.SOC, "温度", "芯片温度。▲ 数字是本次运行的最高值。", "芯片温度；▲ 是本次运行的最高值。"},
+            {StatsConfig.BAT, "功耗", "电池电量，或以瓦为单位的功耗，以及剩余时间。", "电量或瓦数，以及剩余时间。"},
+            {StatsConfig.RAM, "内存", "游戏占用的内存，以及手机内存的已用/总量。", "游戏内存，以及手机正在使用的内存。"},
+            {StatsConfig.RUN, "耗时", "这个游戏已运行的时长。", "这个游戏已运行的时长。"},
     };
 
     /** A tile's line of the guide in a pop-up, as the console mode's; a tap anywhere closes it */
@@ -997,14 +997,14 @@ public final class StatsView extends FrameLayout {
         addView(scrim, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     }
 
-    /** The cap pill's text: the cap the game runs at ("120 FPS", "Game owned"), and the picked one while it waits for a restart ("120 \u2192 90 FPS", "60 FPS → Game") */
+    /** The cap pill's text: the cap the game runs at ("120 FPS", "由游戏控制"), and the picked one while it waits for a restart ("120 \u2192 90 FPS", "60 FPS → 游戏") */
     private static String capText(GameControls.Host h) {
-        if (h.heldForHeat()) return "30 FPS (hot)";   // held for heat: its pop-up's line says until when
+        if (h.heldForHeat()) return "30 FPS（发热）";   // held for heat: its pop-up's line says until when
         int run = h.capRunning(), picked = h.cap();
         String a = h.capLabel(run).replace("fps", "FPS");
         if (picked == run || picked == -1) return a;
-        String b = h.capLabel(picked).replace("fps", "FPS").replace("Game owned", "Game");
-        a = a.replace("Game owned", "Game");
+        String b = h.capLabel(picked).replace("fps", "FPS").replace("由游戏控制", "游戏");
+        a = a.replace("由游戏控制", "游戏");
         if (a.endsWith(" FPS") && b.endsWith(" FPS")) a = a.substring(0, a.length() - 4);   // one unit for both: "120 \u2192 90 FPS"
         return a + " \u2192 " + b;
     }

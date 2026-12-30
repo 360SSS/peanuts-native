@@ -19,7 +19,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * The part of packer/log_digest.py the "The game stopped unexpectedly" notice needs (pure Java: packer/tests/test_android_logdigest.py runs it on the JVM and checks
+ * The part of packer/log_digest.py the "游戏意外停止" notice needs (pure Java: packer/tests/test_android_logdigest.py runs it on the JVM and checks
  * its text against the Python tool's on the same logs). It reads the end of the run's log (the last TAIL_BYTES, line numbers counted from the start of the file) with the
  * tool's own tables, packer/log_rules.tsv and packer/log_noise.tsv, which build.gradle copies into the APK's assets (digest/), and gives the tool's verdict (its kind,
  * label, sentence and likely cause: the first rule of the verdict's kind that a line matched, with its doc link), the crash block and the [RED] / error line groups, as
@@ -231,7 +231,7 @@ final class LogDigest {
     boolean advSeen;
     static final Pattern ADV_RX = Pattern.compile("^(?:\\[nxlaunch\\] )*\\[adv\\] (.*)$");
     static final int MAX_ADV = 300;
-    static final String ADV_TITLE = "Settings changed from the defaults";
+    static final String ADV_TITLE = "已崩溃（应用）";
 
     LogDigest(List<Row> rules, List<Row> noise) { this.rules = rules; this.noise = noise; }
 
@@ -394,9 +394,9 @@ final class LogDigest {
         }
         else if (lmk) { set(v, "out_of_memory", "out of memory", background ? ExitNotice.MEMORY_BG : ExitNotice.MEMORY); rule = oom; }
         else if (reason == R_ANR) set(v, "anr", "not responding", ExitNotice.ANR_TEXT);
-        else if (reason == R_RESOURCES) set(v, "killed", "killed by Android", ExitNotice.RESOURCES);
+        else if (reason == R_RESOURCES) set(v, "killed", "被 Android 终止", ExitNotice.RESOURCES);
         else if (reason == R_SIGNALED)
-            set(v, "killed", "killed by Android", background && status == 9 ? ExitNotice.MEMORY_BG : status == 9 ? ExitNotice.KILLED : ExitNotice.NATIVE);
+            set(v, "killed", "被 Android 终止", background && status == 9 ? ExitNotice.MEMORY_BG : status == 9 ? ExitNotice.KILLED : ExitNotice.NATIVE);
         else if (fatal >= 0) { set(v, "host_fatal", "host FATAL", ExitNotice.FATAL); rule = fatal; }
         else if (graceful > 0) set(v, "normal_exit", "ran and exited normally", null);
         else if (reason == R_EXIT_SELF && status != 0) set(v, "host_error", "host error", ExitNotice.HOST_ERROR);
@@ -407,7 +407,7 @@ final class LogDigest {
         }
         int last = -1;
         for (int i = 0; i < stage.length; i++) if (stage[i]) last = i + 1;
-        if (v.kind.equals("cut_short") && last > 0 && last < 8) v.sentence += " It stopped before stage " + (last + 1) + ".";
+        if (v.kind.equals("cut_short") && last > 0 && last < 8) v.sentence += " 它在以下阶段之前停止：" + (last + 1) + ".";
         v.error = error(v, reason, status, background);
         return v;
     }
@@ -503,14 +503,14 @@ final class LogDigest {
                 frames.add(c.pc); frames.add(c.lr); frames.addAll(c.bt);
                 for (String f : frames) if (f != null && !f.isEmpty() && GAME_MOD.matcher(f).matches()) { game = f; break; }
                 String[] pc = c.fields.get("pc"), lr = c.fields.get("lr");
-                if (game != null && !game.equals(pc == null ? "" : pc[0]) && !game.equals(lr == null ? "" : lr[0])) t.append(", game frame ").append(game);
+                if (game != null && !game.equals(pc == null ? "" : pc[0]) && !game.equals(lr == null ? "" : lr[0])) t.append("，游戏帧 ").append(game);
                 Matcher g = GUEST_RX.matcher(c.guest == null ? "" : c.guest);
                 if (g.lookingAt()) t.append(", guest call ").append(g.group(3)).append(" (svc ").append(g.group(2)).append(", thread '").append(g.group(1)).append("')");
             }
         } else {
             t.append(v.label);
             if (reason != ExitNotice.NONE) t.append(", Android ").append(reasonName(reason)).append(" status ").append(status);
-            if (background) t.append(", in the background");
+            if (background) t.append("，在后台");
             for (int i = 0; i < rules.size(); i++) {
                 if (!rules.get(i).id.equals(v.rule) || !hits.containsKey(i)) continue;
                 Hit h = hits.get(i);
@@ -524,7 +524,7 @@ final class LogDigest {
 
     private static void set(Verdict v, String kind, String label, String sentence) { v.kind = kind; v.label = label; v.sentence = sentence; }
 
-    /** The notice's "Likely cause" sentence: the verdict's rule cause, unless it only says the notice's sentence again; null without one */
+    /** The notice's "可能原因" sentence: the verdict's rule cause, unless it only says the notice's sentence again; null without one */
     static String likely(Verdict v, String noticeSentence) {
         if (v == null || v.cause == null || v.cause.isEmpty() || v.cause.equals(noticeSentence)) return null;
         return v.cause;
@@ -538,7 +538,7 @@ final class LogDigest {
         o.append("== log digest: ").append(name).append(" (").append(n).append(" lines, ").append(String.format(Locale.ROOT, "%.1f", bytes / 1e6)).append(" MB)\n");
         Errors.Error e = v.error;
         if (e != null)
-            o.append("-- error\n  ").append(e.id).append(": ").append(e.player).append("\n  do: ").append(e.todo).append("\n  tech: ").append(e.tech)
+            o.append("-- 错误\n  ").append(e.id).append(": ").append(e.player).append("\n  do: ").append(e.todo).append("\n  tech: ").append(e.tech)
                     .append("\n  fact: ").append(e.fact).append('\n');
         if (advSeen) {
             if (adv.isEmpty()) o.append("-- ").append(ADV_TITLE).append(": none\n");
@@ -550,7 +550,7 @@ final class LogDigest {
         o.append("-- verdict\n");
         o.append("  ").append(v.label).append(v.sentence != null ? ": " + v.sentence : "").append('\n');
         if (v.rule != null)
-            o.append("  likely cause [").append(v.rule).append(v.line > 0 ? ", L" + v.line : "").append("]: ").append(v.cause)
+            o.append("  可能原因 [").append(v.rule).append(v.line > 0 ? ", L" + v.line : "").append("]: ").append(v.cause)
                     .append(v.doc != null && !v.doc.isEmpty() ? " (" + v.doc + ")" : "").append('\n');
         if (crash != null || java != null) {
             o.append("-- crash\n");
@@ -592,7 +592,7 @@ final class LogDigest {
             return c != 0 ? c : rules.get(a).id.compareTo(rules.get(b).id);
         });
         if (!hit.isEmpty()) {
-            o.append("-- rules\n");
+            o.append("-- 规则\n");
             for (int k = 0; k < Math.min(12, hit.size()); k++) {
                 Row r = rules.get(hit.get(k)); Hit h = hits.get(hit.get(k));
                 o.append("  [").append(r.id).append("] ").append(r.kind).append(" ×").append(h.count).append(" L").append(h.first).append(": ").append(r.cause)
@@ -601,7 +601,7 @@ final class LogDigest {
             if (hit.size() > 12) o.append("  +").append(hit.size() - 12).append(" more rules\n");
         }
         if (droppedKeys > 0) o.append("(").append(droppedKeys).append(" key-like line(s) left out)\n");
-        o.append("(the launcher's short digest of the log's last ").append(TAIL_BYTES >> 20).append(" MB; python3 scripts/log_digest.py on the log gives the whole digest)\n");
+        o.append("（启动器对日志最后部分的简短摘要 ").append(TAIL_BYTES >> 20).append(" MB; python3 scripts/log_digest.py on the log gives the whole digest)\n");
         return o.toString();
     }
 

@@ -17,10 +17,10 @@ class HttpWeb implements ApkDownload.Web {
         if (!scheme.equals(u.getProtocol())) throw new Problem(Problem.Why.HOST, u.getProtocol());
         HttpURLConnection h = (HttpURLConnection) u.openConnection();
         h.setRequestProperty("User-Agent", "PeanutsNative-updater");
-        h.setRequestProperty("Accept", "application/octet-stream");
+        h.setRequestProperty("接受", "application/octet-stream");
         h.setRequestProperty("Accept-Encoding", "identity");   // a part of the file's own bytes
         if (from > 0) {
-            h.setRequestProperty("Range", "bytes=" + from + "-");
+            h.setRequestProperty("范围", "bytes=" + from + "-");
             if (etag != null) h.setRequestProperty("If-Range", etag);
         }
         h.setConnectTimeout(15000);

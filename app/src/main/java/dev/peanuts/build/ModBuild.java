@@ -8,7 +8,7 @@ import java.util.Map;
 import dev.peanuts.mods.ModStore;
 
 /**
- * Plain-Java logic for a "Build with mods" run (DESIGN-MODS.md "ExeFS binary patch"/"Code injection"): composing the module list and deciding which
+ * Plain-Java logic for a "构建含模组的版本" run (DESIGN-MODS.md "ExeFS binary patch"/"Code injection"): composing the module list and deciding which
  * mod, if any, supplies each module's bytes for a title's modded variant build (its own pack, {@code ModStore.variantId}, never the normal pack). Kept
  * free of {@code android.*} and of any native pack-engine call so it is exercised on the JVM alone (the same pattern as {@link RuntimeShaderMap} and
  * {@code dev.peanuts.mods.ModStore}: {@code tests/test_mod_build.py}). The actual file work for one module —
@@ -97,7 +97,7 @@ public final class ModBuild {
             }
         }
         if (modules.size() > MODULES_CAP)
-            return refuse("The mods that are on add too many parts of the game's code: " + modules.size() + ", and the app can load " + MODULES_CAP
+            return refuse("已开启的模组添加了过多游戏代码部分：" + modules.size() + ", and the app can load " + MODULES_CAP
                     + ". Turn a mod off, then build again.\nTechnical: modules " + String.join(" ", modules) + ", the generic host's limit is DM_PROFILE_MODULES_CAP "
                     + "in engine/peanuts/profile/profile_rt.h.");
         Plan plan = new Plan(modules, source, patchSets, null);
@@ -140,7 +140,7 @@ public final class ModBuild {
      */
     public static String checkMainBuildId(String moddedMainBuildId16, List<String> registeredBuildIds16) {
         for (String id : registeredBuildIds16) if (id.equalsIgnoreCase(moddedMainBuildId16)) return null;
-        return "The mod replaces the game's code with a version the app has not tested, so the game may not run correctly with it. It was not built.\n"
+        return "该模组把游戏代码替换为应用未测试过的版本，因此游戏可能无法正确运行。未进行构建。\n"
                 + "Technical: the mod's main is build " + moddedMainBuildId16 + ", the app's list for this game has " + String.join(", ", registeredBuildIds16) + ".";
     }
 }

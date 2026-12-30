@@ -103,15 +103,15 @@ final class PickedNup implements Nup.Opener {
     /** The provider streams the file (a cloud folder): the app must read a .nup at any position, so it can only be copied */
     static final class Streamed extends IOException {
         Streamed(String name) {
-            super(name + " is in a place that only streams files, such as a cloud folder, and the game needs to read any part of the file at any time. Copy it into the "   // build text in the player's words (0.1.8)
-                    + "app, or put it on the phone's storage or an SD card and pick it there.");
+            super(name + " 位于只能流式传输文件的位置（如云文件夹），而游戏需要随时读取文件任意部分。请将其复制到 "   // build text in the player's words (0.1.8)
+                    + "应用，或将其放在手机存储或 SD 卡上并在那里选择。");
         }
     }
 
     /** The app can no longer open a picked .nup: moved, renamed, deleted, or its permission was taken back */
     static final class Lost extends IOException {
         Lost(String name, String detail) {
-            super("The app can no longer open " + name + ". It may have been moved, renamed or deleted. Pick it again." + (detail == null ? "" : " (" + detail + ")"));
+            super("应用无法再打开 " + name + "。它可能已被移动、重命名或删除。请重新选择。" + (detail == null ? "" : " (" + detail + ")"));
         }
     }
 
@@ -149,7 +149,7 @@ final class PickedNup implements Nup.Opener {
             cr.takePersistableUriPermission(u, Intent.FLAG_GRANT_READ_URI_PERMISSION);
         } catch (SecurityException e) {
             throw new IOException("The place " + name + " is in does not let the app keep reading it after a restart. Put the .nup on the phone's storage or an SD card and "
-                    + "pick it there, or copy it into the app.");
+                    + "在那里选择它，或将其复制到应用中。");
         }
         String key = PickedPath.key(u.toString());
         File f = PickedPath.standIn(AppStorage.root(c), key, name);

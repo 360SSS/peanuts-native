@@ -55,7 +55,7 @@ public final class AmiiboPage {
     private static String titleId, game, query = "", detail;
     private static boolean wide, waiting;
 
-    /** The tile's line: "2 of yours fit, 35 in all"; "Off for this game" while amiibo is off for it */
+    /** The tile's line: "2 of yours fit, 35 in all"; "已对此游戏关闭" while amiibo is off for it */
     public static CharSequence tileLine(Context c, String titleId) {
         if (!AmiiboSwitch.on(c, titleId)) return ui(c, R.string.extras_off_for_this_game);
         AmiiboDb db = AmiiboStand.db(c);
@@ -97,7 +97,7 @@ public final class AmiiboPage {
         LinearLayout top = PUi.row(a);
         EditText search = searchField(a);
         top.addView(search, PUi.weight());
-        View imp = PUi.button(a, "Import", PUi.Kind.PRIMARY, Feel.button(v -> importSheet(a)));
+        View imp = PUi.button(a, "导入", PUi.Kind.PRIMARY, Feel.button(v -> importSheet(a)));
         LinearLayout.LayoutParams lp = PUi.wrap();
         lp.setMarginStart(PUi.dp(a, 10));
         top.addView(imp, lp);
@@ -105,7 +105,7 @@ public final class AmiiboPage {
 
         if (!query.isEmpty()) { results(a, db, all); return; }
         PUi.add(body, switchRow(a), 14);
-        PUi.add(body, PUi.section(a, "Yours"), 18);
+        PUi.add(body, PUi.section(a, "我的"), 18);
         if (mine.isEmpty()) {
             TextView none = PUi.add(body, PUi.small(a, all.isEmpty() ? "None of yours yet. Import .bin files, a folder or a ZIP pack of your own amiibo, or pick one in the game."
                     : "None of yours fits this game yet."), 8);
@@ -380,10 +380,10 @@ public final class AmiiboPage {
         Sheet.Body box = new Sheet.Body(a);
         AlertDialog[] d = new AlertDialog[1];
         box.text(ui(a, R.string.extras_your_own_amiibo_from_this_device));
-        PUi.Setting files = new PUi.Setting(a, "", "Files", Feel.row(v -> { d[0].dismiss(); pick(a, false); })).value(ui(a, R.string.extras_bin_files_or_zip_packs_of)).chevron(a);
+        PUi.Setting files = new PUi.Setting(a, "", "文件", Feel.row(v -> { d[0].dismiss(); pick(a, false); })).value(ui(a, R.string.extras_bin_files_or_zip_packs_of)).chevron(a);
         Icons.tile((TextView) files.view.getChildAt(0), "list");
         box.row(files.view);
-        PUi.Setting folder = new PUi.Setting(a, "", "A folder", Feel.row(v -> { d[0].dismiss(); pick(a, true); })).value(ui(a, R.string.extras_every_bin_in_it_and_its)).chevron(a);
+        PUi.Setting folder = new PUi.Setting(a, "", "文件夹", Feel.row(v -> { d[0].dismiss(); pick(a, true); })).value(ui(a, R.string.extras_every_bin_in_it_and_its)).chevron(a);
         Icons.tile((TextView) folder.view.getChildAt(0), "folder");
         box.row(folder.view);
         d[0] = PUi.sheet(a, ui(a, R.string.extras_import_amiibo), box).setNegativeButton(ui(a, R.string.look_cancel), null).create();

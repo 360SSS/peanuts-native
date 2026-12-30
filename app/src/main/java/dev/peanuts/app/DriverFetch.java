@@ -44,9 +44,9 @@ final class DriverFetch {
         {"whitebelyash/freedreno_turnip-CI", "whitebelyash Turnip CI"},
         {"Weab-chan/freedreno_turnip-CI", "Weab-chan Freedreno CI"},
         {"crueter/GameHub-8Elite-Drivers", "GameHub Adreno 8xx"},
-        {"StevenMXZ/Adreno-Tools-Drivers", "StevenMXZ Turnip and Qualcomm"},
+        {"StevenMXZ/Adreno-Tools-Drivers", "StevenMXZ Turnip 和 Qualcomm"},
         {"Balemuni/Balemunis-Aurora", "Balemuni Turnip"},   // Android driver releases
-        {"JimVulkan/mali-panvk", "PanVK for Mali"},   // Android driver releases
+        {"JimVulkan/mali-panvk", "适用于 Mali 的 PanVK"},   // Android driver releases
         {"faux123/panvk-faux123-driver-rp4pro", "PanVK faux123"},   // PanVK with placed memory maps (#262)
     };
 
@@ -67,21 +67,21 @@ final class DriverFetch {
         if (!"https".equals(u.getProtocol())) throw new Failure("not an https link: " + url);
         HttpsURLConnection c = (HttpsURLConnection) u.openConnection();
         c.setRequestProperty("User-Agent", "PeanutsNative-driver-fetch");
-        c.setRequestProperty("Accept", accept);
+        c.setRequestProperty("接受", accept);
         c.setConnectTimeout(15000);
         c.setReadTimeout(30000);
         c.setInstanceFollowRedirects(true);   // release assets redirect to GitHub's object storage (https to https)
         int code = c.getResponseCode();
         if (code == 403 || code == 429) { c.disconnect(); throw new Failure("GitHub rate limit, try again later"); }
-        if (code != 200) { c.disconnect(); throw new Failure("GitHub answered HTTP " + code); }
+        if (code != 200) { c.disconnect(); throw new Failure("GitHub 返回 HTTP " + code); }
         return c;
     }
 
     private static String why(Throwable e) {
-        if (e instanceof UnknownHostException || e instanceof ConnectException) return "No network (cannot reach GitHub)";
-        if (e instanceof SocketTimeoutException) return "No network (GitHub did not answer in time)";
+        if (e instanceof UnknownHostException || e instanceof ConnectException) return "无网络（无法连接 GitHub）";
+        if (e instanceof SocketTimeoutException) return "无网络（GitHub 未及时响应）";
         if (e instanceof Failure) return e.getMessage();
-        if (e instanceof JSONException) return "GitHub's answer could not be read: " + e.getMessage();
+        if (e instanceof JSONException) return "无法读取 GitHub 的答复：" + e.getMessage();
         return e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();   // GpuDriver.install's reasons (no meta.json, …)
     }
 

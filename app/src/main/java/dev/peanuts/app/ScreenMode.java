@@ -5,7 +5,7 @@ import static dev.peanuts.ui.AppText.ui;
 // The host has both modes (hle_oe.c dm_opmode: DM_OPMODE, else the profile's op_mode), but the Android launcher had no row for it outside the
 // graphics_scale games, so a game started as its profile says: docked, a 1080p picture, for nearly all of them. It lives in this package because
 // Ui.Setting, Prefs.of and Profile are package-private; the hooks are one line each (Prefs.GAME_SETTINGS, GameActivity.settingsEnv, GameSettings' Picture,
-// MainActivity's Settings, the card Performance and picture: "Game defaults" before Banana Native v0.3.22).
+// MainActivity's Settings, the card Performance and picture: "游戏默认设置" before Banana Native v0.3.22).
 
 import android.content.Context;
 import android.view.InputDevice;   // PEANUTS: builtInPad (the Handheld default skips handhelds)
@@ -19,8 +19,8 @@ final class ScreenMode {
     private ScreenMode() {}
 
     static final String KEY = "console_mode";   // int: 0 docked, 1 handheld; absent: the default (the game's own key: Prefs.gameKey)
-    static final String[] NAMES = {"Docked: the TV picture, up to 1080p", "Handheld: up to 720p, lighter on the GPU"};
-    static final String[] SHORT = {"Docked", "Handheld"};
+    static final String[] NAMES = {"底座模式：电视画面，最高 1080p", "掌机模式：最高 720p，对 GPU 更轻量"};
+    static final String[] SHORT = {"底座模式", "掌机"};
     /** Title IDs whose profile says op_mode handheld (build.gradle handheldGames) */
     private static final Set<String> HANDHELD = new HashSet<>(Arrays.asList(BuildConfig.NX_PEANUTS_HANDHELD.split(" ")));
     /** op_mode handheld: an APK game by HANDHELD, as before; a game a build kit added (not compiled into NX_PEANUTS_HANDHELD) by its index row (Profile.kitHandheld) */
@@ -53,7 +53,7 @@ final class ScreenMode {
     static String fixed(String id) {
         Profile p = Profile.of(id);
         if (p != null && p.resolution.startsWith("scale:")) return "";
-        if (handheld(id) && !free(id)) return "Handheld: this game needs it (touch or pointer)";
+        if (handheld(id) && !free(id)) return "掌机模式：这款游戏需要它（触摸或指针）";
         return null;
     }
 
@@ -90,8 +90,8 @@ final class ScreenMode {
     static Ui.Setting row(MainActivity a, Game g, Runnable done) {
         String id = g.titleId, fx = fixed(id);
         if (fx != null && fx.isEmpty()) return null;
-        if (fx != null) return new Ui.Setting(a, "📺", "Console mode", null).value(fx);
-        Ui.Setting s = new Ui.Setting(a, "📺", "Console mode", v -> {
+        if (fx != null) return new Ui.Setting(a, "📺", "主机模式", null).value(fx);
+        Ui.Setting s = new Ui.Setting(a, "📺", "主机模式", v -> {
             String[] labels = {ui(a, R.string.game_default_2, (global(a) < 0 ? ui(a, R.string.game_this_game, SHORT[ownMode(a, id)]) /* PEANUTS: ownMode */ : ui(a, R.string.game_settings, SHORT[global(a)]))), NAMES[0], NAMES[1]};
             new dev.peanuts.ui.Sheet(a).setTitle(ui(a, R.string.game_console_mode, g.name)).setSingleChoiceItems(labels, own(a, id) ? mode(a, id) + 1 : 0, (x, w) -> {
                 set(a, id, w == 0 ? null : w - 1);
@@ -106,7 +106,7 @@ final class ScreenMode {
     /** Settings › Performance and picture */
     static Ui.Setting defaultRow(MainActivity a) {
         Ui.Setting[] s = new Ui.Setting[1];
-        s[0] = new Ui.Setting(a, "📺", "Console mode", v -> new dev.peanuts.ui.Sheet(a).setTitle(ui(a, R.string.setting_graphics_console_mode_title))
+        s[0] = new Ui.Setting(a, "📺", "主机模式", v -> new dev.peanuts.ui.Sheet(a).setTitle(ui(a, R.string.setting_graphics_console_mode_title))
                 .setSingleChoiceItems(new String[] {ui(a, R.string.label_each_games_own), NAMES[0], NAMES[1]}, global(a) + 1, (d, w) -> {
                     global(a, w - 1);
                     s[0].value(globalLabel(a));

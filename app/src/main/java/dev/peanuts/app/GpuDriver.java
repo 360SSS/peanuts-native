@@ -27,7 +27,7 @@ import java.util.Locale;
 /**
  * Custom GPU drivers (app/README.md "Custom GPU drivers"): a Vulkan driver zip in the layout Eden and other Android emulators use (the driver .so, anything it loads, and a
  * meta.json whose "libraryName" names the .so) is unpacked into the app's private files, gpu_drivers/<name>/, the only place a library can be loaded from (DriverZip). The one
- * picked here goes to the host as DM_VK_DRIVER=<that folder> (vka_driver.c loads it through libadrenotools); "System" passes nothing. A DM_VK_DRIVER line in env.txt wins.
+ * picked here goes to the host as DM_VK_DRIVER=<that folder> (vka_driver.c loads it through libadrenotools); "跟随系统" passes nothing. A DM_VK_DRIVER line in env.txt wins.
  * The choice takes effect when the game starts. Driver binaries are never part of the APK or the repository. A zip comes from the system picker, Download… (DriverFetch),
  * the app's own Android/data/<app>/files/gpu_drivers/ or adb; the launcher never opens files in other folders (Download, …) by itself. Installs run off the UI thread
  * and a failed one is a message, never a crash.
@@ -101,7 +101,7 @@ final class GpuDriver {
     /** The host's switch for a run of a game (before env.txt, whose lines win) and a line for the log */
     static String env(Context c, String titleId, List<String> env) {
         Info i = selected(c, titleId);
-        if (i == null) return "GPU driver: system";
+        if (i == null) return "GPU 驱动：系统";
         env.add("DM_VK_DRIVER=" + i.dir.getPath());
         return "GPU driver: " + i.label() + " (" + i.dir + ")";
     }
@@ -233,7 +233,7 @@ final class GpuDriver {
         else if (doPick != null) doPick.run();
     }
 
-    /** The main screen's "GPU driver…" dialog: System or an installed driver; install from a zip in the app's own folder, picked or downloaded (request = the picker's request code) */
+    /** The main screen's "GPU 驱动…" dialog: System or an installed driver; install from a zip in the app's own folder, picked or downloaded (request = the picker's request code) */
     static void dialog(Activity a, int request) {
         List<Info> inst = installed(a);
         Info sel = selected(a);

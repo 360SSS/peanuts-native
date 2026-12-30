@@ -20,32 +20,32 @@ final class AboutData {
             {"seedds", "nxnative", "https://github.com/seedds"},
     };
 
-    /** The contributors named on the page, ten at most, from release/contributors.tsv; "Everyone on GitHub" has the rest */
+    /** The contributors named on the page, ten at most, from release/contributors.tsv; "GitHub 上的所有贡献者" has the rest */
     static final String[] CONTRIBUTED = {"davdxpx", "intermission88", "tapionallanaire", "g0giberry", "rossmessing", "zeedif", "Alliance-Sky", "Sed-El"};   // release/contributors.tsv
 
     /** Built on: name, what it is, its license, its page */
     static final String[][] BUILT_ON = {
             {"Banana Native", "moceure", "GPL-3.0-or-later", "https://git.eden-emu.dev/moceure/BananaNative"},
             {"nxnative", "seedds", "MIT", "https://github.com/seedds/nxnative"},
-            {"Eden Duo", "The companions' runtime", "Its notice", "https://github.com/igawa6/eden-duo"},
-            {"All notices", "This app's license notice", "Read", REPO + "/blob/main/app/NOTICE.md"},
+            {"Eden Duo", "副屏伴侣的运行时", "其声明", "https://github.com/igawa6/eden-duo"},
+            {"全部声明", "本应用的许可证声明", "读取", REPO + "/blob/main/app/NOTICE.md"},
     };
 
     /** In the app: name, what it does here, its license, its notice */
     static final String[][] THIRD_PARTY = {
-            {"Frame generation", "From Eden and lsfg-vk", "GPL-3.0-or-later", REPO + "/blob/main/app/NOTICE.md"},
-            {"ZeroFG", "Frame generation without Lossless.dll", "Apache-2.0", REPO + "/blob/main/third_party/README.md"},
-            {"pnk crates", "Reads and checks .pnk build kits", "GPL-3.0-only", "https://github.com/davdxpx/pnk-crates"},
+            {"帧生成", "来自 Eden 和 lsfg-vk", "GPL-3.0-or-later", REPO + "/blob/main/app/NOTICE.md"},
+            {"ZeroFG", "不使用 Lossless.dll 的帧生成", "Apache-2.0", REPO + "/blob/main/third_party/README.md"},
+            {"pnk crates", "读取并检查 .pnk 构建包", "GPL-3.0-only", "https://github.com/davdxpx/pnk-crates"},
             {"Build Kits", "peanuts-kits signed kit feed", "GPL-3.0-only", "https://github.com/davdxpx/peanuts-kits"},
-            {"FidelityFX FSR 1", "The FSR upscaler", "MIT", REPO + "/blob/main/third_party/README.md"},
-            {"libadrenotools", "Loads a custom GPU driver", "BSD-2", REPO + "/blob/main/third_party/README.md"},
-            {"Zstandard", "Unpacks the shader library", "BSD", REPO + "/blob/main/third_party/README.md"},
-            {"Noto Sans", "The font games fall back to", "OFL-1.1", REPO + "/blob/main/third_party/README.md"},
-            {"Ryujinx", "Shader translation, the default Miis", "MIT", REPO + "/blob/main/third_party/README.md"},
-            {"nx2android", "Some fixes, adapted", "MIT", "https://github.com/shirai91/nx2android"},
-            {"vee", "The Miis' colours and face layout", "MIT", "https://github.com/j0lol/vee"},
-            {"bcdec", "Unpacks the Mii parts' textures", "MIT", "https://github.com/iOrange/bcdec"},
-            {"AmiiboAPI", "Every amiibo's name, use and picture", "MIT", "https://github.com/N3evin/AmiiboAPI"},
-            {"ACNH 60 FPS + SpeedFix", "tmouh's 60 fps for Animal Crossing", "CC BY-NC 4.0", "https://github.com/tmouh/acnh-60fps"},
+            {"FidelityFX FSR 1", "FSR 超分", "MIT", REPO + "/blob/main/third_party/README.md"},
+            {"libadrenotools", "加载自定义 GPU 驱动", "BSD-2", REPO + "/blob/main/third_party/README.md"},
+            {"Zstandard", "解包着色器库", "BSD", REPO + "/blob/main/third_party/README.md"},
+            {"Noto Sans", "游戏回退使用的字体", "OFL-1.1", REPO + "/blob/main/third_party/README.md"},
+            {"Ryujinx", "着色器翻译、默认 Mii", "MIT", REPO + "/blob/main/third_party/README.md"},
+            {"nx2android", "一些修复，经适配", "MIT", "https://github.com/shirai91/nx2android"},
+            {"vee", "Mii 的颜色与面部布局", "MIT", "https://github.com/j0lol/vee"},
+            {"bcdec", "解包 Mii 部件的纹理", "MIT", "https://github.com/iOrange/bcdec"},
+            {"AmiiboAPI", "每个 amiibo 的名称、用途和图片", "MIT", "https://github.com/N3evin/AmiiboAPI"},
+            {"ACNH 60 FPS + SpeedFix", "tmouh 为《集合啦！动物森友会》制作的 60 fps", "CC BY-NC 4.0", "https://github.com/tmouh/acnh-60fps"},
     };
 }

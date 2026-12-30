@@ -11,7 +11,7 @@ public final class PadSetup {
     public static final int UNKNOWN = 0, XBOX = 1, NINTENDO = 2, PLAYSTATION = 3;
     /** Rumble strength: off, weak, normal, strong; the factor on the game's rumble */
     public static final float[] RUMBLE = {0f, 0.5f, 1f, 1.5f};
-    public static final String[] RUMBLE_NAMES = {"Off", "Weak", "Normal", "Strong"};
+    public static final String[] RUMBLE_NAMES = {"关闭", "Weak", "标准", "Strong"};
 
     public int layout = UNKNOWN;
     public boolean aByLabel = true;          // Xbox and PlayStation layouts: A is the button labelled A (or the bottom one); false: the right one, as on a Switch
@@ -23,7 +23,7 @@ public final class PadSetup {
     public boolean setUp;                    // the set-up ran to its end
 
     /**
-     * The model's key: vendor and product ID with its name, so a genuine Switch Pro (057e:2009, by letter) and a clone that is also called "Pro Controller"
+     * The model's key: vendor and product ID with its name, so a genuine Switch Pro (057e:2009, by letter) and a clone that is also called "Pro 手柄"
      * (by position) are two models. A pad AYN's mapping service re-sends on the Thor under AYN's IDs keeps only its name: "sent:" and the name (sentKey),
      * where PadPrefs also keeps a copy of the setup the pad has when it comes direct (its keys arrive the same on both paths, checked on the Thor with a
      * Switch Pro), so one setup serves both. Vendor and product ID alone for a pad without a name
@@ -186,9 +186,9 @@ public final class PadSetup {
         String[] face;   // north, east, south, west
         String[] sh;     // l, r, zl, zr, plus, minus
         switch (layout) {
-            case NINTENDO: face = new String[] {"X", "A", "B", "Y"}; sh = thor ? new String[] {"L1", "R1", "L2", "R2", "Start", "Select"} : new String[] {"L", "R", "ZL", "ZR", "+", "−"}; break;
-            case PLAYSTATION: face = new String[] {"Triangle", "Circle", "Cross", "Square"}; sh = new String[] {"L1", "R1", "L2", "R2", "Options", "Create"}; break;
-            case XBOX: face = new String[] {"Y", "B", "A", "X"}; sh = new String[] {"LB", "RB", "LT", "RT", "Menu", "View"}; break;
+            case NINTENDO: face = new String[] {"X", "A", "B", "Y"}; sh = thor ? new String[] {"L1", "R1", "L2", "R2", "Start", "选择"} : new String[] {"L", "R", "ZL", "ZR", "+", "−"}; break;
+            case PLAYSTATION: face = new String[] {"Triangle", "Circle", "十字键", "直角"}; sh = new String[] {"L1", "R1", "L2", "R2", "选项", "Create"}; break;
+            case XBOX: face = new String[] {"Y", "B", "A", "X"}; sh = new String[] {"LB", "RB", "LT", "RT", "菜单", "视图"}; break;
             default: face = new String[] {"Top button", "Right button", "Bottom button", "Left button"}; sh = new String[] {"L", "R", "ZL", "ZR", "+", "−"}; break;
         }
         switch (part) {
@@ -202,13 +202,13 @@ public final class PadSetup {
             case "zr": return sh[3];
             case "plus": return sh[4];
             case "minus": return sh[5];
-            case "ls": return "Left stick press";
-            case "rs": return "Right stick press";
-            case "dup": return "D-pad up";
-            case "ddown": return "D-pad down";
-            case "dleft": return "D-pad left";
-            case "dright": return "D-pad right";
-            case "home": return "Home";
+            case "ls": return "左摇杆按下";
+            case "rs": return "右摇杆按下";
+            case "dup": return "方向键上";
+            case "ddown": return "十字键下";
+            case "dleft": return "方向键左";
+            case "dright": return "方向键右";
+            case "home": return "主页";
             default: return part;
         }
     }

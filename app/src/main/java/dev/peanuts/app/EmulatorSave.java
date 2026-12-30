@@ -139,15 +139,15 @@ final class EmulatorSave {
         if (!look.found.isEmpty() || look.others == 0 && look.unoffered == 0) return null;
         File[] l = from.listFiles();
         if (l != null) for (File f : l) if (f.isFile()) return null;
-        String pick = ": pick the folder named " + titleId + ", in the emulator's folder of the user who played it";
-        if (look.unoffered > 0) return "the folder holds this game's folder (" + titleId + ") only as the emulator's device save or empty, and no user's save of it" + pick;
-        return "the folder holds the saves of " + look.others + " other game" + (look.others == 1 ? "" : "s") + " and none of this game (" + titleId + ")" + pick;
+        String pick = ": pick the folder named " + titleId + "，在玩过它的用户的模拟器文件夹中";
+        if (look.unoffered > 0) return "该文件夹包含此游戏的文件夹（" + titleId + "）仅作为模拟器的设备存档或为空，且没有其用户存档" + pick;
+        return "the folder holds the saves of " + look.others + " other game" + (look.others == 1 ? "" : "s") + "，且没有此游戏的（" + titleId + ")" + pick;
     }
 
     /** A row of the list the player picks from */
     static String label(Found f) {
-        String who = f.user.isEmpty() ? "Save" : "User " + f.user.substring(0, 8).toUpperCase(Locale.ROOT) + "…";
+        String who = f.user.isEmpty() ? "保存" : "User " + f.user.substring(0, 8).toUpperCase(Locale.ROOT) + "…";
         return who + "\n" + f.files + (f.files == 1 ? " file, " : " files, ") + SaveStore.size(f.bytes)
-                + (f.newest > 0 ? ", last saved " + new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.ROOT).format(new Date(f.newest)) : "");
+                + (f.newest > 0 ? "，上次保存于 " + new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.ROOT).format(new Date(f.newest)) : "");
     }
 }

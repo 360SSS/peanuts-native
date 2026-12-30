@@ -76,6 +76,6 @@ public final class ModShaders {
     /** The line under it (play: Play started it, so the game follows) */
     public static String waitText(boolean play) {
         String t = "Once for each mod: its new models draw only with them. This takes a minute or two for a large mod.";
-        return play ? t + " Then the game starts." : t;
+        return play ? t + " 然后游戏就会启动。" : t;
     }
 }

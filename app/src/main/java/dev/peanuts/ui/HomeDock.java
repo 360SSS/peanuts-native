@@ -92,7 +92,7 @@ final class HomeDock extends FrameLayout {
         glass.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
         field.addView(glass, new LinearLayout.LayoutParams(PUi.dp(c, 24), PUi.dp(c, 24)));
         edit = new EditText(c);
-        edit.setHint(AppText.display(c, "A game's name"));
+        edit.setHint(AppText.display(c, "游戏名称"));
         edit.setSingleLine(true);
         edit.setBackground(null);
         edit.setTextSize(17);
@@ -106,7 +106,7 @@ final class HomeDock extends FrameLayout {
         x.setImageDrawable(CoverMarks.icon(c, "close", PUi.col(c, R.color.pn_text)));
         x.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
         x.setPadding(PUi.dp(c, 11), PUi.dp(c, 11), PUi.dp(c, 11), PUi.dp(c, 11));
-        x.setContentDescription(AppText.display(c, "Clear"));
+        x.setContentDescription(AppText.display(c, "清空"));
         x.setClickable(true);
         x.setFocusable(true);
         x.setBackground(ThemeParts.pressable(c, ThemeParts.Part.BUTTON, PUi.col(c, R.color.pn_tint), PUi.dp(c, 999), 0, 0));

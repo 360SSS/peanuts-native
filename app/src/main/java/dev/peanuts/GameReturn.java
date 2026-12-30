@@ -25,7 +25,7 @@ import dev.peanuts.screens.Screens;
  * Home (MainActivity) is singleTask and the task's root, so the launcher's intent brings Home itself forward and Android closes the game's screen above it. The
  * game is not stopped by that (its process and its host go on, suspended), but the player landed on Home and had to tap the game's cover to get back (seen on
  * the AYN Thor, 2026-11-15). Here the last game started is remembered, and a plain launcher start with the game's process alive starts its screen again: the
- * game shows its "Paused" screen as after any return.
+ * game shows its "已暂停" screen as after any return.
  *
  * Only the launcher's own intent does this (MAIN + LAUNCHER, no extras): a shortcut, a frontend or an adb start that names what it wants is left alone.
  */

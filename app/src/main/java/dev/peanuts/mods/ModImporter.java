@@ -89,7 +89,7 @@ public final class ModImporter {
                     ? addOnIndex(displayName != null && !displayName.isBlank() ? displayName : staging.getName(), titleId) : 0;
             if (pickAddOn > 0) { layout.addOns.put(pickAddOn, layout.romfs); layout.romfs = null; }
             // Folders for the SD card alone are read only by a mod's code (Cobalt's mods for Fire Emblem Engage). Without a plugin of their own or such a mod for
-            // the game, nothing ever reads them: a game mod in a layout this does not know went in there and stayed at "Next start" (#2602)
+            // the game, nothing ever reads them: a game mod in a layout this does not know went in there and stayed at "下次启动" (#2602)
             if (layout.root == null && layout.exefsPatches == null && layout.addOns.isEmpty() && !layout.sdcard.isEmpty() && !hasNro(staging)
                     && ModStore.list(modsRoot, titleId).stream().noneMatch(m -> m.hasCode() || m.hasNros())) {
                 List<String> names = new ArrayList<>();
@@ -163,7 +163,7 @@ public final class ModImporter {
             return Result.ok(name, m.kind);
         } catch (IOException | RuntimeException | OutOfMemoryError e) {   // a damaged archive in a port (Sarc, Msbt, Bntx) ends the install, not the app
             // RuntimeException too: a file name the file system does not take (InvalidPathException) or a walk that fails (UncheckedIOException) ended the
-            // import's thread without a result, and the section showed "Installing a mod" until the app was closed. What was copied goes: a failed copy
+            // import's thread without a result, and the section showed "正在安装模组" until the app was closed. What was copied goes: a failed copy
             // (the storage is full, most often) left GBs in a folder without a manifest, which no list shows and no delete reaches
             if (dest != null) deleteTree(dest);
             return Result.fail("Could not import the mod: " + (e.getMessage() == null ? e.toString() : e.getMessage()));
@@ -522,7 +522,7 @@ public final class ModImporter {
         while (probe != null && !probe.exists()) probe = probe.getParentFile();
         long free = probe == null ? Long.MAX_VALUE : probe.getUsableSpace();
         if (free >= need) return null;
-        return "Needs about " + words(need) + " free; only " + words(free) + " is available.";
+        return "大约需要 " + words(need) + " free; only " + words(free) + " is available.";
     }
 
     private static String words(long bytes) {

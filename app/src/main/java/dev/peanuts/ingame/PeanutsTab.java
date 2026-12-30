@@ -115,7 +115,7 @@ public final class PeanutsTab extends LinearLayout {
 
         // Right now: what holds the game back and what helps (Doctor)
         k.section("Right now");
-        Row now = k.open(ID, "gauge", Doctor.Finding.NOTHING_YET.says, "Opens Performance, where the limit and the resolution are.", "", () -> h.go("Performance"));
+        Row now = k.open(ID, "gauge", Doctor.Finding.NOTHING_YET.says, "Opens Performance, where the limit and the resolution are.", "", () -> h.go("性能"));
         now.sub(Doctor.Finding.NOTHING_YET.helps).leads(false);
         Watch watch = new Watch(a);
         live.add(() -> { Doctor.Finding f = watch.look(tid); now.name(f.says).sub(f.helps).value(f.act() ? "Fix" : "").leads(f.act()); });
@@ -159,7 +159,7 @@ public final class PeanutsTab extends LinearLayout {
         int at = 0;
         for (int i = 0; i < hours.length; i++) {
             int m = Power.GOALS[i];
-            hours[i] = m == 0 ? "Off" : m == 60 || m >= 120 && m % 60 == 0 ? m / 60 + " h" : "";
+            hours[i] = m == 0 ? "关闭" : m == 60 || m >= 120 && m % 60 == 0 ? m / 60 + " h" : "";
             if (m == Power.goal()) at = i;
         }
         k.notches(ID + 3, "clock", ui(a, R.string.screens_play_for), "Moves the limit a step every 30 seconds so the battery lasts that long. For this session.", hours, at, i -> goalText(Power.GOALS[i]), i -> Power.goal(Power.GOALS[i]));
@@ -257,7 +257,7 @@ public final class PeanutsTab extends LinearLayout {
             dev.peanuts.ui.Sheet.Body b = new dev.peanuts.ui.Sheet.Body(a);
             b.group(e);
             dev.peanuts.ui.Sheet s = Pop.sheet(a, "edit", "Your note").closes().setView(b);
-            s.setPositiveButton("Save", (x, w) -> { h.note(e.getText().toString().trim().replace('\n', ' ')); r[0].name(says.get()); }).setNegativeButton("Cancel", null);
+            s.setPositiveButton("保存", (x, w) -> { h.note(e.getText().toString().trim().replace('\n', ' ')); r[0].name(says.get()); }).setNegativeButton("取消", null);
             Pop.show(a, s, 440, e);
         });
     }
@@ -351,7 +351,7 @@ public final class PeanutsTab extends LinearLayout {
         card.addView(line);
         live.add(() -> {
             int min = (int) (Session.playedMs() / 60000);
-            played.setText(min < 1 ? "Just started" : GameStats.duration(min));
+            played.setText(min < 1 ? "刚开始" : GameStats.duration(min));
             float f = Session.fps(), l = Session.low1(), w = Session.watts();
             fps[0].setText(Float.isNaN(f) ? NONE : String.format(Locale.ROOT, "%.0f", f));
             fps[1].setText(Float.isNaN(l) ? "" : String.format(Locale.ROOT, "1%% low %.0f", l));
@@ -374,7 +374,7 @@ public final class PeanutsTab extends LinearLayout {
         t.setPadding(0, 0, Look.dp(c, 6), 0);
         t.addView(label(c, name));
         TextView v = text(c, 17, Look.TEXT, true), s = text(c, 11, Look.QUIET, false);
-        v.setMaxLines(1);   // four tiles side by side on a phone held upright: the value shrinks to one line ("Charging")
+        v.setMaxLines(1);   // four tiles side by side on a phone held upright: the value shrinks to one line ("充电中")
         v.setAutoSizeTextTypeUniformWithConfiguration(11, 17, 1, TypedValue.COMPLEX_UNIT_SP);
         s.setSingleLine(true);
         s.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -402,7 +402,7 @@ public final class PeanutsTab extends LinearLayout {
         LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, Look.dp(a, 1)));
         rl.topMargin = Look.dp(a, 12);
         card.addView(rule, rl);
-        TextView[] last = fact(a, card, "Last time"), driver = fact(a, card, "Driver"), settings = fact(a, card, "Settings"), shaders = fact(a, card, "Shaders");
+        TextView[] last = fact(a, card, "Last time"), driver = fact(a, card, "驱动"), settings = fact(a, card, "设置"), shaders = fact(a, card, "着色器");
         TextView image = button(a, "Session card", true);
         image.setOnClickListener(v -> SessionCard.open(a, facts(a, tid), h));
         LinearLayout.LayoutParams il = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Look.dp(a, 40));
@@ -411,13 +411,13 @@ public final class PeanutsTab extends LinearLayout {
         card.addView(image, il);
         LinearLayout buttons = new LinearLayout(a);
         buttons.setOrientation(HORIZONTAL);
-        TextView export = button(a, "Export", false), share = button(a, "Share text", false);
+        TextView export = button(a, "导出", false), share = button(a, "Share text", false);
         // Export: the report's file (JSON, for tools and an issue); Share: its text (a chat, a comment)
         export.setOnClickListener(v -> {
             File f = Session.save();
             if (f == null) { dev.peanuts.ui.Toasts.makeText(a, ui(a, R.string.screens_the_report_could_not_be_written), Toast.LENGTH_LONG).show(); return; }
             File j = new File(f.getParentFile(), f.getName().replace(".txt", ".json"));
-            send(a, j, "application/json", "Export the session report");
+            send(a, j, "application/json", "导出本次游玩报告");
         });
         share.setOnClickListener(v -> {
             Session.save();
@@ -432,7 +432,7 @@ public final class PeanutsTab extends LinearLayout {
         // peanuts-native.dev (BuildConfig.NX_SITE_LINK): Send, a report from this session's own file (latest.json is rewritten every minute) and this run's log
         String uid = dev.peanuts.users.WhoPlays.uid(a.getIntent().getStringExtra(dev.peanuts.users.WhoPlays.EXTRA), dev.peanuts.users.UsersPort.defaultUid(a));
         if (dev.peanuts.app.SiteSend.offered(uid)) {   // an unlinked user links first (SiteSend.open)
-            TextView send = button(a, "Send", false);
+            TextView send = button(a, "发送", false);
             send.setOnClickListener(v -> {
                 File f = Session.save();
                 dev.peanuts.app.SiteSend.Draft d = new dev.peanuts.app.SiteSend.Draft();
@@ -476,7 +476,7 @@ public final class PeanutsTab extends LinearLayout {
 
     private static SessionCard.Facts facts(Activity a, String tid) {
         SessionCard.Facts f = new SessionCard.Facts();
-        String[] n = numbers(a, tid), names = {"Average", "1% low", "Stutters", "Power", "Energy", "Peak heat"};
+        String[] n = numbers(a, tid), names = {"Average", "1% 低帧", "Stutters", "功耗", "Energy", "Peak heat"};
         List<String[]> shown = new ArrayList<>();
         for (int i = 1; i < n.length; i++) if (n[i] != null) shown.add(new String[] {n[i], names[i]});
         f.numbers = shown.toArray(new String[0][]);

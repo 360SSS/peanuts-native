@@ -44,7 +44,7 @@ import dev.peanuts.users.Bottom;
 
 /**
  * The Mii editor, a part any page opens for a result: {@link #edit} with a Mii's create ID (or null for a new one), and {@link #result} gives the create ID of
- * the Mii that was saved, or null when the player went back without saving. The profile picture opens it ("New Mii", "Edit this Mii"), the Mii list does, and
+ * the Mii that was saved, or null when the player went back without saving. The profile picture opens it ("新建 Mii", "编辑此 Mii"), the Mii list does, and
  * later a game asking for a Mii can. Every screen gets the same panel, all of it on the screen with the D-pad: the parts' tabs, a switch between the part's
  * Style, Colour and Size and place, and that view. The live Mii (MiiView) sits above the panel on a screen held upright, beside it on a wide one, and on the
  * device's second screen when it has one (the Thor's bottom screen: big, turned by touch, the part dragged into place there). Random and Undo are in the
@@ -86,17 +86,17 @@ public final class MiiEditor extends Activity {
     static final Tab[] TABS = {
         new Tab("Hair", new Group[] {new Group("hair_type", 132, null, 0.95f)}, "hair_color", COMMON, null, null, new String[0][]),
         new Tab("Eyes", new Group[] {new Group("eye_type", 60, null, 2.1f)}, "eye_color", COMMON, "eye_x", "eye_y",
-                new String[][] {{"eye_scale", "Size", "Smaller", "Bigger"}, {"eye_aspect", "Shape", "Rounder", "Taller"}, {"eye_rotate", "Turn", "Less", "More"}}),
+                new String[][] {{"eye_scale", "大小", "缩小", "放大"}, {"eye_aspect", "形状", "Rounder", "Taller"}, {"eye_rotate", "Turn", "Less", "更多"}}),
         new Tab("Mouth", new Group[] {new Group("mouth_type", 36, null, 2.1f)}, "mouth_color", COMMON, null, "mouth_y",
-                new String[][] {{"mouth_scale", "Size", "Smaller", "Bigger"}, {"mouth_aspect", "Shape", "Flatter", "Taller"}}),
+                new String[][] {{"mouth_scale", "大小", "缩小", "放大"}, {"mouth_aspect", "形状", "Flatter", "Taller"}}),
         new Tab("Brows", new Group[] {new Group("eyebrow_type", 24, null, 2.1f)}, "eyebrow_color", COMMON, "eyebrow_x", "eyebrow_y",
-                new String[][] {{"eyebrow_scale", "Size", "Smaller", "Bigger"}, {"eyebrow_aspect", "Shape", "Flatter", "Taller"}, {"eyebrow_rotate", "Turn", "Less", "More"}}),
-        new Tab("Nose", new Group[] {new Group("nose_type", 18, null, 2.1f)}, null, COMMON, null, "nose_y", new String[][] {{"nose_scale", "Size", "Smaller", "Bigger"}}),
-        new Tab("Face", new Group[] {new Group("faceline_type", 12, "Shape", 1.35f), new Group("faceline_wrinkle", 12, "Wrinkles", 1.6f), new Group("faceline_make", 12, "Make-up", 1.6f)},
+                new String[][] {{"eyebrow_scale", "大小", "缩小", "放大"}, {"eyebrow_aspect", "形状", "Flatter", "Taller"}, {"eyebrow_rotate", "Turn", "Less", "更多"}}),
+        new Tab("Nose", new Group[] {new Group("nose_type", 18, null, 2.1f)}, null, COMMON, null, "nose_y", new String[][] {{"nose_scale", "大小", "缩小", "放大"}}),
+        new Tab("Face", new Group[] {new Group("faceline_type", 12, "形状", 1.35f), new Group("faceline_wrinkle", 12, "Wrinkles", 1.6f), new Group("faceline_make", 12, "Make-up", 1.6f)},
                 "faceline_color", SKIN, null, null, new String[0][]),
-        new Tab("Extras", new Group[] {new Group("glass_type", 20, "Glasses", 1.6f), new Group("beard_type", 6, "Beard", 1.4f), new Group("mustache_type", 6, "Mustache", 1.8f),
-                new Group("mole_type", 2, "Mole", 1.8f)}, null, COMMON, null, null, new String[0][]),
-        new Tab("Body", new Group[0], "favorite_color", FAVORITE, null, null, new String[0][]),
+        new Tab("其他", new Group[] {new Group("glass_type", 20, "眼镜", 1.6f), new Group("beard_type", 6, "Beard", 1.4f), new Group("mustache_type", 6, "小胡子", 1.8f),
+                new Group("mole_type", 2, "痣", 1.8f)}, null, COMMON, null, null, new String[0][]),
+        new Tab("身体", new Group[0], "favorite_color", FAVORITE, null, null, new String[0][]),
     };
     /** In Extras, what the chosen group's colour, placement and steps are */
     private static final Map<String, String[]> EXTRA_FIELDS = new LinkedHashMap<>();
@@ -107,7 +107,7 @@ public final class MiiEditor extends Activity {
         EXTRA_FIELDS.put("mole_type", new String[] {null, "mole_x", "mole_y", "mole_scale"});
     }
     /** The views of a part, under the tabs */
-    static final String STYLE = "Style", COLOUR = "Colour", PLACE = "Size and place";
+    static final String STYLE = "样式", COLOUR = "颜色", PLACE = "Size and place";
 
     // ---- State ----
     private List<MiiStore.Mii> all;
@@ -385,7 +385,7 @@ public final class MiiEditor extends Activity {
     private String[] views() {
         Tab t = TABS[tab];
         if (t.groups.length == 0) return new String[0];
-        boolean extras = t.name.equals("Extras");
+        boolean extras = t.name.equals("其他");
         List<String> v = new ArrayList<>();
         v.add(STYLE);
         if (extras || t.color != null) v.add(COLOUR);
@@ -425,7 +425,7 @@ public final class MiiEditor extends Activity {
     private void chooser() {
         if (chooser != null) { switches.removeView(chooser); chooser = null; }
         String v = current();
-        if (!TABS[tab].name.equals("Extras") || v.equals(STYLE)) return;
+        if (!TABS[tab].name.equals("其他") || v.equals(STYLE)) return;
         boolean colour = v.equals(COLOUR);
         String[] labels = colour ? new String[] {ui(MiiEditor.this, R.string.extras_glasses), ui(MiiEditor.this, R.string.extras_beard_and_mustache)} : new String[] {ui(MiiEditor.this, R.string.extras_glasses), ui(MiiEditor.this, R.string.extras_mustache), ui(MiiEditor.this, R.string.extras_mole)};
         String[] fields = colour ? new String[] {"glass_type", "beard_type"} : new String[] {"glass_type", "mustache_type", "mole_type"};
@@ -449,14 +449,14 @@ public final class MiiEditor extends Activity {
     /** What Size and place moves: the field across, the one down, and the steps (Extras: those of its chosen part) */
     private String[] placed() {
         Tab t = TABS[tab];
-        if (!t.name.equals("Extras")) return new String[] {t.across, t.down};
+        if (!t.name.equals("其他")) return new String[] {t.across, t.down};
         String[] x = EXTRA_FIELDS.get(currentGroup().field);
         return new String[] {x[1], x[2]};
     }
 
     private String[][] steps() {
         Tab t = TABS[tab];
-        if (!t.name.equals("Extras")) return t.steps;
+        if (!t.name.equals("其他")) return t.steps;
         String[] x = EXTRA_FIELDS.get(currentGroup().field);
         return x[3] != null ? new String[][] {{x[3], ui(MiiEditor.this, R.string.screens_size), ui(MiiEditor.this, R.string.extras_smaller), ui(MiiEditor.this, R.string.extras_bigger)}} : new String[0][];
     }
@@ -476,7 +476,7 @@ public final class MiiEditor extends Activity {
         col.setPadding(0, dp(8), 0, dp(8));
         sv.addView(col);
         String v = current();
-        View first = v.equals("Body") ? body(col) : v.equals(STYLE) ? style(col) : v.equals(COLOUR) ? colours(col) : place(col);
+        View first = v.equals("身体") ? body(col) : v.equals(STYLE) ? style(col) : v.equals(COLOUR) ? colours(col) : place(col);
         View old = content.getChildCount() > 0 ? content.getChildAt(0) : null;
         content.addView(sv, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         if (first != null) first.setFocusedByDefault(true);   // the first D-pad press after touch lands on the picked item
@@ -715,7 +715,7 @@ public final class MiiEditor extends Activity {
     /** The part's colours (Extras: of its chosen part); returns the picked one */
     private View colours(LinearLayout col) {
         Tab t = TABS[tab];
-        String field = t.name.equals("Extras") ? EXTRA_FIELDS.get(currentGroup().field)[0] : t.color;
+        String field = t.name.equals("其他") ? EXTRA_FIELDS.get(currentGroup().field)[0] : t.color;
         return field == null ? null : palette(col, field, t.palette);
     }
 
@@ -891,7 +891,7 @@ public final class MiiEditor extends Activity {
         col.addView(PUi.section(this, ui(MiiEditor.this, R.string.extras_favourite_colour)));
         View first = palette(col, "favorite_color", FAVORITE);
         LinearLayout card = PUi.add(col, PUi.listCard(this), 12);
-        nameRow = new PUi.Setting(this, "", "Name", Feel.row(v -> rename())).value(m.name).chevron(this);
+        nameRow = new PUi.Setting(this, "", "名称", Feel.row(v -> rename())).value(m.name).chevron(this);
         dev.peanuts.users.UserFace.rowIcon(this, nameRow.view, "mii");
         card.addView(nameRow.view);
         PUi.add(col, UiPort.segmented(this, new String[] {ui(MiiEditor.this, R.string.extras_male), ui(MiiEditor.this, R.string.extras_female)}, m.get("gender"), k -> change("gender", k, true)), 10);

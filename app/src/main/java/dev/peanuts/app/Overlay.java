@@ -207,7 +207,7 @@ final class Overlay {
         String gen = fresh && (rate[3] == 1 || rate[3] == 2) ? FrameGenChoice.running(Native.frameGenBackend()) : null;   // the generator running (ZeroFG, LSFG), null: none named
         dev.peanuts.overlay.Hud.generator(gen);   // the table's FG row and the pill's rate name it too
         if (fps && (rate[3] == 1 || rate[3] == 2)) line(s, dev.peanuts.ui.AppText.display(ctx, gen != null ? gen : "FG"));
-        if (fps && rate[3] < 0) line(s, dev.peanuts.ui.AppText.display(ctx, "no FG"));   // the one chosen could not run (the in-game panel's "Now:" line says why)
+        if (fps && rate[3] < 0) line(s, dev.peanuts.ui.AppText.display(ctx, "无帧生成"));   // the one chosen could not run (the in-game panel's "Now:" line says why)
         if (gpu && classic) {   // GPU load % and clock (Hud.gpuText)
             String gpuVal = dev.peanuts.overlay.Hud.gpuText(rate[5], fresh);
             if (!gpuVal.isEmpty()) line(s, "GPU " + gpuVal);

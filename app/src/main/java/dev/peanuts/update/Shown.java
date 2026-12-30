@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 
 /**
  * A hotfix release (0.2.2.1) is the same release as 0.2.2 with a fix: the screens say 0.2.2, and the update page, offering 0.2.2.1 to an app on 0.2.2, says
- * "0.2.2" and "Patch" (Shown.patch). The full version stays where it is read back: logs, build logs, reports, the update check (UpdateCheck) and the release tags.
+ * "0.2.2" and "补丁" (Shown.patch). The full version stays where it is read back: logs, build logs, reports, the update check (UpdateCheck) and the release tags.
  */
 public final class Shown {
     private Shown() { }

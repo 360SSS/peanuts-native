@@ -83,7 +83,7 @@ public final class HudSettings {
     // ---- The in-game menu's rows (dev.peanuts.app.SidePanel): the overlay as one slider, and its look
 
     /** The slider's places: the overlay off, a preset, or the player's own lines */
-    public static final String[] LEVELS = {"Off", "Minimal", "Normal", "Full", "Custom"};
+    public static final String[] LEVELS = {"关闭", "极简", "标准", "完整", "自定义"};
     private static final String[] PRESETS = {"minimal", "normal", "full", "custom"};
     public static final int CUSTOM = 4;
     private static final String OWN = "overlay_own";   // and overlay_own_<line>: Custom's lines while a preset is on
@@ -129,13 +129,13 @@ public final class HudSettings {
     static boolean in(Set<String> on, String k) { return on.contains(k) || on.contains("fg".equals(k) ? "fps" : "gamemem".equals(k) || "ram".equals(k) ? "memory" : k); }
 
     /** Every line each style can show, in its order: key, name, icon (pi_<name>) */
-    private static final String[][] PILL_LINES = {{"fps", "Frame rate", "gauge"}, {"graph", "Frame time graph", "pie"}, {"low", "1% low", "aim"}, {"soc", "Temperature", "temp"}, {"battery", "Battery", "battery"},
-            {"power", "Power", "usb"}, {"ram", "Memory in use", "memory"}, {"tag", "Build tag", "info"}};
-    private static final String[][] TABLE_LINES = {{"fps", "Frame rate", "gauge"}, {"graph", "Frame time graph", "pie"}, {"fg", "Frame generation", "frame-gen"}, {"low", "1% low", "aim"}, {"frame", "Frame time", "timing"},
-            {"gpu", "GPU load and clock", "gpu"}, {"cpu", "CPU clock", "cpu"}, {"soc", "Temperature", "temp"}, {"power", "Power", "usb"}, {"battery", "Battery", "battery"}, {"gamemem", "Memory of the game", "game"},
-            {"ram", "Memory in use", "memory"}, {"driver", "GPU driver", "driver"}, {"tag", "Build tag", "info"}};
-    private static final String[][] CLASSIC_LINES = {{"throttle", "Heat dot", "temp"}, {"fps", "Frame rate and frame time", "gauge"}, {"gpu", "GPU load and clock", "gpu"}, {"cpu", "CPU clocks", "cpu"},
-            {"soc", "Temperature", "temp"}, {"battery", "Battery", "battery"}, {"power", "Power, beside the battery", "usb"}, {"memory", "Memory", "memory"}, {"tag", "Build tag", "info"}};
+    private static final String[][] PILL_LINES = {{"fps", "帧率", "gauge"}, {"graph", "Frame time graph", "pie"}, {"low", "1% 低帧", "aim"}, {"soc", "Temperature", "temp"}, {"battery", "电池", "battery"},
+            {"power", "功耗", "usb"}, {"ram", "Memory in use", "memory"}, {"tag", "构建标签", "info"}};
+    private static final String[][] TABLE_LINES = {{"fps", "帧率", "gauge"}, {"graph", "Frame time graph", "pie"}, {"fg", "帧生成", "frame-gen"}, {"low", "1% 低帧", "aim"}, {"frame", "Frame time", "timing"},
+            {"gpu", "GPU load and clock", "gpu"}, {"cpu", "CPU 频率", "cpu"}, {"soc", "Temperature", "temp"}, {"power", "功耗", "usb"}, {"battery", "电池", "battery"}, {"gamemem", "Memory of the game", "game"},
+            {"ram", "Memory in use", "memory"}, {"driver", "GPU 驱动", "driver"}, {"tag", "构建标签", "info"}};
+    private static final String[][] CLASSIC_LINES = {{"throttle", "Heat dot", "temp"}, {"fps", "帧率和帧时间", "gauge"}, {"gpu", "GPU load and clock", "gpu"}, {"cpu", "CPU clocks", "cpu"},
+            {"soc", "Temperature", "temp"}, {"battery", "电池", "battery"}, {"power", "Power, beside the battery", "usb"}, {"memory", "内存", "memory"}, {"tag", "构建标签", "info"}};
 
     /** The lines Custom chooses from in the style that is on */
     public static String[][] lines(Context c) { int s = style(c); return s == 0 ? PILL_LINES : s == 1 ? TABLE_LINES : CLASSIC_LINES; }
@@ -148,12 +148,12 @@ public final class HudSettings {
         e.putBoolean("overlay_" + key, on).commit();
     }
 
-    public static final String[] STYLES = {"pill", "table", "classic"}, STYLE_NAMES = {"Pill", "Table", "Classic"};
+    public static final String[] STYLES = {"pill", "table", "classic"}, STYLE_NAMES = {"胶囊", "表格", "经典"};
     public static int style(Context c) { return Math.max(0, Arrays.asList(STYLES).indexOf(Hud.style(prefs(c)))); }
     public static void style(Context c, int i) { prefs(c).edit().putString(Hud.STYLE, STYLES[i]).commit(); }
     /** The place: 0..5, the top row's left, centre and right, then the bottom row's */
     private static final String[] SPOTS = {"tl", "tc", "tr", "bl", "bc", "br"};
-    public static final String[] SPOT_NAMES = {"Top left", "Top centre", "Top right", "Bottom left", "Bottom centre", "Bottom right"};
+    public static final String[] SPOT_NAMES = {"左上角", "Top centre", "右上角", "左下角", "Bottom centre", "右下角"};
     public static int spot(Context c) { return Math.max(0, Arrays.asList(SPOTS).indexOf(Hud.corner(prefs(c)))); }
     public static void spot(Context c, int i) { prefs(c).edit().putString(Hud.CORNER, SPOTS[i]).commit(); }
     public static int sizeStep(Context c) { int v = prefs(c).getInt(Hud.SCALE, 100), at = 1; for (int i = 0; i < SIZES.length; i++) if (SIZES[i] == v) at = i; return at; }
@@ -240,7 +240,7 @@ public final class HudSettings {
     private interface Pick { void on(String value); }
     private interface Cur { String get(); }
 
-    /** The Custom items row: "Items" at the left in the master switch's colour and size, the count in the panel's accent at the right; count[0] gets the value view */
+    /** The Custom items row: "显示项目" at the left in the master switch's colour and size, the count in the panel's accent at the right; count[0] gets the value view */
     private static View itemsRow(Context c, LinearLayout box, TextView[] count, Runnable tap) {
         float dp = c.getResources().getDisplayMetrics().density;
         int textColor = 0xFFFFFFFF;

@@ -225,7 +225,7 @@ public final class SettingsPage {
     }
 
     /**
-     * Settings on a tablet or an upright phone opens on an overview of its sections, as a page of its own: Back to Home, "Settings" and the search, then
+     * Settings on a tablet or an upright phone opens on an overview of its sections, as a page of its own: Back to Home, "设置" and the search, then
      * the ten sections: across a tablet as tiles, each its icon, its name and what it holds; on a phone as cards of what each is set to (overview). One
      * opens the section's page, and Back from there comes back to the sections
      */
@@ -339,7 +339,7 @@ public final class SettingsPage {
         Runnable g = () -> {
             long n = Cracked.total(a);
             line.setText(n > 0 ? n + " peanuts cracked" : AppText.display(a, SettingsSections.brief(s)));
-            c.setContentDescription(LookText.section(a, s) + ", Peanuts Native. " + line.getText());
+            c.setContentDescription(LookText.section(a, s) + "，Peanuts Native。 " + line.getText());
         };
         g.run();
         glances.add(g);
@@ -439,26 +439,26 @@ public final class SettingsPage {
         List<String[]> facts = new ArrayList<>();
         if (s.key.equals("library")) {
             Library lib = Library.of(a);
-            if (lib != null && !lib.scanningNow()) facts.add(new String[] {"Games", String.valueOf(lib.gamesShown())});
+            if (lib != null && !lib.scanningNow()) facts.add(new String[] {"游戏", String.valueOf(lib.gamesShown())});
             List<String[]> played = SettingsSections.glance(s, SettingsPage::valueNow);
             if (!played.isEmpty()) facts.addAll(played);
-            else facts.add(new String[] {"Folders", String.valueOf(dev.peanuts.PeanutsPrefs.roots(a).size())});
+            else facts.add(new String[] {"文件夹", String.valueOf(dev.peanuts.PeanutsPrefs.roots(a).size())});
         } else if (s.key.equals("console")) {   // a third word: missing, shown in the accent colour
-            facts.add(dev.peanuts.PeanutsPrefs.hasKeys(a) ? new String[] {"Keys", "Added"} : new String[] {"Keys", "Missing", "missing"});
-            facts.add(dev.peanuts.PeanutsPrefs.hasFonts(a) ? new String[] {"Firmware", "Added"} : new String[] {"Firmware", "Missing", "missing"});
+            facts.add(dev.peanuts.PeanutsPrefs.hasKeys(a) ? new String[] {"密钥", "已添加"} : new String[] {"密钥", "缺失", "missing"});
+            facts.add(dev.peanuts.PeanutsPrefs.hasFonts(a) ? new String[] {"固件", "已添加"} : new String[] {"固件", "缺失", "missing"});
         } else if (s.key.equals("users")) {
             List<dev.peanuts.users.UsersPort.User> users = dev.peanuts.users.UsersPort.list(a);
             dev.peanuts.users.UsersPort.User now = player(a, users);
-            if (now != null) facts.add(new String[] {"Playing", now.name});
-            if (users.size() > 1) facts.add(new String[] {"Users", String.valueOf(users.size())});
+            if (now != null) facts.add(new String[] {"当前玩家", now.name});
+            if (users.size() > 1) facts.add(new String[] {"用户", String.valueOf(users.size())});
         } else if (s.key.equals("controls")) {   // the Controllers row names each controller, longer than a card shows: here only how many
-            facts.add(new String[] {"Controllers", dev.peanuts.controllers.ControllersActivity.connectedShort(dev.peanuts.controllers.ControllersActivity.connected(a))});
+            facts.add(new String[] {"控制器", dev.peanuts.controllers.ControllersActivity.connectedShort(dev.peanuts.controllers.ControllersActivity.connected(a))});
         } else facts = SettingsSections.glance(s, SettingsPage::valueNow);
         if (facts.isEmpty()) return s.key.equals("app") ? LookText.text(a, R.string.look_app_brief) : AppText.display(a, SettingsSections.brief(s));
         android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
         for (String[] f : facts) {
             if (b.length() > 0) b.append('\n');
-            String label = "Home".equals(f[0]) ? LookText.text(a, R.string.look_home_short) : LookText.title(a, f[0]);
+            String label = "主页".equals(f[0]) ? LookText.text(a, R.string.look_home_short) : LookText.title(a, f[0]);
             b.append(ui(a, R.string.library_summary_label, label));
             int at = b.length();
             b.append(s.key.equals("console") || s.key.equals("controls") || s.key.equals("screens") ? AppText.display(a, f[1]) : f[1]);
@@ -480,7 +480,7 @@ public final class SettingsPage {
     /** A row's value as it shows: On or Off for a switch, else its value line; null when it shows none */
     private static CharSequence shown(View row) {
         android.widget.Switch sw = toggle(row);
-        if (sw != null) return sw.isChecked() ? "On" : "Off";
+        if (sw != null) return sw.isChecked() ? "开启" : "关闭";
         TextView v = value(row);
         return v != null && v.getVisibility() == View.VISIBLE ? v.getText() : null;
     }
@@ -512,7 +512,7 @@ public final class SettingsPage {
     public static boolean go(Activity a, String name) {
         SettingsSections.Place p = SettingsSections.find(name);
         if (p == null || a != owner || pane == null || !pane.isAttachedToWindow()) return false;
-        // A legacy section or group name can also be a row alias ("Users", "Controllers").
+        // A legacy section or group name can also be a row alias ("用户", "控制器").
         // Only a row destination should jump directly to that row.
         String key = p.group == null || p.group.equalsIgnoreCase(name.trim()) ? null : SettingKeys.commandKey(name.trim());
         if (key != null) {
@@ -579,8 +579,8 @@ public final class SettingsPage {
         if (SettingsText.choice(key) != null || SettingKeys.FRAME_RATE_CAP.equals(key)) return;
         title = SettingKeys.alias(key);
         // Folder paths, chosen names and device names are data, even when they resemble a label.
-        if (("Folders".equals(place.group) && !"Folders".equals(title) && !"Add folder".equals(title) && !"Rescan".equals(title))
-                || "Users".equals(title)) return;
+        if (("文件夹".equals(place.group) && !"文件夹".equals(title) && !"添加文件夹".equals(title) && !"重新扫描".equals(title))
+                || "用户".equals(title)) return;
         TextView state = value(row);
         for (int i = 1; i < column.getChildCount(); i++) {
             if (!(column.getChildAt(i) instanceof TextView)) continue;
@@ -593,9 +593,9 @@ public final class SettingsPage {
     private static void translate(TextView label, String title) {
         title = SettingKeys.alias(title);
         String raw = label.getText().toString();
-        if ("GPU driver".equals(title) && !"System".equals(raw)) return;
-        if ("Controllers".equals(title) && !raw.startsWith("No controller connected.")) return;
-        if ("Quick menu button".equals(title) && !raw.startsWith("Not set:")) return;
+        if ("GPU 驱动".equals(title) && !"跟随系统".equals(raw)) return;
+        if ("控制器".equals(title) && !raw.startsWith("未连接控制器。")) return;
+        if ("快捷菜单按钮".equals(title) && !raw.startsWith("未设置：")) return;
         String translated = AppText.display(label.getContext(), raw);
         if (!raw.equals(translated)) label.setText(translated);
     }
@@ -681,7 +681,7 @@ public final class SettingsPage {
         col.setOrientation(LinearLayout.VERTICAL);
         col.addView(top(a, s));
         if (!wide) PUi.add(col, line(a, LookText.description(a, s), 13), 4);
-        if (s.key.equals("about")) { AboutPage.fill(a, col, wide || tablet, buildTag, () -> press("Check for updates"), () -> press("Questions and answers")); return col; }   // a tablet: About in two columns, as on a wide screen
+        if (s.key.equals("about")) { AboutPage.fill(a, col, wide || tablet, buildTag, () -> press("检查更新"), () -> press("常见问题")); return col; }   // a tablet: About in two columns, as on a wide screen
         if (s.key.equals("users")) {   // the users as cards, Who's playing? and the Miis (dev.peanuts.users); a tablet: four a row
             LinearLayout more = new LinearLayout(a);   // then the section's other groups (amiibo): UsersPage puts them back at its end each time it draws anew
             more.setOrientation(LinearLayout.VERTICAL);
@@ -699,7 +699,7 @@ public final class SettingsPage {
     }
 
     /** The groups of Settings › Users that the users' part draws itself (its Users cards, Who's playing? and the Miis) */
-    private static final java.util.List<String> USERS_OWN = java.util.Arrays.asList("Users", "Miis");
+    private static final java.util.List<String> USERS_OWN = java.util.Arrays.asList("用户", "Mii");
 
     /** The section's groups in the table's order, each a heading over a card of its rows, into into, but those in skip; first: nothing above yet. Still first */
     private static boolean cards(Activity a, SettingsSections.Section s, Map<String, List<Item>> groups, LinearLayout into, boolean first, java.util.Collection<String> skip) {
@@ -718,10 +718,10 @@ public final class SettingsPage {
         return first;
     }
 
-    /** The top of a section's page: wide, its title over its line; a tablet or a phone, Back to the sections, the title over "Settings" */
+    /** The top of a section's page: wide, its title over its line; a tablet or a phone, Back to the sections, the title over "设置" */
     private static View top(Activity a, SettingsSections.Section s) {
         LinearLayout h = PUi.row(a);
-        h.setMinimumHeight(PUi.dp(a, wide ? 48 : 56));   // wide: level with the sidebar's Back and "Settings"
+        h.setMinimumHeight(PUi.dp(a, wide ? 48 : 56));   // wide: level with the sidebar's Back and "设置"
         if (!wide) h.addView(PUi.back(a, v -> { if (direct && !tablet) back(a); else toHub(); }));
         LinearLayout t = new LinearLayout(a);
         t.setOrientation(LinearLayout.VERTICAL);
@@ -858,7 +858,7 @@ public final class SettingsPage {
 
     // ---- Wide: the sidebar ----
 
-    /** The sidebar at the left of upstream's scrolling column, in the same width and gutter (Ui.page's): Back and "Settings", then the entries in a card
+    /** The sidebar at the left of upstream's scrolling column, in the same width and gutter (Ui.page's): Back and "设置", then the entries in a card
      *  that reaches down to the page's bottom gutter, the room shared out among its entries (a short window scrolls it as before) */
     private static void sidebar(Activity a, LinearLayout content) {
         if (!(content.getParent() instanceof ScrollView) || !(content.getParent().getParent() instanceof FrameLayout)) return;
@@ -1075,7 +1075,7 @@ public final class SettingsPage {
      */
     static void adopt(View row, String title) {
         if (pane == null || owner == null || owner != row.getContext()) return;
-        SettingsSections.Place p = SettingsSections.place(title, "Library");
+        SettingsSections.Place p = SettingsSections.place(title, "游戏库");
         localize(row, title, p);
         likeUpstream(row);
         places.put(row, new Explained(SettingKeys.id(title), p));
@@ -1321,7 +1321,7 @@ public final class SettingsPage {
         }
         List<AdvancedPort.Hit> adv = AdvancedPort.find(a, query);
         if (!adv.isEmpty()) {
-            out.group(PUi.section(a, AppText.display(a, "Advanced")));
+            out.group(PUi.section(a, AppText.display(a, "高级设置")));
             LinearLayout card = out.under(PUi.listCard(a));
             int shown = Math.min(adv.size(), 5);
             for (int i = 0; i < shown; i++) {
@@ -1333,7 +1333,7 @@ public final class SettingsPage {
                 card.addView(r.view);
             }
             if (adv.size() > shown) {
-                PUi.Setting more = new PUi.Setting(a, "", "All " + adv.size() + " in Advanced", v -> { d.dismiss(); AdvancedPort.open(a, query); }).chevron(a);
+                PUi.Setting more = new PUi.Setting(a, "", "All " + adv.size() + " 在高级设置中", v -> { d.dismiss(); AdvancedPort.open(a, query); }).chevron(a);
                 likeUpstream(more.view);
                 tileIcon(more.view, "search");
                 card.addView(more.view);

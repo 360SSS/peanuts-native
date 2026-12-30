@@ -37,11 +37,11 @@ public final class GameLive {
         int consoleMode();
         /** true: applied now; false: stored, it applies at the next start */
         boolean consoleMode(int m);
-        /** The caps in menu order, with their labels ("Game owned", "30 fps") and whether each is offered for this game */
+        /** The caps in menu order, with their labels ("由游戏控制", "30 fps") and whether each is offered for this game */
         int[] caps();
         String capLabel(int v);
         boolean capOffered(int v);
-        /** Why a cap of caps() is not offered when the game has it but the display cannot show it ("This screen shows up to 60 fps."), else null */
+        /** Why a cap of caps() is not offered when the game has it but the display cannot show it ("此屏幕最高显示 60 fps。"), else null */
         default String capWhy(int v) { return null; }
         /** The cap picked, -1 when it is none of caps(); the one the game runs at now (it differs while the picked one waits for a restart) */
         int cap();
@@ -111,7 +111,7 @@ public final class GameLive {
     static void run(Request r, Live live, Result res) throws Request.Bad {
         if (live == null) throw new Request.Bad("not_ready", "The game's screen is not ready yet. Try again in a moment.");
         String act = r.action(), want = r.titleId(false), id = live.titleId();
-        if (want != null && id != null && !want.equalsIgnoreCase(id)) throw new Request.Bad("other_game", "The game that runs is " + id + ", not " + want + ".");
+        if (want != null && id != null && !want.equalsIgnoreCase(id)) throw new Request.Bad("other_game", "The game that runs is " + id + "，不是 " + want + ".");
         res.put("title_id", id);
         switch (act) {
             case "fps_cap": fpsCap(r.need("value").toLowerCase(Locale.ROOT), live, res); break;
@@ -125,10 +125,10 @@ public final class GameLive {
 
     // ---- the frame rate cap ----
 
-    /** A cap label as the word adb gives: "Game owned" is own, "30 fps" is 30 */
+    /** A cap label as the word adb gives: "由游戏控制" is own, "30 fps" is 30 */
     static String capWord(String label) {
         if (label == null) return null;
-        if (label.equalsIgnoreCase("Game owned")) return "own";
+        if (label.equalsIgnoreCase("由游戏控制")) return "own";
         return label.endsWith(" fps") ? label.substring(0, label.length() - 4) : label;
     }
 
@@ -173,7 +173,7 @@ public final class GameLive {
         if (v == null || !live.capOffered(v)) {
             res.put("offered", capList(live, true));
             String why = v == null ? null : live.capWhy(v);   // the display's limit: the game has the cap, this screen cannot show it
-            String what = value.equals("own") ? "Game owned" : value + " fps";
+            String what = value.equals("own") ? "由游戏控制" : value + " fps";
             throw new Request.Bad("not_offered", (why != null ? what + " is not offered here. " + why : "This game does not offer " + what + ".") + " It offers " + offeredText(live) + ".");
         }
         live.cap(v);

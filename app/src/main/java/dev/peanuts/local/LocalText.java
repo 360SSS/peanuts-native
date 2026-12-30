@@ -7,54 +7,54 @@ package dev.peanuts.local;
 public final class LocalText {
     private LocalText() {}
 
-    public static final String PLAY_TOGETHER = "Play together";
+    public static final String PLAY_TOGETHER = "一起玩";
     /** The game page's tile (GamePage), after the game's areas, and what the bottom screen says about it */
-    public static final String TILE = "Peanuts Local", TILE_LINE = "Play together on this Wi-Fi",
-            TILE_TEXT = "Play this game with others on the same Wi-Fi. Start it with Play and use the game's own local play, or host or join a room here. "
-                    + "Every device plays its own copy with its own save.";
-    public static final String HOST = "Host a room", HOST_LINE = "Others on your Wi-Fi join you";
-    public static final String JOIN = "Join a room";
-    public static final String START = "Start game";
-    public static final String IN_GAME = "In the game, open its local play. Everyone else joins from Peanuts on their device.";
-    public static final String NO_ROOMS = "No rooms on this Wi-Fi yet";
-    public static final String HOTSPOT = "Some Wi-Fi networks keep devices apart, often guest and public ones. A phone's hotspot works: one player turns it on and "
+    public static final String TILE = "Peanuts 本地联机", TILE_LINE = "在此 Wi-Fi 上一起玩",
+            TILE_TEXT = "与同一 Wi-Fi 下的其他人一起玩此游戏。用「游玩」启动并使用游戏自身的本地联机，或在此创建/加入房间。"
+                    + "每台设备用自己的存档游玩自己的副本。";
+    public static final String HOST = "创建房间", HOST_LINE = "同一 Wi-Fi 上的其他人加入你";
+    public static final String JOIN = "加入房间";
+    public static final String START = "开始游戏";
+    public static final String IN_GAME = "在游戏中打开其本地联机。其他人从各自设备上的 Peanuts 加入。";
+    public static final String NO_ROOMS = "此 Wi-Fi 上尚无房间";
+    public static final String HOTSPOT = "有些 Wi-Fi 网络会隔离设备，访客和公共网络常如此。手机热点可以：一名玩家开启它，并且 "
             + "everyone else connects to it.";
-    public static final String REACH = "Both devices need to be on the same Wi-Fi. Some Wi-Fi networks keep devices apart, often guest ones. A phone's hotspot works.";
-    public static final String UNREACHABLE = "Couldn't reach the room. " + REACH;
-    public static final String FULL = "The room is full (8 players).";
-    public static final String REMOVED = "Removed by the host.";
+    public static final String REACH = "两台设备需要连接同一个 Wi-Fi。有些 Wi-Fi 网络会隔离设备，访客网络尤其如此。手机热点也可以。";
+    public static final String UNREACHABLE = "无法连接房间。" + REACH;
+    public static final String FULL = "房间已满（8 名玩家）。";
+    public static final String REMOVED = "已被房主移除。";
 
-    /** A room of the list that cannot be reached: "Couldn't reach Lena's room" (C3) */
-    public static String unreachable(String hostName) { return "Couldn't reach " + room(hostName); }
+    /** A room of the list that cannot be reached: "无法连接到 Lena 的房间" (C3) */
+    public static String unreachable(String hostName) { return "无法连接到 " + room(hostName); }
 
     /** "Lena's room" */
-    public static String room(String hostName) { return hostName + "'s room"; }
+    public static String room(String hostName) { return hostName + " 的房间"; }
 
     // ---- P1: the sheet ----
 
-    /** Under the sheet's title: "Mario Kart 8 Deluxe, on this Wi-Fi" */
-    public static String where(String game) { return game + ", on this Wi-Fi"; }
+    /** Under the sheet's title: "马里奥赛车 8 豪华版，在此 Wi-Fi 上" */
+    public static String where(String game) { return game + "，在此 Wi-Fi 上"; }
 
-    public static final String READY_NOTE = "Every device needs the game ready and its own save. Playing over the internet comes later.";
-    public static final String LINK_PLAY = "Link Play stays off for a game started from here.";
+    public static final String READY_NOTE = "每台设备都需要游戏就绪并有自己的存档。通过互联网游玩稍后推出。";
+    public static final String LINK_PLAY = "从这里启动的游戏，Link Play 保持关闭。";
 
     /** Under the sheet's rows: Play alone is enough (a ready start, LocalGame); not said while Link Play is set, which then keeps the start */
-    public static final String PLAY_ALONE = "Or just press Play, then create or join a room in the game.";
-    public static final String CLOSE = "Close", BACK = "Back", TRY_AGAIN = "Try again";
+    public static final String PLAY_ALONE = "或者直接按「游玩」，然后在游戏中创建或加入房间。";
+    public static final String CLOSE = "关闭", BACK = "返回", TRY_AGAIN = "重试";
 
     /** The Join row's line: this title's rooms on the network (RoomBrowser.nearby), null for none */
     public static String nearby(int rooms) { return rooms <= 0 ? null : rooms == 1 ? "1 room nearby" : rooms + " rooms nearby"; }
 
     // ---- P2 and T4: Host a room ----
 
-    public static final String ROOM_CODE = "Room code";
-    public static final String CODE_LINE = "Others pick your room under Join a room, or type this code. Same Wi-Fi only.";
-    public static final String CODE_LINE_WIDE = "Others pick your room under Join a room, or type this code.";
-    public static final String YOUR_NAME = "Your name", CHANGE = "Change", RENAME = "Rename";
-    public static final String GAME_VERSION = "Game version", MODS = "Mods", PLAYERS = "Players", UP_TO = "Up to 8";
-    public static final String SAME_NEEDED = "Others need the same game version and the same mods.";
-    public static final String READY_TO_HOST = "Ready to host";
-    public static final String KEEP_ON = "Keep the screens on while others play. The room ends for everyone when this game stops.";
+    public static final String ROOM_CODE = "房间代码";
+    public static final String CODE_LINE = "其他人在“加入房间”下选择你的房间，或输入此代码。仅限同一 Wi-Fi。";
+    public static final String CODE_LINE_WIDE = "其他人在“加入房间”下选择你的房间，或输入此代码。";
+    public static final String YOUR_NAME = "你的名称", CHANGE = "更改", RENAME = "重命名";
+    public static final String GAME_VERSION = "游戏版本", MODS = "模组", PLAYERS = "玩家", UP_TO = "最多 8 人";
+    public static final String SAME_NEEDED = "其他人需要相同游戏版本和相同 Mod。";
+    public static final String READY_TO_HOST = "准备好开房";
+    public static final String KEEP_ON = "其他人游玩时请保持屏幕常亮。此游戏停止时，房间对所有人结束。";
 
     /** "Address " and the host's LAN address (small, under the code) */
     public static String address(String host) { return "Address " + host; }
@@ -68,39 +68,39 @@ public final class LocalText {
      */
     private static String mode(String[] play) { return play == null ? "its local play" : play[1]; }
 
-    /** "In Mario Kart, open Wireless Play"; "In the game, open its local play" */
-    private static String open(String[] play) { return play == null ? "In the game, open its local play" : "In " + play[0] + ", open " + play[1]; }
+    /** "在马里奥赛车中打开“无线游玩”"; "在游戏中，打开其本地游玩" */
+    private static String open(String[] play) { return play == null ? "在游戏中，打开其本地游玩" : "In " + play[0] + "，打开 " + play[1]; }
 
     /** P2: what the host does after Start game */
     public static String hostSteps(String[] play) {
-        return "After the game starts, open its local play." + (play == null ? "" : " In " + play[0] + ": " + play[1] + ".")
-                + " The room stays open while the game runs. If this screen turns off, everyone leaves the room.";
+        return "游戏启动后，打开其本地联机。" + (play == null ? "" : " In " + play[0] + ": " + play[1] + ".")
+                + " 只要游戏在运行，房间就保持开放。如果此屏幕熄灭，所有人都会离开房间。";
     }
 
     /** T4: the same beside the code on a wide screen */
     public static String hostNow(String[] play) {
-        return "After the game starts, open " + mode(play) + " and make a room. Players see it in Peanuts as soon as the game runs.";
+        return "游戏启动后，打开 " + mode(play) + " 并创建房间。游戏一运行，玩家就能在 Peanuts 中看到它。";
     }
 
     // ---- P3, P4 and T3: Join a room ----
 
-    public static final String JOIN_SUB = "Rooms on this Wi-Fi";
-    public static final String OTHER_GAMES = "Other games";
-    public static final String LOOKING = "Looking for more rooms";
-    public static final String CODE_FIELD = "Room code or address";
-    public static final String CODE_HINT = "The host sees the code in the game's quick menu under Players, and under Host a room.";
-    public static final String JOIN_BUTTON = "Join", CODE_BUTTON = "Join with code or address", CODE_SHORT = "Code";
-    public static final String NOT_OPEN = "Room not open yet";
+    public static final String JOIN_SUB = "此 Wi-Fi 上的房间";
+    public static final String OTHER_GAMES = "其他游戏";
+    public static final String LOOKING = "正在查找更多房间";
+    public static final String CODE_FIELD = "房间代码或地址";
+    public static final String CODE_HINT = "房主在游戏快捷菜单的「玩家」下、以及「开房」下能看到代码。";
+    public static final String JOIN_BUTTON = "加入", CODE_BUTTON = "用代码或地址加入", CODE_SHORT = "代码";
+    public static final String NOT_OPEN = "房间尚未开放";
 
-    /** Under "No rooms on this Wi-Fi yet" */
-    public static String empty(String game) { return "When someone hosts " + game + " on this Wi-Fi, their room shows up here."; }
+    /** Under "此 Wi-Fi 上尚无房间" */
+    public static String empty(String game) { return "当有人创建 " + game + " 在此 Wi-Fi 上开房，他们的房间会显示在这里。"; }
 
-    /** A room's players: "2 of 8 players"; "Room not open yet" while the host's game has not opened it */
+    /** A room's players: "2 of 8 players"; "房间尚未开放" while the host's game has not opened it */
     public static String players(int count, int max) { return max <= 0 ? NOT_OPEN : count + " of " + max + " players"; }
 
-    /** The list's state for another version: "Other version: 4.0.0. Yours: 4.0.1" when both are known and differ, else "Other version" */
+    /** The list's state for another version: "Other version: 4.0.0. Yours: 4.0.1" when both are known and differ, else "其他版本" */
     public static String otherVersion(String theirs, String ours) {
-        return theirs != null && ours != null && !theirs.equals(ours) ? "Other version: " + theirs + ". Yours: " + ours : "Other version";
+        return theirs != null && ours != null && !theirs.equals(ours) ? "其他版本：" + theirs + "。你的：" + ours : "其他版本";
     }
 
     /** Why a room of the list cannot be joined, for its tap (P6): what stands in the way, and what to do */
@@ -117,53 +117,53 @@ public final class LocalText {
      */
     public static Why why(RoomCompat compat, String host, String game, boolean inLibrary, boolean built, String theirs, String ours, int count, int max,
                           boolean newer) {
-        String room = room(host), what = game != null ? game : "this game";
+        String room = room(host), what = game != null ? game : "此游戏";
         switch (compat) {
             case OTHER_PROTOCOL:
-                return newer ? new Why(room + " needs a newer Peanuts", "Update Peanuts on this device, then join.", false)
-                        : new Why(room + " runs an older Peanuts", "The host needs to update Peanuts first.", false);
+                return newer ? new Why(room + " 需要更新版本的 Peanuts", "更新此设备上的 Peanuts，然后加入。", false)
+                        : new Why(room + " 运行的是较旧版本的 Peanuts", "房主需要先更新 Peanuts。", false);
             case OTHER_GAME:
-                if (!inLibrary) return new Why(game != null ? game + " is not in your games" : room + " plays a game you don't have",
-                        "Everyone in a room needs the game. Add it to your games and build it, then join.", false);
+                if (!inLibrary) return new Why(game != null ? game + " is not in your games" : room + " 正在游玩你没有的游戏",
+                        "房间里的每个人都需要这个游戏。把它添加到你的游戏并构建，然后加入。", false);
                 if (!built) return notBuilt(room, what);
-                return new Why(room + " plays " + what, "Open " + what + "'s Play together to join this room.", false);
+                return new Why(room + " plays " + what, "Open " + what + " 的「一起玩」加入此房间。", false);
             case NOT_BUILT:
                 return notBuilt(room, what);
             case OTHER_VERSION: {
                 boolean both = theirs != null && ours != null && !theirs.equals(ours);
                 return new Why(both ? room + " plays version " + theirs : room + " plays another version",
-                        (both ? "Yours is " + ours + ". " : "") + "Everyone in a room needs the same version of the game. Import the same update on both devices, "
+                        (both ? "你的是 " + ours + ". " : "") + "房间里的每个人都需要相同版本的游戏。在两台设备上导入相同的更新，"
                                 + "then build again.", false);
             }
             case OTHER_MODS:
-                return new Why(room + " has other mods on", "Everyone in a room needs the same mods and cheats. Turn on the same ones as the host, or turn them "
+                return new Why(room + " has other mods on", "房间里的所有人都需要相同的模组和金手指。请开启与房主相同的，或者在两台设备上都将它们"
                         + "off on both devices.", false);
             default:
-                return max > 0 && count >= max ? new Why(room + " is full", count + " of " + max + " players. When someone leaves, the room shows up as open again.",
+                return max > 0 && count >= max ? new Why(room + " is full", count + " of " + max + " 名玩家。有人离开时，房间会重新显示为开放。",
                         false) : null;
         }
     }
 
     private static Why notBuilt(String room, String game) {
-        return new Why("Build " + game + " first", room + " plays " + game + ". Build it on its game page, then join.", false);
+        return new Why("Build " + game + " first", room + " plays " + game + "。在其游戏页面构建它，然后加入。", false);
     }
 
     /** A room the probe could not reach (P6's join failed): Try again */
-    public static Why unreached(String host) { return new Why(host == null ? "Couldn't reach the room" : unreachable(host), REACH, true); }
+    public static Why unreached(String host) { return new Why(host == null ? "无法到达房间" : unreachable(host), REACH, true); }
 
     // ---- P7 and T3: a room ----
 
-    public static final String SAME_GAME = "Same game", READY = "Ready", SAME_VERSION = "Same version", SAME_MODS = "Same mods";
-    public static final String REACHED = "Room reached", JUST_NOW = "Just now";
+    public static final String SAME_GAME = "同一游戏", READY = "就绪", SAME_VERSION = "相同版本", SAME_MODS = "相同的模组";
+    public static final String REACHED = "已到达房间", JUST_NOW = "刚刚";
 
-    /** In place of "Room reached" for a room the host's game has not opened: nothing answers there yet, and the start does not wait for it */
+    /** In place of "已到达房间" for a room the host's game has not opened: nothing answers there yet, and the start does not wait for it */
     public static String notOpen(String[] play, String host) {
-        return host + " has not created the room in " + (play == null ? "the game's local play" : play[1]) + " yet. You can start now: it shows up in your "
+        return host + " has not created the room in " + (play == null ? "游戏的本地游玩" : play[1]) + " 还没有。你现在可以开始：它会出现在你的 "
                 + "game as soon as " + host + " does.";
     }
-    public static final String START_AND_JOIN = "Start game and join";
-    public static final String CHECKED_AT_JOIN = "The game checks the version and the mods when you join.";
-    public static final String HERE = "Start the game here.";
+    public static final String START_AND_JOIN = "开始游戏并加入";
+    public static final String CHECKED_AT_JOIN = "加入时，游戏会检查版本和模组。";
+    public static final String HERE = "在此处开始游戏。";
 
     /** A room joined by its code, before the list knows it: "Room C1CH2" */
     public static String codeRoom(String code) { return "Room " + code; }
@@ -174,54 +174,54 @@ public final class LocalText {
         return new String[] {
             HERE,
             open(play) + " and look for rooms.",
-            "Pick " + (host == null ? "the host" : host) + "'s session. Your name in the " + where + " is " + me + "."};
+            "Pick " + (host == null ? "the host" : host) + " 的会话。你在 " + where + " is " + me + "."};
     }
 
     /** T3: the same in one sentence beside the list */
     public static String joinNow(String[] play, String host) {
-        return "After the game starts, open " + mode(play) + " and pick " + (host == null ? "the host" : host) + "'s session.";
+        return "游戏启动后，打开 " + mode(play) + " and pick " + (host == null ? "the host" : host) + " 的会话中。";
     }
 
     // ---- The quick menu's Players tab before a room, in a run started without choosing (LocalGame) ----
 
     /** The start's toast while it reads the mods' files (the first start after a mod changed): local play compares them between the devices */
-    public static final String CHECKING_MODS = "Checking this game's mods for local play";
+    public static final String CHECKING_MODS = "正在检查此游戏用于本地游玩的 Mod";
 
     /** The card on top: ready, nothing to choose first; the game's own local play makes the room or finds one */
-    public static final String READY_TITLE = "Ready for local play", READY_LINE = "Create or join a room in the game's local play.";
-    public static final String NO_WIFI_TITLE_SHORT = "No Wi-Fi";
-    public static final String ROOMS_NEARBY = "Rooms nearby";
-    public static final String CODE_SUB = "For a room the list does not show";
-    public static final String SAME_WIFI = "Everyone needs the same Wi-Fi. If a room does not show up, a phone's hotspot works.";
+    public static final String READY_TITLE = "已准备好本地联机", READY_LINE = "在游戏的本地游玩中创建或加入房间。";
+    public static final String NO_WIFI_TITLE_SHORT = "无 Wi-Fi";
+    public static final String ROOMS_NEARBY = "附近的房间";
+    public static final String CODE_SUB = "用于列表未显示的房间";
+    public static final String SAME_WIFI = "每个人都需要同一个 Wi-Fi。如果房间没有出现，手机热点也可以。";
 
     /** A room's mark in the list: it shows up in the game (Open), or why not */
-    public static final String MARK_OPEN = "Open", MARK_FULL = "Full", MARK_NOT_OPEN = "Not open";
+    public static final String MARK_OPEN = "打开", MARK_FULL = "完整", MARK_NOT_OPEN = "未开放";
 
     /** The mark of a room this device cannot join (RoomCompat other than OK) */
     public static String mark(RoomCompat k) {
         switch (k) {
-            case OTHER_MODS: return "Other mods";
-            case OTHER_VERSION: return "Other version";
-            case OTHER_PROTOCOL: return "Other Peanuts";
-            case OTHER_GAME: return "Other game";
-            case NOT_BUILT: return "Build first";
+            case OTHER_MODS: return "其他模组";
+            case OTHER_VERSION: return "其他版本";
+            case OTHER_PROTOCOL: return "其他 Peanuts";
+            case OTHER_GAME: return "其他游戏";
+            case NOT_BUILT: return "请先构建";
             default: return null;
         }
     }
 
     /** A room typed as its code or address: the game's room list shows it from now on */
-    public static String codeAdded(String code) { return codeRoom(code) + " added. It shows up when the game looks for rooms."; }
+    public static String codeAdded(String code) { return codeRoom(code) + " 已添加。游戏查找房间时会显示。"; }
 
     /** The host's room code in the tab: what it is for */
-    public static final String CODE_FOR = "Your room code. Others type it under Join a room.";
+    public static final String CODE_FOR = "你的房间代码。其他人在“加入房间”下输入它。";
 
     // ---- P10: Play without Wi-Fi ----
 
-    public static final String NO_WIFI_TITLE = "Play without Wi-Fi";
-    public static final String NO_WIFI_INTRO = "On the train or at a friend's place: one phone makes a hotspot, the others connect to it. No internet is used.";
+    public static final String NO_WIFI_TITLE = "无 Wi-Fi 游玩";
+    public static final String NO_WIFI_INTRO = "在火车上或朋友家：一部手机开热点，其他手机连上它。不使用互联网。";
     public static final String[][] NO_WIFI_STEPS = {
-        {"One player turns on the hotspot", "Android settings, Network, Hotspot. Mobile data can stay off."},
-        {"Everyone else connects to it", "Like any Wi-Fi, with its name and password."},
-        {"Anyone hosts a room", "The hotspot phone or any other. If the room doesn't show up, type its code."}};
-    public static final String NO_WIFI_NOTE = "The hotspot uses more battery. If the host's phone is also the hotspot, plug it in for long sessions.";
+        {"一名玩家开启热点", "在 Android 设置中打开“网络”→“热点”。移动数据可以保持关闭。"},
+        {"其他所有人都连接它", "和任何 Wi-Fi 一样，有名称和密码。"},
+        {"任何人都可以开房间", "热点手机或任何其他手机。如果房间没出现，输入其代码。"}};
+    public static final String NO_WIFI_NOTE = "热点更耗电。如果房主的手机同时也是热点，长时间游玩请插上电源。";
 }

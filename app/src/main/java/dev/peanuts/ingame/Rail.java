@@ -515,17 +515,17 @@ public final class Rail {
     public static String iconOf(String tab) {
         switch (tab) {
             case "Peanuts": return "peanut";
-            case "Performance": return "bolt";
-            case "Display": return "display";
-            case "Cheats": return "cheats";
-            case "Mods": return "mods";
-            case "Controls": return "controller";
+            case "性能": return "bolt";
+            case "显示": return "display";
+            case "金手指": return "cheats";
+            case "模组": return "mods";
+            case "操控": return "controller";
             case "amiibo": return "amiibo";
-            case "Players": return "players";
+            case "玩家": return "players";
             default: return "settings";
         }
     }
 
-    /** A tab's title in the header ("General", the menu's own settings, reads Menu settings) */
-    public static String titleOf(String tab) { return "General".equals(tab) ? "Menu settings" : tab; }
+    /** A tab's title in the header ("常规", the menu's own settings, reads Menu settings) */
+    public static String titleOf(String tab) { return "常规".equals(tab) ? "菜单设置" : tab; }
 }

@@ -20,7 +20,7 @@ import java.util.List;
 /**
  * Settings > Advanced and a game's Advanced page: a full page (MainActivity.openAdvanced puts it in place of the page it was opened from; Back returns). Every row is the
  * same shape: its name, one line "Try this if ...", one line "Auto: ...", and a row of chips (Auto, then its values), one tap to set. A toggle, a short choice and a number with
- * presets are chips; any other number, and the developer rows' text, open a small dialog. The list shows the rows a player may set that are measured; "Experimental" adds the
+ * presets are chips; any other number, and the developer rows' text, open a small dialog. The list shows the rows a player may set that are measured; "实验性" adds the
  * rest, "Dev" the rows a launcher control owns and the developer rows by area. A search shows at most AdvancedTable.SEARCH_MAX rows.
  */
 final class AdvancedPage {
@@ -95,7 +95,7 @@ final class AdvancedPage {
         return t;
     }
 
-    /** The rows a player may set: friendly then advanced, the measured ones; "Experimental" adds the others; no area headers, no developer rows, no row a launcher control owns */
+    /** The rows a player may set: friendly then advanced, the measured ones; "实验性" adds the others; no area headers, no developer rows, no row a launcher control owns */
     private static void common(MainActivity a, LinearLayout list, List<AdvancedTable.Row> rows, String titleId) {
         int n = 0;
         for (String tier : new String[] {"friendly", "advanced"})
@@ -125,7 +125,7 @@ final class AdvancedPage {
     private static List<String[]> chipsOf(AdvancedTable.Row r) {
         if (r.owned() || r.developer()) return null;
         List<String[]> out = new ArrayList<>();
-        out.add(new String[] {"Auto", ""});
+        out.add(new String[] {"自动", ""});
         if (r.type.equals("number")) { for (String v : r.presets()) out.add(new String[] {r.unit().isEmpty() ? v : v + " " + r.unit(), v}); }
         else out.addAll(r.options());
         return out.size() > 1 && out.size() <= 6 ? out : null;
@@ -145,7 +145,7 @@ final class AdvancedPage {
         if (r.experimental()) {
             LinearLayout.LayoutParams bp = Ui.wrap();
             bp.setMarginStart(Ui.dp(a, 8));
-            t.addView(Ui.tag(a, "Experimental", true), bp);
+            t.addView(Ui.tag(a, "实验性", true), bp);
         }
         box.addView(t, Ui.fill());
         if (!r.tryIf.isEmpty()) box.addView(Ui.small(a, ui(a, R.string.home_try_this_if, r.tryIf)), Ui.fill());
@@ -232,7 +232,7 @@ final class AdvancedPage {
         s.note.setMaxLines(8);
         s.value.setMaxLines(6);
         if (r.experimental()) s.badge(ui(a, R.string.label_experimental));
-        if (own != null) s.tag(a, "Changed", false);
+        if (own != null) s.tag(a, "已更改", false);
         return s.view;
     }
 
@@ -250,7 +250,7 @@ final class AdvancedPage {
         Runnable after = () -> {
             String own = AdvancedSettings.own(a, r.name, titleId);
             s.value(own != null ? r.optionLabel(own) : ui(a, R.string.diagnostics_auto_2, (r.deflt.isEmpty() ? "" : ": " + r.deflt)));
-            s.tag(a, own != null ? "Changed" : null, false);
+            s.tag(a, own != null ? "已更改" : null, false);
         };
         Ui.sheet(a, r.developer() ? r.name : r.title(), box).setPositiveButton(ui(a, R.string.label_save), (x, w) -> {
             String v = t.getText().toString().trim();

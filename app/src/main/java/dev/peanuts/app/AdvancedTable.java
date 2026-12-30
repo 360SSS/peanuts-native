@@ -7,14 +7,14 @@ import java.util.Locale;
 /**
  * peanuts-docs/reference/advanced_settings.tsv as the launcher reads it (the APK's assets/advanced/; build.gradle copies it; packer/advanced_switches.py writes and checks it, the columns are
  * described there; pure Java: packer/tests/test_android_advanced.py runs it on the JVM). One row for each switch of peanuts-docs/reference/env_switches.tsv: the tier decides whether and where the
- * Advanced pages show it, the type and choices say what a player may set, and "Auto" (nothing written) is always the first choice.
+ * Advanced pages show it, the type and choices say what a player may set, and "自动" (nothing written) is always the first choice.
  */
 final class AdvancedTable {
     private AdvancedTable() {}
 
     static final String ASSET = "advanced/advanced_settings.tsv", MEANINGS_ASSET = "advanced/env_switches.tsv";
     static final int SEARCH_MAX = 50;
-    static final String[] AREAS = {"Graphics", "Performance", "Memory", "Input", "Audio", "Packing", "Game", "Diagnostics"};
+    static final String[] AREAS = {"图像", "性能", "内存", "Input", "音频", "打包中", "游戏", "诊断"};
 
     static final class Row {
         String name = "", tier = "", area = "", label = "", tryIf = "", type = "", choices = "", deflt = "", scope = "", warn = "", owner = "", profileKey = "", games = "", fixes = "", reason = "";

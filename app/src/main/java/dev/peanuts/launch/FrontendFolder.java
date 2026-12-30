@@ -38,7 +38,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Settings › Library's Frontend folder (FolderKinds.FRONTEND, LAUNCHERS.md "Frontend folder", GitHub issue #475): a folder the user picks, where the app
+ * Settings › Library's Frontend folder (FolderKinds.FRONTEND, LAUNCHERS.md "前端文件夹", GitHub issue #475): a folder the user picks, where the app
  * keeps one small entry file per game that is ready to play ({@link FrontendEntry}), so a frontend such as Cocoon lists the games on its next rescan and
  * starts them through the launch alias, as a home screen shortcut does. The games are those of Home's list (upstream's Game list) that this app runs.
  * <ul>
@@ -219,7 +219,7 @@ public final class FrontendFolder {
      * no entry is taken away for a game that is still on Home
      */
     private static Map<String, Listed> listed(Context c) throws ReflectiveOperationException, JSONException {
-        Class<?> k = Class.forName(P + "Game");
+        Class<?> k = Class.forName(P + "游戏");
         Method fromJson = k.getDeclaredMethod("fromJson", JSONObject.class);
         fromJson.setAccessible(true);
         JSONArray list = new JSONArray(c.getSharedPreferences(LIST_PREFS, Context.MODE_MULTI_PROCESS).getString(LIST_KEY, "[]"));
@@ -250,7 +250,7 @@ public final class FrontendFolder {
     /** Game.ready(g): its pack fits this game build and this app's shader library (reads the pack) */
     private static boolean ready(Object g) {
         try {
-            Method m = Class.forName(P + "Game").getDeclaredMethod("ready", g.getClass());
+            Method m = Class.forName(P + "游戏").getDeclaredMethod("ready", g.getClass());
             m.setAccessible(true);
             return Boolean.TRUE.equals(m.invoke(null, g));
         } catch (ReflectiveOperationException | RuntimeException e) {

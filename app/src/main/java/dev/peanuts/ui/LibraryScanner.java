@@ -337,7 +337,7 @@ final class LibraryScanner {
     private static VersionInfo versionInfo(String titleId) {
         VersionInfo info = new VersionInfo();
         try {
-            Class<?> profileClass = Class.forName(NXP + "Profile");
+            Class<?> profileClass = Class.forName(NXP + "个人资料");
             Method of = profileClass.getDeclaredMethod("of", String.class); of.setAccessible(true);
             Object p = of.invoke(null, titleId);
             if (p == null) return info;
@@ -386,7 +386,7 @@ final class LibraryScanner {
     /** The profile's builds (game.tsv build rows: version to module to build ID) through upstream's Profile (reflection, as versionInfo); null when it has none */
     private static Map<Long, Map<String, String>> profileBuilds(String titleId) {
         try {
-            Class<?> profileClass = Class.forName(NXP + "Profile");
+            Class<?> profileClass = Class.forName(NXP + "个人资料");
             Method of = profileClass.getDeclaredMethod("of", String.class); of.setAccessible(true);
             Object p = of.invoke(null, titleId);
             if (p == null) return null;

@@ -76,7 +76,7 @@ final class Rumble {
     boolean start() {
         if (!Native.setRumbleListener(this)) return false;
         set(0, phone);
-        Native.note("rumble: " + (phone != null ? "the phone's vibrator" + (phoneVibrator.hasAmplitudeControl() ? "" : " (no amplitude control: full strength)") : "no vibrator in the phone"));
+        Native.note("rumble: " + (phone != null ? "手机的振动器" + (phoneVibrator.hasAmplitudeControl() ? "" : " (no amplitude control: full strength)") : "no vibrator in the phone"));
         return true;
     }
 
@@ -88,7 +88,7 @@ final class Rumble {
         Motor m = f == null ? null : f.apply(device);
         if (m != null) {
             synchronized (this) { gain.put(p, 1f); }
-            if (set(p, m)) Native.note("rumble: player " + (p + 1) + " on the USB controller's motors");
+            if (set(p, m)) Native.note("rumble: player " + (p + 1) + "，在 USB 控制器的马达上");
             return;
         }
         InputDevice d = InputDevice.getDevice(device);
@@ -98,7 +98,7 @@ final class Rumble {
         Motor v = ids.length > 0 ? new Vib(vm.getDefaultVibrator()) : (p == 0 ? phone : null);
         float g = dev.peanuts.controllers.PadSetup.RUMBLE[dev.peanuts.controllers.PadPrefs.get(context, d).rumble];
         synchronized (this) { gain.put(p, g); }
-        if (set(p, v)) Native.note("rumble: player " + (p + 1) + " (" + d.getName() + ") on " + (v == null ? "no vibrator" : ids.length > 0 ? "the controller's vibrator" : "the phone's vibrator"));
+        if (set(p, v)) Native.note("rumble: player " + (p + 1) + " (" + d.getName() + ") on " + (v == null ? "no vibrator" : ids.length > 0 ? "the controller's vibrator" : "手机的振动器"));
     }
 
     /** The host moved controllers to other players (GameActivity.padPlayers, Native.deviceFirst): every route is made again from the devices' players now */

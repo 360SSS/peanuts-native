@@ -28,7 +28,7 @@ import dev.peanuts.ui.Feel;
 import dev.peanuts.ui.PUi;
 
 /**
- * "Who's playing?" (Settings › Users), with two or more users: big profile cards over the app's drifting peanuts on the top screen, under its peanut badge.
+ * "谁在玩？" (Settings › Users), with two or more users: big profile cards over the app's drifting peanuts on the top screen, under its peanut badge.
  * <ul>
  * <li>When the app opens (its icon, a cold start: {@link #appOpened}): the user playing now picked already; a card plays, "Always X" under the cards stops
  * this question and the one before a game from a shortcut or a frontend (the setting's Don't ask). The pick is the user games start
@@ -45,7 +45,7 @@ public final class WhoPlaysActivity extends Activity {
 
     /**
      * Screens.startGame's question: true when the player is asked first (this page then starts the game), false when the game starts now, with the user the
-     * setting or the game's "Always" names already in the intent. Only a start without the app asks (FrontendLaunch's "frontend" extra: a home screen shortcut,
+     * setting or the game's "始终" names already in the intent. Only a start without the app asks (FrontendLaunch's "frontend" extra: a home screen shortcut,
      * a frontend); a start in the app plays as the user playing now
      */
     public static boolean ask(Activity launcher, Intent game) {
@@ -67,7 +67,7 @@ public final class WhoPlaysActivity extends Activity {
 
     /**
      * MainActivity's hook when it is made anew (not when the app's icon went back to a running game, GameReturn): the app's icon opened it, setup is done and
-     * there are two or more users, so "Who's playing?" comes first, the user playing now picked
+     * there are two or more users, so "谁在玩？" comes first, the user playing now picked
      */
     public static void appOpened(Activity home, Intent launch) {
         if (launch == null || !Intent.ACTION_MAIN.equals(launch.getAction()) || !launch.hasCategory(Intent.CATEGORY_LAUNCHER) || !PeanutsPrefs.setupDone(home)) return;
@@ -301,7 +301,7 @@ public final class WhoPlaysActivity extends Activity {
     }
 
     private void play() {
-        if (game == null) {   // the app opens: the pick is the user games start with; "Always" is the setting's Don't ask, both questions stop
+        if (game == null) {   // the app opens: the pick is the user games start with; "始终" is the setting's Don't ask, both questions stop
             UsersPort.setDefault(this, picked);
             if (always) UsersPrefs.whoMode(this, WhoPlays.DONT_ASK);
             finish();

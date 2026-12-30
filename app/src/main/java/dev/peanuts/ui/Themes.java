@@ -78,38 +78,38 @@ public final class Themes {
     /** The theme's name on screen */
     public static String name(String k) {
         switch (known(k)) {
-            case BLACK: return "Black";
-            case AURORA: return "Aurora";
-            case CONTOURS: return "Contours";
+            case BLACK: return "黑色";
+            case AURORA: return "极光";
+            case CONTOURS: return "等高线";
             case HORIZON: return "Horizon";
-            case PAPER: return "Paper";
-            case MONO: return "Monochrome";
-            case FROST: return "Liquid frost";
-            case IRIDESCENT: return "Iridescent";
-            case GLASS: return "Lens";
-            case GAMEART: return "Game art";
-            case CUSTOM: return "Custom";
-            case WINTER: return "Winter";
-            default: return "Classic";
+            case PAPER: return "纸纹";
+            case MONO: return "单色";
+            case FROST: return "液态冰霜";
+            case IRIDESCENT: return "虹彩";
+            case GLASS: return "透镜";
+            case GAMEART: return "游戏图";
+            case CUSTOM: return "自定义";
+            case WINTER: return "冬日";
+            default: return "经典";
         }
     }
 
     /** One line on what the theme is (the Theme page and the bottom screen's preview) */
     public static String line(String k) {
         switch (known(k)) {
-            case BLACK: return "True black, and nothing moves.";
-            case AURORA: return "Northern lights moving slowly over both screens.";
-            case CONTOURS: return "The lines of a map, standing still.";
-            case HORIZON: return "Sky above, hills below. Small stars drift slowly.";
-            case PAPER: return "Light and calm, the same day and night.";
-            case MONO: return "Only greys, from white to black. Nothing moves.";
-            case FROST: return "Frosted glass, with light shapes flowing slowly behind it.";
-            case IRIDESCENT: return "Colours that shift like a soap bubble, slowly.";
-            case GLASS: return "Clear glass panels that bend the light flowing behind them.";
-            case GAMEART: return "The game you are on fills both screens, softly blurred.";
-            case CUSTOM: return "Your own picture or colour, with your accent.";
-            case WINTER: return "Limited edition, winter 2026. Snow falls softly over both screens.";
-            default: return "Peanuts drifting across both screens. Follows Android’s dark mode.";
+            case BLACK: return "纯黑，且没有任何动态效果。";
+            case AURORA: return "极光在两块屏幕上缓缓流动。";
+            case CONTOURS: return "静止不动的地图线条。";
+            case HORIZON: return "上方是天空，下方是山丘。小星星缓缓飘移。";
+            case PAPER: return "明亮宁静，日夜一致。";
+            case MONO: return "只有灰阶，从白到黑。没有任何动态效果。";
+            case FROST: return "磨砂玻璃，后方有光影形状缓缓流动。";
+            case IRIDESCENT: return "颜色像肥皂泡一样缓缓变幻。";
+            case GLASS: return "透明玻璃面板，折射其后流动的光线。";
+            case GAMEART: return "你所在的游戏填满两个屏幕，柔和地虚化。";
+            case CUSTOM: return "用你自己的图片或颜色，配上你的强调色。";
+            case WINTER: return "2026 年冬日限定版。雪花在双屏上轻轻飘落。";
+            default: return "花生在两个屏幕上飘浮。跟随 Android 深色模式。";
         }
     }
 
@@ -131,8 +131,8 @@ public final class Themes {
     static String style(String k) {
         switch (known(k)) {
             case GAMEART: return "GameArt";
-            case FROST: return "Frost";
-            case GLASS: return "Glass";
+            case FROST: return "冰霜";
+            case GLASS: return "玻璃效果";
             default: return name(k);
         }
     }
@@ -193,7 +193,7 @@ public final class Themes {
     static boolean colours(Context c, Resources.Theme t, String k) {
         if (CUSTOM.equals(k)) {
             int ground = id(c, "PeanutsGround." + CustomTheme.style(CustomTheme.ground(c)), "style");
-            int accent = id(c, "PeanutsAccent." + CustomTheme.style(CustomTheme.accent(c)) + (CustomTheme.light(c) ? "Light" : "Dark"), "style");
+            int accent = id(c, "PeanutsAccent." + CustomTheme.style(CustomTheme.accent(c)) + (CustomTheme.light(c) ? "浅色" : "深色"), "style");
             if (ground == 0 || accent == 0) return false;
             t.applyStyle(ground, true);
             t.applyStyle(accent, true);

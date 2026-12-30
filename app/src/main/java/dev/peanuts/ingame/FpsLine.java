@@ -48,7 +48,7 @@ final class FpsLine extends View {
         float w = getWidth() - 26 * d, base = h - 3 * d;
         c.drawText("Start", 0, base, p);
         p.setTextAlign(Paint.Align.RIGHT);
-        c.drawText("Now", w, base, p);
+        c.drawText("当前状态", w, base, p);
         int dip = dip(v);
         if (dip < 0) return;
         int min = (int) (playedMs * dip / Math.max(1, v.length - 1) / 60000);

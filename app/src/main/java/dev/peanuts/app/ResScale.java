@@ -16,10 +16,10 @@ final class ResScale {
     static final String KEY = "res_scale";   // int: the factor in quarters (2 = 0.5x … 8 = 2x); absent: the default (the game's own key: Prefs.gameKey)
     static final int ONE = 4;
     private static final int[] QUARTERS = {2, 3, 4, 5, 6, 8};
-    private static final String[] NAMES = {"0.5x", "0.75x", "1x (the game's own)", "1.25x", "1.5x", "2x"};
+    private static final String[] NAMES = {"0.5x", "0.75x", "1x（游戏自身）", "1.25x", "1.5x", "2x"};
     private static final String[] SHORT = {"0.5x", "0.75x", "1x", "1.25x", "1.5x", "2x"};
     private static final String[] VALUE = {"0.5", "0.75", "1", "1.25", "1.5", "2"};   // DM_RES_SCALE's values
-    static final String NOTE = "The size the game's picture is drawn at. Above 1x is sharper and heavier, below 1x is lighter. From the next start.";
+    static final String NOTE = "游戏画面绘制的尺寸。高于 1x 更清晰但更耗性能，低于 1x 更轻量。下次启动时生效。";
 
     private static int index(int quarters) {
         for (int i = 0; i < QUARTERS.length; i++) if (QUARTERS[i] == quarters) return i;
@@ -53,7 +53,7 @@ final class ResScale {
     /** The game's row in Picture */
     static Ui.Setting row(MainActivity a, Game g, Runnable done) {
         String id = g.titleId;
-        Ui.Setting s = new Ui.Setting(a, "🔍", "Resolution scale", v -> {
+        Ui.Setting s = new Ui.Setting(a, "🔍", "分辨率缩放", v -> {
             String[] labels = new String[NAMES.length + 1];
             labels[0] = ui(a, R.string.game_default_settings, SHORT[index(global(a))]);
             System.arraycopy(NAMES, 0, labels, 1, NAMES.length);
@@ -69,7 +69,7 @@ final class ResScale {
     /** Settings › Performance and picture */
     static Ui.Setting defaultRow(MainActivity a) {
         Ui.Setting[] s = new Ui.Setting[1];
-        s[0] = new Ui.Setting(a, "🔍", "Resolution scale", v -> new dev.peanuts.ui.Sheet(a).setTitle(ui(a, R.string.setting_graphics_resolution_scale_title))
+        s[0] = new Ui.Setting(a, "🔍", "分辨率缩放", v -> new dev.peanuts.ui.Sheet(a).setTitle(ui(a, R.string.setting_graphics_resolution_scale_title))
                 .setSingleChoiceItems(NAMES, index(global(a)), (d, w) -> {
                     global(a, QUARTERS[w]);
                     s[0].value(NAMES[index(global(a))]);

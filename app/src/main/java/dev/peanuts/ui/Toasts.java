@@ -18,7 +18,7 @@ import android.widget.Toast;
 import dev.peanuts.app.R;
 
 /**
- * The app's short notes ("Details copied", "Removed ..."): every screen calls Toasts.makeText(context, text, Toast.LENGTH_SHORT or LONG).show() where it
+ * The app's short notes ("已复制详情", "Removed ..."): every screen calls Toasts.makeText(context, text, Toast.LENGTH_SHORT or LONG).show() where it
  * called Android's Toast. A theme whose pages are glass or frost (ThemeParts.glassNotes) shows them as a note of glass at the top of the screen it is
  * on: the screen behind it blurred where the device blurs behind windows (Android's cross-window blur), the card's colour over it, the rim lit from
  * above; it comes down from the top edge on Motion's spring and goes back up (it fades under reduced motion). Every other theme, a note while no screen

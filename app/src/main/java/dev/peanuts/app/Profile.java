@@ -107,7 +107,7 @@ public final class Profile {
     /** Display's one line where Fill is not offered (issue #362), null where it is: no shape rows at all, or aspect_plan rows only for other builds than the pack's */
     static String noFill(Profile p, String mainBuild) {
         if (p != null && p.fillable(mainBuild)) return null;
-        return p != null && !p.aspectPlan.isEmpty() ? "Fill: not available for this version of the game yet" : "Fill: not available for this game yet";
+        return p != null && !p.aspectPlan.isEmpty() ? "填充：此游戏版本尚不可用" : "填充：此游戏尚不可用";
     }
     // tuning is opt-in for an exact device model and pack build.
     boolean threadTuningMatches(String model, String mainBuild) {
@@ -408,10 +408,10 @@ public final class Profile {
         String r = scalePick(choice);
         if (r == null || r.startsWith(choice + "=")) return name;
         String c = r.substring(0, r.indexOf('='));
-        return size(c) == null ? name : name + " \u00b7 draws " + c + " here";
+        return size(c) == null ? name : name + " \u00b7 绘制 " + c + " here";
     }
 
-    static final String[] MODE_NAMES = {"Docked", "Handheld"};
+    static final String[] MODE_NAMES = {"底座模式", "掌机"};
 
     /**
      * The two-choice form of Game resolution: a game whose graphics_scale rows are one console row and one handheld row, both sizes (the game's docked and handheld
@@ -434,7 +434,7 @@ public final class Profile {
         return m;
     }
 
-    /** A two-choice form's label (k: 0 docked, 1 handheld): "Docked (1152p)" for a console row of 2048x1152, "Handheld (1080p)" for a handheld row of 1920x1080; null without the form */
+    /** A two-choice form's label (k: 0 docked, 1 handheld): "底座模式（1152p）" for a console row of 2048x1152, "掌机（1080p）" for a handheld row of 1920x1080; null without the form */
     String modeLabel(int k) {
         String[] m = modes();
         return m == null ? null : MODE_NAMES[k] + " (" + size(m[k])[1] + "p)";
@@ -633,10 +633,10 @@ public final class Profile {
             if (titleId != null && titleId.startsWith("01") && p.titleId.startsWith("04")) { other = p; break; }   // only a Switch 2 Edition (04... beside 01...) asks for an Edition upgrade re-dump; a Switch 1 multi-program application's other program does not
         }
         if (other != null)   // a dump of the game alone, whose other program (a Switch 2 Edition) this APK runs: say what the dump lacks (Pack.playableIdOf)
-            return "These game files hold only the Switch game. This app version runs " + other.name + ", which they do not hold. Dump the game again with its "   // build text in the player's words (0.1.8)
-                    + "Nintendo Switch 2 Edition upgrade, then add the new game files.";
+            return "这些游戏文件仅包含 Switch 游戏。此应用版本运行 " + other.name + "，而它们并不包含它。用其以下内容再次转储游戏："   // build text in the player's words (0.1.8)
+                    + "Nintendo Switch 2 Edition 升级包，然后添加新的游戏文件。";
         String notAdded = kitNotAdded(titleId);   // a game the build kit index names and does not add (a profile with code): say why
-        if (notAdded != null) return "This app version does not include " + (name == null || name.isEmpty() || name.equals(titleId) ? "this game, " + titleId : name) + ": " + notAdded + ".";
+        if (notAdded != null) return "此应用版本不包含 " + (name == null || name.isEmpty() || name.equals(titleId) ? "此游戏，" + titleId : name) + ": " + notAdded + ".";
         return notIncluded(titleId, name);
     }
 
@@ -648,7 +648,7 @@ public final class Profile {
 
     /** missing's sentence for a title this APK has no profile of, whatever else it has (a dump that holds the other program says only this: DumpLayout.find) */
     static String notIncluded(String titleId, String name) {
-        return "This app version does not include " + (name == null || name.isEmpty() || name.equals(titleId) ? "this game, " + titleId : name) + ". Install an app version that includes it.";   // build text in the player's words (0.1.8)
+        return "此应用版本不包含 " + (name == null || name.isEmpty() || name.equals(titleId) ? "此游戏，" + titleId : name) + "。请安装包含它的应用版本。";   // build text in the player's words (0.1.8)
     }
 
     /** A title ID without its platform byte (01 Switch, 04 Switch 2): scripts/pack_dump.py TITLE_NUMBER */
@@ -692,7 +692,7 @@ public final class Profile {
     String supported() {
         List<String> all = new ArrayList<>();
         for (Long v : buildMap().keySet()) all.add(buildName(v));
-        return "This app supports " + name + " (" + titleId + ") " + String.join(" or ", all) + " only.";
+        return "此应用支持 " + name + " (" + titleId + ") " + String.join(" or ", all) + " only.";
     }
 
     /** The builds this APK supports, in the player's words only ("1.8.0", "update 458752 or the base game"), for a refusal's main text (supported() has the build IDs) */
@@ -706,7 +706,7 @@ public final class Profile {
     String buildName(long v) {
         String d = display(v), main = buildMap().getOrDefault(v, Map.of()).get("main");
         String ids = main == null ? "" : "main " + main.substring(0, Math.min(16, main.length())) + "…";
-        if (d != null) return d + " (" + (v == 0 ? "the base game, version 0" : "update " + v) + (ids.isEmpty() ? "" : ", " + ids) + ")";
+        if (d != null) return d + " (" + (v == 0 ? "本体游戏，版本 0" : "update " + v) + (ids.isEmpty() ? "" : ", " + ids) + ")";
         return versionName(v) + (ids.isEmpty() ? "" : " (" + ids + ")");
     }
 

@@ -59,7 +59,7 @@ public final class OnlineBeat {
         try {
             Bundle b = app.getContentResolver().call(NextendoProvider.uri(app), method, titleId, extras);
             String o = b == null ? "no answer" : b.getString(NextendoProvider.OUTCOME, "");
-            if (!"OK".equals(o)) Log.i(TAG, method + ": " + o);
+            if (!"确定".equals(o)) Log.i(TAG, method + ": " + o);
             String renewed = b == null ? null : b.getString(NextendoProvider.NX2);
             if (renewed != null) { dev.peanuts.app.OnlineBridge.nextendoToken(renewed); given = renewed; }   // the host's next sign-in takes the renewed game token
         } catch (RuntimeException e) {

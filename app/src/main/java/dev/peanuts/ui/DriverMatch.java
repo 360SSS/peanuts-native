@@ -39,7 +39,7 @@ final class DriverMatch {
         return out;
     }
 
-    /** The families a release's notes say it is for ("For a7xx", "Unified: A6XX, A7XX, A8XX"); a GPU only mentioned in passing is no claim */
+    /** The families a release's notes say it is for ("适用于 a7xx", "统一：A6XX、A7XX、A8XX"); a GPU only mentioned in passing is no claim */
     static TreeSet<String> noted(String notes) {
         TreeSet<String> out = new TreeSet<>();
         if (notes == null) return out;
@@ -73,7 +73,7 @@ final class DriverMatch {
     static String words(TreeSet<String> families) {
         List<String> l = new java.util.ArrayList<>(families);
         if (l.isEmpty()) return "";
-        if (families.contains(MALI)) return "Mali and Immortalis";
+        if (families.contains(MALI)) return "Mali 与 Immortalis";
         if (l.size() == 1) return "Adreno " + l.get(0);
         return "Adreno " + String.join(", ", l.subList(0, l.size() - 1)) + " and " + l.get(l.size() - 1);
     }

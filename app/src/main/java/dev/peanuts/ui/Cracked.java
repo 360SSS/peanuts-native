@@ -35,7 +35,7 @@ public final class Cracked {
     @SuppressWarnings("deprecation")
     private static SharedPreferences upstream(Context c) { return c.getApplicationContext().getSharedPreferences(UP_FILE, Context.MODE_MULTI_PROCESS); }
 
-    /** The peanuts tapped on the background, all time (upstream's counter: the old "Bananas Popped" carries over) */
+    /** The peanuts tapped on the background, all time (upstream's counter: the old "已戳破气球" carries over) */
     static long taps(Context c) {
         try { return upstream(c).getLong(UP_TAPS, 0); }
         catch (ClassCastException e) { return 0; }

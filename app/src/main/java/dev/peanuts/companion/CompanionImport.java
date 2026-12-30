@@ -46,8 +46,8 @@ public final class CompanionImport {
                 case SAME: what = cap(info.label()) + " version " + result.version + " is installed already for " + game + ". Nothing changed."; break;
                 case UPDATE: what = result.was == null || result.was.equals("?") ? "Updated " + info.label() + " to version " + result.version + ", for " + game + "."
                         : "Updated " + info.label() + " from version " + result.was + " to " + result.version + ", for " + game + "."; break;
-                case OLDER: what = "Installed the older version " + result.version + " of " + info.label() + " for " + game + ". Version " + result.was + " stays on this device under Versions."; break;
-                default: what = "Installed " + info.label() + ", version " + result.version + ", for " + game + "."; break;
+                case OLDER: what = "Installed the older version " + result.version + " of " + info.label() + " for " + game + "。版本 " + result.was + " stays on this device under Versions."; break;
+                default: what = "Installed " + info.label() + "，版本 " + result.version + ", for " + game + "."; break;
             }
             if (!result.changed()) return what;
             if (!target.inLibrary) return what + " That game is not in your library yet. The companion is used once you add and build it.";

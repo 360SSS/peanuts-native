@@ -23,7 +23,7 @@ import dev.peanuts.ui.PUi;
 /**
  * The user playing now at the end of Home's bar, after FAQ and Settings (HomeBar): their picture; a controller or a held finger shows their name. Shown only with two
  * or more users, the feature's threshold. A tap opens a menu below it: Profile (Settings › Users, their card focused) and Switch profile, which opens a dialog
- * in the middle of the screen with every user side by side. A switch makes that user the one games start with (UsersPort.setDefault), as "Who's playing?"
+ * in the middle of the screen with every user side by side. A switch makes that user the one games start with (UsersPort.setDefault), as "谁在玩？"
  * does when the app opens (WhoPlaysActivity), while the app's peanut cracks open over the whole screen for a moment.
  */
 public final class ProfileButton {

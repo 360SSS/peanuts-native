@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * The Upscaler: what runs in place of a game's own neural upscaler, and how the window is scaled to the screen (Nintendo's NDSR, emulated and slow on phones: DM_VK_NDSR, DM_VK_NDSR_SHARP in engine/gfx/vk_android/vka_draw.c), per game:
- * a nearest-neighbour or bilinear stretch, FSR 1 (the default, with RCAS at AMD's default sharpness), Qualcomm's Snapdragon Game Super Resolution 1 (one pass, its own sharpening), or the game's network itself ("Native"). Set in Game settings and live in the in-game panel, sent to the
+ * a nearest-neighbour or bilinear stretch, FSR 1 (the default, with RCAS at AMD's default sharpness), Qualcomm's Snapdragon Game Super Resolution 1 (one pass, its own sharpening), or the game's network itself ("原生"). Set in Game settings and live in the in-game panel, sent to the
  * running game as lines of its live control file (DM_CTL) as the in-game panel's other live settings do. For a game whose DLSS runs on the host's GSR2 stand-in (Prefs.dlssGame),
  * the Upscaler row offers the stand-in's modes instead (dlss_mode: DM_VK_DLSS), with its Motion clarity and Temporal sharpness sliders (DlssTune, StepSlider; DM_VK_GSR2_CLARITY,
  * DM_VK_DLSS_SHARP); the stored ndsr_choice2 then drives the present's scaling alone, without DM_VK_NDSR (DlssTune's rule)
@@ -19,13 +19,13 @@ final class GameUpscaler {
 
     /** The choices in the order shown, and each one's DM_VK_NDSR value (3 nearest-neighbour blit, 1 bilinear blit, 2 FSR 1, 0 the game's network, 4 Qualcomm's SGSR 1).
      *  New choices go at the end: the stored choice is an index into this list */
-    static final String[] MODES = {"Nearest neighbor (fastest, blocky)", "Bilinear (fastest, softest)", "FSR 1 (sharp, fast; too bright on Qualcomm's driver in some games)", "Native (sharpest, slowest)", "SGSR 1 (sharp, fast, one pass)"};
+    static final String[] MODES = {"最近邻（速度快，有像素感）", "双线性（速度快，画面柔和）", "FSR 1（锐利、快速；在某些游戏中高通驱动下过亮）", "原生（最清晰，速度最慢）", "SGSR 1（清晰快速，单次处理）"};
     static final int[] NDSR = {3, 1, 2, 0, 4};
     static final int MODE_DEFAULT = 4;   // SGSR 1 (FSR 1 is too bright on Qualcomm's driver in Ocarina of Time: open, peanuts-docs/reference/shaders.md)
     static final int MODE_FSR = 2;
     /** RCAS sharpness in stops (0 the strongest, each stop halves it); below 0: no RCAS */
     static final float[] SHARPS = {-1f, 1f, 0.5f, 0.25f, 0f};
-    static final String[] SHARP_NAMES = {"Off", "Softer", "Soft", "Default", "Max"};
+    static final String[] SHARP_NAMES = {"关闭", "更柔和", "柔和", "默认", "最高"};
 
     /** The choice's index in MODES (stored as ndsr_choice2: the earlier key's indices meant another order): the main screen's default, then each game's own */
     static int mode(Context c) { int m = Prefs.of(c).getInt("ndsr_choice2", MODE_DEFAULT); return m >= 0 && m < MODES.length ? m : MODE_DEFAULT; }
@@ -82,7 +82,7 @@ final class GameUpscaler {
     /**
      * The host's switches for a run (env.txt lines come after these and win). One choice for every scaling step: the game's internal upscaler (DM_VK_NDSR) and the
      * present's scaling of the window to the screen (only when the window is smaller): FSR 1 there too with the same sharpness (DM_VK_FSR; its RCAS pass also places and turns
-     * the picture, so "Off" is RCAS at strength 0: no sharpening), nearest neighbor as nearest filtering (DM_VK_PRESENT_NEAREST), SGSR 1 as SGSR 1 (DM_VK_PRESENT_SGSR, its own
+     * the picture, so "关闭" is RCAS at strength 0: no sharpening), nearest neighbor as nearest filtering (DM_VK_PRESENT_NEAREST), SGSR 1 as SGSR 1 (DM_VK_PRESENT_SGSR, its own
      * sharpening: the sharpness rows do not apply), bilinear otherwise (Native has no counterpart there)
      */
     static List<String> lines(Context c, String titleId) {
@@ -99,7 +99,7 @@ final class GameUpscaler {
         try (FileWriter w = new FileWriter(new File(ext, "ctl.txt"), true)) {
             StringBuilder b = new StringBuilder(); for (String l : lines(c, titleId)) b.append("env ").append(l).append('\n');
             w.write(b.toString());
-        } catch (IOException e) { Native.note("[RED] game upscaler: the setting could not be sent to the game (" + e.getMessage() + "); it applies at the next start"); }
+        } catch (IOException e) { Native.note("[RED] game upscaler: the setting could not be sent to the game (" + e.getMessage() + "）；下次启动时生效"); }
     }
 
     /**

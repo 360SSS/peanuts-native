@@ -39,10 +39,10 @@ public final class FrontendMedia {
         return null;
     }
 
-    /** "ES-DE" or "Cocoon" by the type folders in sys, null for neither */
+    /** "ES-DE" or "茧" by the type folders in sys, null for neither */
     public static String layout(File sys) {
         if (sys == null) return null;
-        for (String t : COCOON) if (new File(sys, t).isDirectory()) return "Cocoon";
+        for (String t : COCOON) if (new File(sys, t).isDirectory()) return "茧";
         for (String t : NEOSTATION) if (new File(sys, t).isDirectory()) return "NeoStation";
         for (String t : ESDE) if (new File(sys, t).isDirectory()) return "ES-DE";
         if (!new File(sys, "screenshots").isDirectory()) return null;
@@ -53,7 +53,7 @@ public final class FrontendMedia {
     /** Every picture of each type, read once (sync reads all games against it) */
     public static final class Index {
         final List<List<File>> byType = new ArrayList<>();
-        /** "ES-DE" or "Cocoon" */
+        /** "ES-DE" or "茧" */
         public final String layout;
         public Index(File sys, List<String> types) {
             layout = layout(sys);

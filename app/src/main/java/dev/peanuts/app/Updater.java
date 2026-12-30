@@ -142,7 +142,7 @@ final class Updater {
         if (!"https".equals(u.getProtocol())) throw new Failure("not an https link: " + url);
         HttpsURLConnection c = (HttpsURLConnection) u.openConnection();
         c.setRequestProperty("User-Agent", "PeanutsNative-updater");
-        c.setRequestProperty("Accept", accept);
+        c.setRequestProperty("接受", accept);
         if (fresh) {
             c.setRequestProperty("Cache-Control", "no-cache");
             c.setRequestProperty("Pragma", "no-cache");
@@ -159,10 +159,10 @@ final class Updater {
     }
 
     private static String why(Throwable e, String label) {
-        if (e instanceof UnknownHostException || e instanceof ConnectException) return "No network (cannot reach " + label + ")";
-        if (e instanceof SocketTimeoutException) return "No network (" + label + " did not answer in time)";
+        if (e instanceof UnknownHostException || e instanceof ConnectException) return "无网络（无法连接 " + label + ")";
+        if (e instanceof SocketTimeoutException) return "无网络（" + label + " 未及时响应）";
         if (e instanceof Failure) return e.getMessage();
-        if (e instanceof IllegalArgumentException) return label + "'s answer could not be read: " + e.getMessage();
+        if (e instanceof IllegalArgumentException) return label + " 的回复无法读取：" + e.getMessage();
         return e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
     }
 
@@ -255,7 +255,7 @@ final class Updater {
         }, "nx-update-check").start();
     }
 
-    /** Settings › Updates › Check for updates: the release page when a newer release exists, else "You're up to date" */
+    /** Settings › Updates › Check for updates: the release page when a newer release exists, else "你已是最新版本" */
     static void checkNow(Activity a) {
         if (!available(a)) {
             msg(a, ui(a, R.string.label_updates), ui(a, R.string.build_only_the_release_app_checks_for));   // PEANUTS: Peanuts' own words on its screens (0.1.8)
@@ -495,7 +495,7 @@ final class Updater {
         catch (IOException | RuntimeException e) { Log.w(TAG, "install failed: " + e); msg(a, ui(a, R.string.build_update_not_installed), why(e, ui(a, R.string.build_the_installer))); }
     }
 
-    /** MainActivity.onResume: back from "Install unknown apps" with a download waiting */
+    /** MainActivity.onResume: back from "安装未知应用" with a download waiting */
     static void resume(Activity a) {
         front = new WeakReference<>(a);
         File f = pending;

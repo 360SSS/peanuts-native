@@ -61,7 +61,7 @@ public final class JoinState {
 
     /** Under the title: what the game asks for */
     public String wants(String game) {
-        String g = game == null || game.trim().isEmpty() || game.equals("null") ? "This game" : game.trim();
+        String g = game == null || game.trim().isEmpty() || game.equals("null") ? "此游戏" : game.trim();
         if (max == 1) return g + " wants 1 player";
         if (min == max) return g + " wants " + max + " players";
         if (min <= 1) return g + " wants up to " + max + " players";
@@ -79,12 +79,12 @@ public final class JoinState {
         return max == 1 ? "Press L and R together on the controller you want to play with." : "Each player presses L and R together.";
     }
 
-    public static String status(Slot s) { return s.joined() ? "Ready" : "Press L + R"; }
+    public static String status(Slot s) { return s.joined() ? "就绪" : "Press L + R"; }
 
     /** An open place's tag: the game needs it or not; null for a joined one */
     public String tag(int i) {
         if (i < 0 || i >= slots.size() || slots.get(i).joined()) return null;
-        return i < min ? "Needed" : "Optional";
+        return i < min ? "Needed" : "可选";
     }
 
     /** A player's lights, as on the console's controllers: four, from the left (players 1 to 8) */

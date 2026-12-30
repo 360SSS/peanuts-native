@@ -104,20 +104,20 @@ public final class BuiltWith {
         return best.kind == Kind.OLD && unknown ? UNKNOWN : best;
     }
 
-    /** The chip's or the line's words: "Built with 0.1.3", "Built with this app version"; null for UNKNOWN */
+    /** The chip's or the line's words: "使用 0.1.3 构建", "使用此应用版本构建"; null for UNKNOWN */
     public static String label(Result r) {
-        return r == null || r.kind == Kind.UNKNOWN ? null : "Built with " + (r.release == null ? "this app version" : r.release);
+        return r == null || r.kind == Kind.UNKNOWN ? null : "使用 " + (r.release == null ? "this app version" : r.release);
     }
 
     /** What the OLD chip says when tapped; null for any other kind */
     public static String warning(Result r) {
-        return r == null || r.kind != Kind.OLD ? null : "This game's graphics were prepared with Peanuts Native " + r.release
-                + ". It still plays, but it misses the graphics fixes since then. Rebuild it to get them.";
+        return r == null || r.kind != Kind.OLD ? null : "该游戏的图形是使用 Peanuts Native " + r.release
+                + " 准备的。它仍可游玩，但缺少此后的图形修复。重新构建即可获得这些修复。";
     }
 
-    /** The plain sentence after a REMAKE line's words (GameSheet: "Built with 0.1.8. " and this); null for any other kind */
+    /** The plain sentence after a REMAKE line's words (GameSheet: "使用 0.1.8 构建。" and this); null for any other kind */
     public static String note(Result r) {
-        return r == null || r.kind != Kind.REMAKE ? null : "This app version makes shaders in a new way, so this game's shaders are made again once, with Rebuild or"
-                + " Update shaders. It plays with the shaders it has until then.";
+        return r == null || r.kind != Kind.REMAKE ? null : "此应用版本以新方式制作着色器，因此该游戏的着色器会通过「重新构建」或"
+                + "「更新着色器」重新制作一次。在此之前，它会使用现有的着色器游玩。";
     }
 }

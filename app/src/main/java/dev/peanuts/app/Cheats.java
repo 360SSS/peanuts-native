@@ -143,16 +143,16 @@ final class Cheats {
 
     /** Why a file cannot be imported for a game whose main builds are these (null: it can): too large, not text, no build named, another build, no cheat in it */
     static String checkImport(byte[] data, String fileName, Set<String> builds) {
-        if (data.length > MAX_FILE) return "It is larger than " + (MAX_FILE / 1024) + " KB: not a cheat file.";
+        if (data.length > MAX_FILE) return "它大于 " + (MAX_FILE / 1024) + " KB：不是作弊文件。";
         String text = new String(data, StandardCharsets.UTF_8);
-        if (text.indexOf('\0') >= 0) return "It is not a text file.";
+        if (text.indexOf('\0') >= 0) return "它不是文本文件。";
         String b = buildOf(text, fileName);
-        if (b == null) return "It does not say which build of the game it is for: name it <build ID>.txt (as Atmosphère cheat files are named) or start it with a line \"build <build ID>\".";
-        if (builds.isEmpty()) return "This game's build ID is not known yet: Prepare the game first.";
-        if (!builds.contains(b)) return "It is for build " + b + "; this game is build " + String.join(", ", builds) + ". Cheats of another build write the wrong places, so it was not imported.";
+        if (b == null) return "它没有说明适用于哪个游戏构建：将其命名为 <build ID>.txt（如 Atmosphère 作弊文件的命名方式）或以一行 \"build <build ID>\" 开头。";
+        if (builds.isEmpty()) return "此游戏的构建 ID 尚不知晓：先准备游戏。";
+        if (!builds.contains(b)) return "它适用于构建 " + b + "；此游戏是构建 " + String.join(", ", builds) + "。其他构建版本的作弊码会写入错误位置，因此未导入。";
         int n = 0;
         for (Entry e : parse(text)) if (e.toggles()) n++;
-        if (n == 0) return "It holds no cheat ([Name] followed by code lines).";
+        if (n == 0) return "它不包含作弊（[名称] 后跟代码行）。";
         return null;
     }
 
@@ -383,7 +383,7 @@ final class Cheats {
                     try { o = Json.parse(new String(b, StandardCharsets.UTF_8)); } catch (IllegalArgumentException x) { throw new IOException("toggles.json cannot be read: " + x.getMessage()); }
                     if (!(o instanceof Map)) throw new IOException("toggles.json cannot be read");
                     Map<?, ?> m = (Map<?, ?>) o;
-                    if (!titleId.equals(Json.str(m, "title_id"))) throw new IOException("It is an export of another game (" + Json.str(m, "title_id") + "), not " + titleId + ".");
+                    if (!titleId.equals(Json.str(m, "title_id"))) throw new IOException("It is an export of another game (" + Json.str(m, "title_id") + "），不是 " + titleId + ".");
                     c.master = Json.bool(m, "cheats");
                     c.on = new LinkedHashSet<>();
                     Object l = m.get("on");

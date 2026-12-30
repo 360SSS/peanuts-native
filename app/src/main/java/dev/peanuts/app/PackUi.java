@@ -121,7 +121,7 @@ final class PackUi {
         run(a, g, ui(a, R.string.files_exporting_s_pack, g.name), () -> {
             long need = size(pack);
             if (dir.isDirectory() && dir.getUsableSpace() < need + (64L << 20))
-                throw new IOException("the zip needs " + SaveStore.size(need) + ", and " + dir + " has " + SaveStore.size(dir.getUsableSpace()) + " free");
+                throw new IOException("the zip needs " + SaveStore.size(need) + "，以及 " + dir + " has " + SaveStore.size(dir.getUsableSpace()) + " free");
             return PackZip.export(pack, dir);
         }, (r, err) -> {
             if (err != null) { a.error(ui(a, R.string.files_no_pack_was_exported_the_pack, err, pack)); return; }

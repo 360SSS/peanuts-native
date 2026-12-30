@@ -355,7 +355,7 @@ public final class BuildWatch {
 
     /** Whether a tool's or the importer's error says the storage is full (strerror's words for ENOSPC, or the packer's own sentence for them, PrepareText) */
     static boolean full(String... texts) {
-        for (String t : texts) if (t != null && (t.contains("No space left") || t.contains("ENOSPC") || t.contains("The storage is full"))) return true;
+        for (String t : texts) if (t != null && (t.contains("空间不足") || t.contains("ENOSPC") || t.contains("The storage is full"))) return true;
         return false;
     }
 

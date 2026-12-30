@@ -16,7 +16,7 @@ final class CrtFilter {
     private CrtFilter() {}
 
     /** The choices in the order shown; the index is DM_VK_CRT's value. New choices go at the end: the stored choice is an index into this list */
-    static final String[] MODES = {"Off", "Scanlines", "CRT (scanlines, mask, vignette)", "Curved CRT (as CRT, with a curved screen)", "Dot matrix (a handheld LCD's dots)", "LCD3x (an LCD's RGB subpixels)"};
+    static final String[] MODES = {"关闭", "扫描线", "CRT（扫描线、遮罩、暗角）", "曲面 CRT（带曲面效果）", "点阵（掌机 LCD 的点）", "LCD3x（LCD 的 RGB 子像素）"};
     static final int OFF = 0;
 
     /** The default for every game (Settings › Graphics › Picture) */
@@ -44,6 +44,6 @@ final class CrtFilter {
         if (ext == null) return;
         try (FileWriter w = new FileWriter(new File(ext, "ctl.txt"), true)) {
             w.write("env " + line(c, titleId) + "\n");
-        } catch (IOException e) { Native.note("[RED] CRT filter: the setting could not be sent to the game (" + e.getMessage() + "); it applies at the next start"); }
+        } catch (IOException e) { Native.note("[RED] CRT filter: the setting could not be sent to the game (" + e.getMessage() + "）；下次启动时生效"); }
     }
 }

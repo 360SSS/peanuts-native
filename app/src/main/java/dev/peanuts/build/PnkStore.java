@@ -171,13 +171,13 @@ public final class PnkStore {
                 while ((n = in.read(buf)) > 0) {
                     total += n;
                     if (total > maxBytes) {
-                        throw new IOException("Kit file exceeds " + (maxBytes >> 20) + " MB limit.");
+                        throw new IOException("构建套件文件超过 " + (maxBytes >> 20) + " MB limit.");
                     }
                     out.write(buf, 0, n);
                 }
             }
             if (total == 0) {
-                throw new IOException("Kit file is empty.");
+                throw new IOException("构建套件文件为空。");
             }
             moveReplacing(tmp, destFile);
             moved = true;
@@ -324,9 +324,9 @@ public final class PnkStore {
     /** The kit sheet's line of the installed kit's version and the file's: an update, or the older file replacing it, or the same version again */
     public static String versionLine(String installed, String candidate) {
         int c = compareVersions(candidate, installed);
-        return c < 0 ? "Installed version " + installed + ", replacing it with the older " + candidate + "."
+        return c < 0 ? "已安装版本 " + installed + ", replacing it with the older " + candidate + "."
                 : c == 0 ? "Version " + installed + " is installed; this file replaces it."
-                : "Installed version " + installed + " updating to " + candidate + ".";
+                : "已安装版本 " + installed + " updating to " + candidate + ".";
     }
 
     /** Dotted versions compared number by number (1.0.10 after 1.0.9); what is no version comes before every one that is, as in pnk-crates */
@@ -350,7 +350,7 @@ public final class PnkStore {
     }
 
     /** What the game's page, Home and the update question say of a pack built with another .pnk kit than the game has now (changedSince) */
-    public static final String KIT_CHANGED = "The build kit changed: build the game again.";
+    public static final String KIT_CHANGED = "构建套件已变化：请重新构建游戏。";
 
     /** What a build records when it starts (recordBuilt): never an identity, so the pack needs a build until the build ends and records the kit it placed */
     public static String pending(String identity) { return "pending " + identity; }

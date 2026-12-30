@@ -71,7 +71,7 @@ final class UserPicker {
         List<Integer> idx = new ArrayList<>(); List<String> labels = new ArrayList<>();
         for (int i = 0; i < r.names.length && i < r.offered.length; i++) {
             if (r.offered[i] == 0) continue;
-            idx.add(i); labels.add(r.names[i] + (i == r.def ? "  ·  current" : ""));
+            idx.add(i); labels.add(r.names[i] + (i == r.def ? "  ·  当前" : ""));
         }
         AlertDialog d = new dev.peanuts.ui.Sheet(a).setTitle(ui(a, R.string.game_select_user)).setItems(labels.toArray(new String[0]), (x, w) -> finish(r, idx.get(w)))
                 .setNegativeButton(ui(a, R.string.look_cancel), (x, w) -> finish(r, -1)).setCancelable(true).create();

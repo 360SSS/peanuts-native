@@ -15,7 +15,7 @@ public final class SmoothItems {
     private SmoothItems() {}
 
     /** The setting's name, the one place the Smooth classes take it from (SettingsSections, SettingsHelp and LibrarySettings spell it too; the test holds them to it) */
-    public static final String NAME = "Smooth Experience";
+    public static final String NAME = "流畅体验";
 
     /** The defaults with nothing stored (PeanutsPrefs "smooth", "smooth_<key>"): the switch on and each part on, so a new player starts without log
      *  lines and notices; a choice the player made is stored and wins */
@@ -34,9 +34,9 @@ public final class SmoothItems {
     }
 
     public static final List<Item> ALL = Collections.unmodifiableList(java.util.Arrays.asList(
-            new Item(START_LOG, "Start screen", "The game's cover and a peanut instead of log lines, until the game shows."),
-            new Item(WARM, "Preparing graphics notice", "No notice while the game makes graphics in the background. On a first run parts of the picture may be missing for a moment."),
-            new Item(SKIP, "Graphics driver notice", "No notice when the graphics driver left out parts of the picture.")));
+            new Item(START_LOG, "启动画面", "The game's cover and a peanut instead of log lines, until the game shows."),
+            new Item(WARM, "图形准备提示", "后台准备图形时隐藏提示。首次运行时，部分画面可能会短暂缺失。"),
+            new Item(SKIP, "图形驱动提示", "图形驱动未绘制部分画面时隐藏提示。")));
 
     public static Item of(String key) {
         for (Item it : ALL) if (it.key.equals(key)) return it;
@@ -45,9 +45,9 @@ public final class SmoothItems {
 
     /** The settings row's line: off, or on with how many of the switches under it are on */
     public static String rowLine(boolean on, int picked) {
-        if (!on) return "Off. Turn it on for a start and play without logs and notices.";
-        if (picked == ALL.size()) return "On. A calm start and no notices over the game. Pick each part below.";
-        if (picked == 0) return "On, but nothing below is picked.";
+        if (!on) return "已关闭。开启后可隐藏启动日志和游戏中的提示。";
+        if (picked == ALL.size()) return "已开启，启动时隐藏日志，游戏中隐藏提示。可在下方分别设置。";
+        if (picked == 0) return "已开启，尚未选择下方任何选项。";
         return "On. " + picked + " of " + ALL.size() + " parts below picked.";
     }
 }

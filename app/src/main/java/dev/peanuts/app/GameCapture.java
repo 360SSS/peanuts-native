@@ -17,7 +17,7 @@ import java.io.OutputStream;
 
 /**
  * The on-screen Capture button: a picture of the game as it is on screen (PixelCopy of the game's surface, the picture's rectangle only, no controls), saved
- * as a PNG to Pictures/Peanuts through MediaStore (no permission needed), then "Picture saved". One at a time. Also the game's last frame when it pauses
+ * as a PNG to Pictures/Peanuts through MediaStore (no permission needed), then "图片已保存". One at a time. Also the game's last frame when it pauses
  * (keepFrame), for the layout editor's background (EditorBackdrop).
  */
 final class GameCapture {
@@ -117,6 +117,6 @@ final class GameCapture {
 
     private static void done(Activity a, boolean ok, java.util.function.Consumer<Boolean> told) {
         if (told != null) { told.accept(ok); return; }   // the menu's row says it
-        dev.peanuts.ui.Toasts.makeText(a, ok ? "Picture saved" : "The picture was not saved. Try again.", Toast.LENGTH_SHORT).show();   // the theme's note, as every screen
+        dev.peanuts.ui.Toasts.makeText(a, ok ? "图片已保存" : "图片未保存。请重试。", Toast.LENGTH_SHORT).show();   // the theme's note, as every screen
     }
 }

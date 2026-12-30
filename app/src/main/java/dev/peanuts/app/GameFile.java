@@ -11,7 +11,7 @@ final class GameFile {
     private GameFile() {}
 
     /** The card's and the readiness check's sentence */
-    static String goneText(String name) { return "The game file is gone: " + name + ". Pick it again, or remove the game."; }
+    static String goneText(String name) { return "游戏文件已消失：" + name + "。重新选择它，或移除游戏。"; }
 
     /**
      * Whether a game read by its path is gone: nothing there, while the app may read where it was (All files access, or the game in app storage). Without access
@@ -23,7 +23,7 @@ final class GameFile {
     static String relinkProblem(String cardTitle, String cardName, String pickedTitle, String pickedName) {
         if (pickedTitle == null) return pickedName + " is not a game this app can read.";
         if (!pickedTitle.equalsIgnoreCase(cardTitle))
-            return pickedName + " holds another game (" + pickedTitle + "), not " + cardName + " (" + cardTitle + "). Pick " + cardName + "'s file, or add it with Add game.";
+            return pickedName + " 里是另一款游戏 (" + pickedTitle + "），不是 " + cardName + " (" + cardTitle + "）。选择 " + cardName + " 的文件，或用添加游戏添加它。";
         return null;
     }
 
@@ -38,7 +38,7 @@ final class GameFile {
     }
 
     /** The card's and Play's sentence for a picked save folder that is gone */
-    static String saveGoneText(String name) { return "The save folder " + name + " is gone. Use the app's save, or pick the folder again."; }
+    static String saveGoneText(String name) { return "存档文件夹 " + name + " 已消失。使用应用的存档，或重新选择文件夹。"; }
 
     /**
      * Whether a picked save folder (Folders, folder_save_&lt;id&gt;) is gone: picked, not there, where the app may look (All files access, or app storage). A gone

@@ -3,10 +3,10 @@ package dev.peanuts.users;
 import java.util.List;
 
 /**
- * "Who's playing?" (Settings › Users), with two or more users. When the app opens, the player picks who plays: that user is the one games start with (upstream's
+ * "谁在玩？" (Settings › Users), with two or more users. When the app opens, the player picks who plays: that user is the one games start with (upstream's
  * preselected user, DM_USER), and every game started in the app plays as them until another is picked (the picture at Home's top right switches). A game
  * started without the app, from a home screen shortcut or an emulator frontend, asks for itself, the user who played that game last picked already; "Always X
- * for this game" skips that question for the game. "Don't ask" asks neither: games start with the user games start with. A pick for one game reaches the host
+ * for this game" skips that question for the game. "不询问" asks neither: games start with the user games start with. A pick for one game reaches the host
  * through {@link #EXTRA} (GameActivity). The rules themselves have no Android classes: UserPicturesJvmTest checks them.
  */
 public final class WhoPlays {

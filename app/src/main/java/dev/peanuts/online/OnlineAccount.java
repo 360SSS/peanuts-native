@@ -241,6 +241,6 @@ public final class OnlineAccount {
     /** For SignInPage and the game page: whether a user is connected, by name for TalkBack */
     static String userName(Context c, String uid) {
         for (UsersPort.User u : UsersPort.list(c)) if (u.uid.equals(uid)) return u.name;
-        return "Player";
+        return "玩家";
     }
 }

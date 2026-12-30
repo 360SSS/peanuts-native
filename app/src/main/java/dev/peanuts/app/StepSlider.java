@@ -12,14 +12,14 @@ import java.util.function.IntConsumer;
 
 /**
  * A slider over named steps, on DrsSlider's pattern: the title "<label>: <step's name>", optional words under the two ends:
- * Game settings picks it in this dialog with "Default (...)" first. Used by the DLSS stand-in's Motion clarity and Temporal sharpness (DlssTune, GameUpscaler)
+ * Game settings picks it in this dialog with "默认（…）" first. Used by the DLSS stand-in's Motion clarity and Temporal sharpness (DlssTune, GameUpscaler)
  */
 final class StepSlider {
     private StepSlider() {}
 
     static String title(String label, String[] names, int index) { return label + ": " + names[index]; }
 
-    /** A dialog with the slider; with dflt non-null a "Default (...)" switch first (on: set.accept(null)). done after OK */
+    /** A dialog with the slider; with dflt non-null a "默认（…）" switch first (on: set.accept(null)). done after OK */
     static void dialog(Context c, String label, String suffix, String[] names, int index, String left, String right, String dflt, boolean own, Consumer<Integer> set, Runnable done) {
         dev.peanuts.ui.Sheet.Body box = new dev.peanuts.ui.Sheet.Body(c);
         int[] cur = {index};

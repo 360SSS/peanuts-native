@@ -28,7 +28,7 @@ import java.util.Set;
  * The sheet's button asks what to import (a .zip made by Export pack…, or a pack folder, as upstream's own question does), the system picker gives the path
  * (MainActivity.onActivityResult, LibrarySettings.result, {@link #result}). The sheet's checks run again then, against the library as it is after the picker
  * ({@link #picked}), and once more right before the import with the title taken ({@link #start}); the import runs on a thread of its own behind a dialog
- * that cannot be closed. Then "Pack imported" or "Pack not imported" says what happened, with the folders under Details; the library is scanned again (a
+ * that cannot be closed. Then "安装包已导入" or "未导入安装包" says what happened, with the folders under Details; the library is scanned again (a
  * game with a dump folder or .nup is ready to play at once; one Build still imports from an NSP or XCI keeps its sheet open, for Build). The control
  * interface's import_pack runs the same without the picker ({@link CtlPort#importPack}).
  */
@@ -217,7 +217,7 @@ final class PackImportUi {
         }, "peanuts-pack-import").start();
     }
 
-    /** The import did not start: why, in the "Pack not imported" dialog and to answer */
+    /** The import did not start: why, in the "未导入安装包" dialog and to answer */
     private static void notStarted(Activity a, FirstImport.Game g, String[] no, Answer answer) {
         refused(front(a), FirstImport.refusal(no[1]), ui(a, R.string.build_pack_folder, g.target));
         if (answer != null) answer.answer(no);

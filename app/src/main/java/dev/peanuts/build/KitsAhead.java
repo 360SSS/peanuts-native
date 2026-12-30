@@ -28,8 +28,8 @@ import dev.peanuts.PeanutsPrefs;
 
 /**
  * Build kits ready ahead (Settings › App › Build kits): a daily check, on Wi-Fi unless Use mobile data is on, downloads the kits the phone lacks, so a build
- * starts at once and works without internet. "For my games" takes the library's games (the newest scan's, kept in files/peanuts/kits/library.txt), "For all
- * games" every game of the manifest, "Only when I build" none. A scan that finds a new game asks for one check now.
+ * starts at once and works without internet. "仅我的游戏" takes the library's games (the newest scan's, kept in files/peanuts/kits/library.txt), "For all
+ * games" every game of the manifest, "仅在我构建时" none. A scan that finds a new game asks for one check now.
  */
 public final class KitsAhead extends JobService {
     private static final String TAG = "PeanutsKits";

@@ -517,8 +517,8 @@ public final class Kits {
             try { unsignedInfo(c, unsigned(c, titleId), "", BuildConfig.NX_PROFILES); }
             catch (IOException | RuntimeException e) {
                 log.line("build kit: the unsigned kit of this game is not used: " + e.getMessage());
-                throw new BuildListener.Failure("The unsigned build kit of " + name + " cannot be used any more: " + e.getMessage() + ". Get its signed kit in "
-                        + "Settings › App › Build kits, then build it again.", BuildListener.OTHER);
+                throw new BuildListener.Failure("未签名的构建套件（" + name + " cannot be used any more: " + e.getMessage() + "）。请在"
+                        + "「设置 › 应用 › 构建套件」中获取其签名套件，然后重新构建。", BuildListener.OTHER);
             }
             log.line(UNSIGNED_LOG + unsignedWhat(c, titleId));
             return unsigned(c, titleId);
@@ -529,7 +529,7 @@ public final class Kits {
         Kit k = manifest(c).get(titleId);
         String newer = needsNewer(c, titleId);
         if (newer != null) log.line("build kit: the releases' newer kit of this game needs app " + newer + " or newer; this app keeps the one it has" + (k == null ? "" : " (" + k.version + ")"));
-        if (k == null) throw new BuildListener.Failure("This app version has no build kit for " + name + ". Update the app, then build it again.", BuildListener.OTHER);
+        if (k == null) throw new BuildListener.Failure("此应用版本没有适用于 " + name + " 的构建套件。请更新应用，然后重新构建。", BuildListener.OTHER);
         File f = cached(c, k);
         if (f.isFile() && matches(f, k.sha256)) { log.line("build kit: " + k.file + " (" + k.version + ") in the cache, checked"); pin(c, k); return f; }
         if (f.isFile()) { log.line("build kit: " + k.file + " in the cache does not match its SHA-256: downloading it again"); f.delete(); }
@@ -540,9 +540,9 @@ public final class Kits {
             if (beforeHere) return olderKit(c, before, log, allowed(c) ? "there is no internet" : "downloads are not allowed");
             if (!allowed(c))
                 throw new BuildListener.Failure("Building " + name + " needs its build kit (" + BuildLogBundle.size(k.size) + ") from Peanuts Native's releases on GitHub. "
-                        + "Nothing is downloaded until you allow it, so nothing was started. Tap Allow build kit downloads, or use a kit file.", BuildListener.NO_KIT);
-            throw new BuildListener.Failure("Building " + name + " needs its build kit (" + BuildLogBundle.size(k.size) + ") once. There is no internet now, so nothing was started. "
-                    + "Connect and tap Try again, or use a kit file.", BuildListener.NO_KIT);
+                        + "在你允许之前不会下载任何内容，因此没有启动任何操作。请点「允许下载构建套件」，或使用套件文件。", BuildListener.NO_KIT);
+            throw new BuildListener.Failure("Building " + name + " needs its build kit (" + BuildLogBundle.size(k.size) + "）一次。目前没有网络，因此没有启动任何操作。"
+                    + "请联网后点「重试」，或使用套件文件。", BuildListener.NO_KIT);
         }
         log.line("build kit: downloading " + k.file + ", " + k.size + " bytes");
         try {
@@ -551,16 +551,16 @@ public final class Kits {
         } catch (Mismatch e) {
             log.line("build kit: " + e.getMessage());
             if (beforeHere) return olderKit(c, before, log, "it did not match its checksum");
-            throw new BuildListener.Failure("The build kit for " + name + " did not match its checksum, so it was not used. Nothing was changed. Try again later.", BuildListener.NO_KIT);
+            throw new BuildListener.Failure("适用于 " + name + " 的构建套件校验和不匹配，因此未使用。未做任何更改。请稍后重试。", BuildListener.NO_KIT);
         } catch (Busy e) {
             log.line("build kit: " + e.getMessage());
-            if (beforeHere) return olderKit(c, before, log, "GitHub is busy");
-            throw new BuildListener.Failure("GitHub is busy, so the build kit was not downloaded. Nothing was changed. Try again in a few minutes.", BuildListener.NO_KIT);
+            if (beforeHere) return olderKit(c, before, log, "GitHub 繁忙");
+            throw new BuildListener.Failure("GitHub 繁忙，因此未下载构建套件。未做任何更改。请几分钟后重试。", BuildListener.NO_KIT);
         } catch (IOException e) {
             log.line("build kit: " + e);
             if (beforeHere) return olderKit(c, before, log, offline(e) ? "there is no internet" : "it could not be downloaded");
             throw new BuildListener.Failure("Building " + name + " needs its build kit (" + BuildLogBundle.size(k.size) + ") once. "
-                    + (offline(e) ? "There is no internet now" : "It could not be downloaded") + ", so nothing was started. Connect and tap Try again, or use a kit file.", BuildListener.NO_KIT);
+                    + (offline(e) ? "目前没有网络" : "无法下载") + "，因此没有启动任何操作。请联网后点「重试」，或使用套件文件。", BuildListener.NO_KIT);
         }
         log.line("build kit: " + k.file + " checked (SHA-256 " + k.sha256 + ")");
         pin(c, k);
@@ -581,8 +581,8 @@ public final class Kits {
 
     /** What the build card adds about the kit a build took: a kit file that is not checked, or the previous kit because the newer one was not downloaded */
     public static String builtWith(Context c, String titleId) {
-        return (isUnsigned(c, titleId) ? " Built with an unsigned build kit." : isUnchecked(c, titleId) ? " Built with a build kit that is not checked." : "")
-                + (fellBack(titleId) ? " Built with the previous build kit. The newer one could not be downloaded." : "");
+        return (isUnsigned(c, titleId) ? " 使用未签名的构建套件构建。" : isUnchecked(c, titleId) ? " 使用未经检查的构建套件构建。" : "")
+                + (fellBack(titleId) ? " 使用之前的构建套件构建。较新的套件无法下载。" : "");
     }
 
     /** After an app update: the kits no manifest of this version names go (packs keep what they play with, and a rebuild takes this version's kit) */
@@ -781,8 +781,8 @@ public final class Kits {
         int code = conn.getResponseCode();
         String host = conn.getURL().getHost().toLowerCase(Locale.ROOT);
         if (!HOSTS.contains(host)) { conn.disconnect(); throw new IOException("a download from " + host + ", not the releases"); }
-        if (code == 403 || code == 429) { conn.disconnect(); throw new Busy("GitHub answered HTTP " + code); }
-        if (code != 200) { conn.disconnect(); throw new IOException("GitHub answered HTTP " + code); }
+        if (code == 403 || code == 429) { conn.disconnect(); throw new Busy("GitHub 返回 HTTP " + code); }
+        if (code != 200) { conn.disconnect(); throw new IOException("GitHub 返回 HTTP " + code); }
         return conn;
     }
 
@@ -859,12 +859,12 @@ public final class Kits {
         File part = partOf(dir(c), "import");
         String sha;
         try (OutputStream out = new FileOutputStream(part)) { sha = copy(in, out, MAX_KIT, null); }
-        catch (IOException e) { part.delete(); throw new IOException("This file is not a kit this app knows, so it was not used.", e); }
+        catch (IOException e) { part.delete(); throw new IOException("此文件不是本应用认识的构建套件，因此未使用。", e); }
         ModKits.Kit mod;
         try { mod = part.length() > ModKits.MAX_KIT ? null : ModKits.importBytes(c, Files.readAllBytes(part.toPath())); }
         catch (IOException e) { part.delete(); throw e; }
         if (mod != null) { part.delete(); return new Taken(mod.titleId, true, mod); }
-        if (!remote()) { part.delete(); throw new IOException("This file is not a mod kit this app knows, so it was not used. Download it from the Peanuts Native releases page, or connect once so the app can check newer kits."); }
+        if (!remote()) { part.delete(); throw new IOException("此文件不是本应用认识的模组套件，因此未使用。请从 Peanuts Native 发布页面下载，或联网一次让应用检查较新的套件。"); }
         Kit match = null;
         for (Map<String, Kit> m : Arrays.asList(manifest(c), baked(c)))
             for (Kit k : m.values()) if (k.sha256.equals(sha) && match == null) match = k;
@@ -881,7 +881,7 @@ public final class Kits {
         catch (IOException | IllegalArgumentException e) { problem = "it is not a build kit"; }   // IllegalArgumentException: an entry name that is not UTF-8 (ZipInputStream)
         if (problem != null) {
             part.delete();
-            throw new IOException("This file does not match a build kit this app knows, so it was not used: " + problem + ". Download the kit from the Peanuts Native "
+            throw new IOException("此文件与本应用认识的任何构建套件都不匹配，因此未使用：" + problem + "。请从 Peanuts Native "
                     + "releases page, or connect once so the app can check newer kits.");
         }
         Files.move(part.toPath(), unchecked(c, id[0]).toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
@@ -1005,7 +1005,7 @@ public final class Kits {
         try { u = unsignedInfo(c, part, sha, apkTable); }
         catch (IOException | IllegalArgumentException e) {
             part.delete();
-            throw new IOException("This unsigned build kit was not used: " + (e instanceof Refused ? e.getMessage() : "it is not a build kit") + ". Nothing was changed.");
+            throw new IOException("未使用此未签名的构建套件：" + (e instanceof Refused ? e.getMessage() : "it is not a build kit") + "。未做任何更改。");
         }
         if (said(c, sha)) { take(c, part, u.titleId); return new Taken(u.titleId, false, null, true, null); }
         Files.move(part.toPath(), pending(c, sha).toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
@@ -1020,12 +1020,12 @@ public final class Kits {
 
     static Taken acceptUnsigned(Context c, String sha, String apkTable) throws IOException {
         File f = sha == null || !sha.matches("[0-9a-f]{64}") ? null : pending(c, sha);
-        if (f == null || !f.isFile()) throw new IOException("This unsigned build kit is no longer here. Pick the file again.");
-        if (!unsignedAllowed(c)) { f.delete(); throw new IOException("Allow unsigned build kits is off, so the kit was not used."); }
-        if (!matches(f, sha)) { f.delete(); throw new IOException("This unsigned build kit changed since you were asked, so it was not used."); }
+        if (f == null || !f.isFile()) throw new IOException("此未签名的构建套件已不在此处。请重新选择文件。");
+        if (!unsignedAllowed(c)) { f.delete(); throw new IOException("「允许未签名的构建套件」已关闭，因此未使用该套件。"); }
+        if (!matches(f, sha)) { f.delete(); throw new IOException("自询问你以来，此未签名的构建套件已发生变化，因此未使用。"); }
         Unsigned u;
         try { u = unsignedInfo(c, f, sha, apkTable); }
-        catch (IOException | IllegalArgumentException e) { f.delete(); throw new IOException("This unsigned build kit was not used: " + e.getMessage() + "."); }
+        catch (IOException | IllegalArgumentException e) { f.delete(); throw new IOException("未使用此未签名的构建套件：" + e.getMessage() + "."); }
         String list = said(c, sha) ? null : readText(new File(dir(c), UNSIGNED_YES));
         if (list != null) replace(new File(dir(c), UNSIGNED_YES), ((list.isEmpty() ? "# unsigned build kits the player said yes to: SHA-256, title ID\n" : list) + sha + "\t" + u.titleId + "\n").getBytes(StandardCharsets.UTF_8));
         take(c, f, u.titleId);
@@ -1068,7 +1068,7 @@ public final class Kits {
             for (ZipEntry e; (e = z.getNextEntry()) != null; ) {
                 if (e.isDirectory()) continue;
                 String n = e.getName();
-                if (n.endsWith(".py") || n.endsWith(".pyc")) throw new Refused("it holds code (" + n + "). An unsigned kit may hold only data: code comes only with an app update");
+                if (n.endsWith(".py") || n.endsWith(".pyc")) throw new Refused("it holds code (" + n + "）。未签名的套件只能包含数据：代码只能随应用更新提供");
                 if (files.containsKey(n)) throw new Refused("it holds " + n + " twice");
                 byte[] data = readAll(z, Math.min(left, MAX_HELD));
                 if (data == null) throw new Refused("its " + n.substring(n.lastIndexOf('/') + 1) + " is too large, or it unpacks to more than " + (MAX_UNPACKED >> 20) + " MB");
@@ -1171,7 +1171,7 @@ public final class Kits {
         boolean on = unsignedAllowed(c);
         for (String id : games) {
             if (has.contains(id)) continue;
-            if (!on) { notAdded.accept(id, "it comes from an unsigned build kit, and Allow unsigned build kits is off (Settings › App › Build kits)"); continue; }
+            if (!on) { notAdded.accept(id, "它来自未签名的构建套件，而「允许未签名的构建套件」已关闭（设置 › 应用 › 构建套件）"); continue; }
             try {
                 File f = unsigned(c, id);
                 Unsigned u = unsignedInfo(c, f, "", apkTable);
@@ -1195,7 +1195,7 @@ public final class Kits {
         File f = unsigned(c, titleId);
         try {
             Unsigned u = unsignedInfo(c, f, sha256(Files.readAllBytes(f.toPath())), BuildConfig.NX_PROFILES);
-            return "SHA-256 " + u.sha256 + (u.version.isEmpty() ? "" : ", version " + u.version) + (u.source.isEmpty() ? "" : ", source " + u.source);
+            return "SHA-256 " + u.sha256 + (u.version.isEmpty() ? "" : "，版本 " + u.version) + (u.source.isEmpty() ? "" : ", source " + u.source);
         } catch (IOException | RuntimeException e) { return "(" + e.getMessage() + ")"; }
     }
 
@@ -1207,7 +1207,7 @@ public final class Kits {
         return false;
     }
 
-    public static final String MARK = "Unsigned kit", MARK_OFF = "Needs a signed kit";
+    public static final String MARK = "未签名的套件", MARK_OFF = "Needs a signed kit";
 
     /**
      * The game's mark on its card and page: {@link #MARK} while it builds with an unsigned kit or its pack was built with one and the switch is on;
@@ -1236,14 +1236,14 @@ public final class Kits {
     public static String runNote(Context c, String titleId, File pack) {
         if (!builtUnsigned(pack)) return null;
         return "[nxlaunch] build kit: UNSIGNED (accepted by the player, not checked by the project): the pack was built with an unsigned build kit"
-                + (unsignedAllowed(c) ? "" : "; Allow unsigned build kits is off now");
+                + (unsignedAllowed(c) ? "" : "；「允许未签名的构建套件」现在已关闭");
     }
 
     /** The shared build log's line (BuildLogShare summary.txt): the switch, and whether this game builds or was built with an unsigned kit */
     public static String shareLine(Context c, String titleId, File pack) {
         if (!remote()) return "bundled tables (no build kits)";
         boolean uns = unsigned(c, titleId).isFile(), built = builtUnsigned(pack);
-        return "Allow unsigned build kits " + (unsignedAllowed(c) ? "on" : "off")
+        return "允许未签名的构建套件 " + (unsignedAllowed(c) ? "on" : "off")
                 + (uns ? "; UNSIGNED kit on this phone for this game, " + (isUnsigned(c, titleId) ? "used: " + unsignedWhat(c, titleId) : "not used") : "")
                 + (built ? "; its pack was built with an UNSIGNED kit" : "")
                 + (!uns && !built ? "; this game uses signed kits" : "");
@@ -1382,7 +1382,7 @@ public final class Kits {
     public static void place(Context c, File repo, String titleId) throws IOException {
         if (!remote()) return;
         File kit = kit(c, titleId);
-        if (kit == null) throw new IOException("The build kit for this game is not on this phone. Build the game again, so it is downloaded.");
+        if (kit == null) throw new IOException("该游戏的构建套件不在这台手机上。请重新构建游戏，以便下载它。");
         String prefix = KIT_GAMES + titleId + "/";
         File dest = new File(repo, TOOLS_GAMES + titleId + "/"), tmp = new File(repo, TOOLS_GAMES + titleId + ".kit");
         deleteTree(tmp);
@@ -1516,9 +1516,9 @@ public final class Kits {
 
     /** The fix question's button and its sentence (Library.askKitFix): the step the fix names, Rebuild now for both steps */
     public static String[] fixStep(String fix) {
-        return FIX_SHADERS.equals(fix) ? new String[] {"Update shaders", "Update shaders makes its shaders again and keeps its code."}
-                : FIX_CODE.equals(fix) ? new String[] {"Rebuild code", "Rebuild code rewrites its code and keeps its shaders."}
-                : new String[] {"Rebuild now", "Rebuild now keeps what did not change."};
+        return FIX_SHADERS.equals(fix) ? new String[] {"更新着色器", "「更新着色器」会重新制作其着色器，并保留其代码。"}
+                : FIX_CODE.equals(fix) ? new String[] {"重新构建代码", "「重新构建代码」会重写其代码，并保留其着色器。"}
+                : new String[] {"立即重新构建", "「立即重新构建」会保留未变化的部分。"};
     }
 
     /**

@@ -94,14 +94,14 @@ final class ScreensCard {
         words.addView(name);
         LinearLayout chips = PUi.row(a);
         chips.addView(PUi.chip(a, AppText.display(a, kind.label)));
-        tvChip = PUi.chip(a, AppText.display(a, "TV connected"));
+        tvChip = PUi.chip(a, AppText.display(a, "已连接电视"));
         LinearLayout.LayoutParams cl = PUi.wrap();
         cl.setMarginStart(PUi.dp(a, 6));
         chips.addView(tvChip, cl);
         PUi.add(words, chips, 8);
         line = PUi.text(a, "", 14, R.color.pn_text_2, 400);
         PUi.add(words, line, 8);
-        PUi.add(words, PUi.small(a, AppText.display(a, "Choose a screen to go to its settings.")), 6);
+        PUi.add(words, PUi.small(a, AppText.display(a, "点按屏幕可打开对应设置。")), 6);
         if (wide) in.addView(words, PUi.weight()); else PUi.add(in, words, 14);
         view.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
             @Override public void onViewAttachedToWindow(View v) {

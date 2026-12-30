@@ -37,7 +37,7 @@ import dev.peanuts.users.UserPictures;
  */
 public final class MiiActivity extends Activity {
     static final int EDIT = 1, IMPORT = 2;
-    private static final String[] COLORS = {"Red", "Orange", "Yellow", "Light green", "Green", "Blue", "Light blue", "Pink", "Purple", "Brown", "White", "Black"};
+    private static final String[] COLORS = {"Red", "Orange", "Yellow", "Light green", "绿色", "蓝色", "Light blue", "Pink", "Purple", "棕色", "White", "黑色"};
 
     private List<MiiStore.Mii> miis;
     private FrameLayout frame;
@@ -76,7 +76,7 @@ public final class MiiActivity extends Activity {
         frame.removeAllViews();
         cards.clear();
         LinearLayout content = PUi.page(this, frame, 760);
-        content.addView(PUi.header(this, PUi.back(this, v -> finish()), "Miis", PUi.chip(this, ui(MiiActivity.this, R.string.game_of, miis.size(), MiiStore.MAX_MIIS))));
+        content.addView(PUi.header(this, PUi.back(this, v -> finish()), "Mii", PUi.chip(this, ui(MiiActivity.this, R.string.game_of, miis.size(), MiiStore.MAX_MIIS))));
         PUi.add(content, PUi.small(this, ui(MiiActivity.this, R.string.extras_games_that_ask_for_a_mii)), 0);
         if (!MiiGl.available(this))
             PUi.add(content, PUi.card(this), 12).addView(PUi.body(this, ui(MiiActivity.this, R.string.extras_your_firmwares_mii_parts_are_missing_2)));

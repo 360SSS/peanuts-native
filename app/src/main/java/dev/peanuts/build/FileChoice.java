@@ -44,7 +44,7 @@ public final class FileChoice {
         TreeSet<String> other = new TreeSet<>();
         for (String id : updatesOf) if (id.equalsIgnoreCase(titleId)) return null; else other.add(id.toUpperCase(Locale.ROOT));
         if (other.isEmpty()) return null;
-        return file + " is an update for another title (" + String.join(", ", other) + "), not for " + game + " (" + titleId + "), so it was not taken. The same game can have"
+        return file + " is an update for another title (" + String.join(", ", other) + "), not for " + game + " (" + titleId + "），因此未采用。同一个游戏可以有"
                 + " another title ID in another region or edition, and each needs its own update.";
     }
 
@@ -60,7 +60,7 @@ public final class FileChoice {
             if (id != null && !id.isEmpty()) other.add(id.toUpperCase(Locale.ROOT));
         }
         if (other.isEmpty()) return null;
-        return file + " is DLC for another title (" + String.join(", ", other) + "), not for " + game + " (" + titleId + "), so it was not added. The same game can have"
+        return file + " is DLC for another title (" + String.join(", ", other) + "), not for " + game + " (" + titleId + "），因此未添加。同一个游戏可以有"
                 + " another title ID in another region or edition, and each needs its own DLC.";
     }
 

@@ -11,7 +11,7 @@ import android.os.Handler;
 import android.os.Looper;
 
 /**
- * The modded-variant counterpart of {@link BuildPipeline} ("Build with mods" in the game's Mods section, DESIGN-MODS.md "Code injection"): hands a {@link
+ * The modded-variant counterpart of {@link BuildPipeline} ("构建含模组的版本" in the game's Mods section, DESIGN-MODS.md "Code injection"): hands a {@link
  * ModBuildRequest} to {@link ModBuildService} (its own foreground service, never {@link BuildService} — the normal build/import/companion pipeline
  * is untouched by this feature) and keeps a {@link BuildListener} for it. Its own id space and listener map, separate from {@link BuildPipeline}'s,
  * so a normal build and a modded-variant build can in principle run at once without fighting over one "running" flag (today each service still
@@ -37,7 +37,7 @@ public final class ModBuildPipeline {
         int id = NEXT.getAndIncrement();
         if (l != null) LISTENERS.put(id, l);
         running = id;
-        title = req.titleId == null ? "" : req.titleId; name = req.name == null ? "" : req.name; detail = "Starting"; percent = 0; startedAt = System.currentTimeMillis();
+        title = req.titleId == null ? "" : req.titleId; name = req.name == null ? "" : req.name; detail = "正在启动"; percent = 0; startedAt = System.currentTimeMillis();
         BuildPipeline.told();
         try {
             ctx.getApplicationContext().startForegroundService(ModBuildService.intent(ctx, id, req));
@@ -45,7 +45,7 @@ public final class ModBuildPipeline {
             Log.w(TAG, "ModBuildService start: " + e);
             LISTENERS.remove(id);
             running = 0;
-            if (l != null) MAIN.post(() -> l.done(false, "Android did not let the build with mods start. Try again.", BuildListener.OTHER));
+            if (l != null) MAIN.post(() -> l.done(false, "Android 未允许带模组的构建启动。请重试。", BuildListener.OTHER));
             return 0;
         }
         return id;
@@ -65,14 +65,14 @@ public final class ModBuildPipeline {
     }
 
     private static String check(ModBuildRequest r) {
-        if (r == null) return "Nothing to build.";
-        if (r.titleId == null || !r.titleId.matches("[0-9A-Fa-f]{16}")) return "The app cannot tell which game this is. Rescan your games, then try again.";
-        if (r.dump == null || !r.dump.exists()) return "The game files are missing. Build the game without mods first.";
-        if (r.normalPack == null || !new File(r.normalPack, "pack.tsv").isFile()) return "The game is not built yet. Build it without mods first, then Build with mods.";
-        if (r.variantId == null || r.variantId.isEmpty()) return "No mods are enabled that need a build.";
+        if (r == null) return "没有可构建的内容。";
+        if (r.titleId == null || !r.titleId.matches("[0-9A-Fa-f]{16}")) return "应用无法判断这是哪个游戏。请重新扫描你的游戏，然后重试。";
+        if (r.dump == null || !r.dump.exists()) return "游戏文件缺失。请先不带模组构建游戏。";
+        if (r.normalPack == null || !new File(r.normalPack, "pack.tsv").isFile()) return "游戏尚未构建。请先不带模组构建，然后再「带模组构建」。";
+        if (r.variantId == null || r.variantId.isEmpty()) return "没有启用需要构建的模组。";
         // without them the job is a build of the game itself: into the variant's folder, and remembered as the game's own job (PackService keeps a job with
         // mod arguments out of Job.remember, and only such a job)
-        if (r.modArgs == null || r.modArgs.isEmpty()) return "The mods that are on change nothing a build can use.";
+        if (r.modArgs == null || r.modArgs.isEmpty()) return "已开启的模组没有改变任何构建可用的内容。";
         return null;
     }
 

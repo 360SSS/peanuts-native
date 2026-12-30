@@ -15,7 +15,7 @@ public final class GameControls {
         String capLabel(int v);
         /** False: shown greyed out, not offered for this game */
         boolean capOffered(int v);
-        /** Why a cap the game has is greyed here ("This screen shows up to 60 fps."), null when it is offered or the game does not have it */
+        /** Why a cap the game has is greyed here ("此屏幕最高显示 60 fps。"), null when it is offered or the game does not have it */
         default String capWhy(int v) { return null; }
         /** The cap picked (kept for the game); -1 when it is none of caps() */
         int cap();
@@ -28,7 +28,7 @@ public final class GameControls {
         String capNote();
         /** The thermal cap holds the game's rate at 30 now (a profile's thermal_cap): the cap pill says HOT */
         default boolean heldForHeat() { return false; }
-        /** Frame generation's pill ("FG 3x", "FG 60", "FG off"); null when it cannot run here (not in this build; a build without ZeroFG and no Lossless.dll) */
+        /** Frame generation's pill ("FG 3x", "FG 60", "插帧已关闭"); null when it cannot run here (not in this build; a build without ZeroFG and no Lossless.dll) */
         default String frameGen() { return null; }
         /** The images shown a second while frame generation makes them, else NaN */
         default float frameGenShown() { return Float.NaN; }

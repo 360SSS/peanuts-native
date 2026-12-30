@@ -425,7 +425,7 @@ public final class Ctl {
     private static void gameLive(Request r, Result res) throws Request.Bad {
         if (gamePid() < 0) throw new Request.Bad("not_running", "No game runs.");
         String want = r.titleId(false), have = Status.record(app).get("title");
-        if (want != null && have != null && !want.equalsIgnoreCase(have)) throw new Request.Bad("other_game", "The game that runs is " + have + ", not " + want + ".");
+        if (want != null && have != null && !want.equalsIgnoreCase(have)) throw new Request.Bad("other_game", "The game that runs is " + have + "，不是 " + want + ".");
         Intent i = new Intent(GameLive.ACTION).setPackage(app.getPackageName()).addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
         for (Map.Entry<String, String> e : GameLive.args(r).entrySet()) i.putExtra(e.getKey(), e.getValue());
         boolean[] over = {false};
@@ -583,7 +583,7 @@ public final class Ctl {
 
     /**
      * The game sheet's Import pack… without the picker (GitHub issue #44): the pack (a .zip made by Export pack…, or a pack folder) for a game that is not built
-     * yet, with the same checks and dialogs. Pending while it is imported; then ok with what the "Pack imported" dialog says, or refused with its sentence
+     * yet, with the same checks and dialogs. Pending while it is imported; then ok with what the "安装包已导入" dialog says, or refused with its sentence
      */
     private static void importPack(Activity a, Request r, Result res) throws Request.Bad, ReflectiveOperationException {
         String id = r.titleId(true);
@@ -707,7 +707,7 @@ public final class Ctl {
         String id = r.titleId(true);
         Up.Game g = Up.game(a, id);
         if (g == null) throw new Request.Bad("not_listed", id + " is not in Home's list: build it first.");
-        if (!Up.hasProfile(id)) throw new Request.Bad("not_in_app", "This app version does not include " + g.name + ".");
+        if (!Up.hasProfile(id)) throw new Request.Bad("not_in_app", "此应用版本不包含 " + g.name + ".");
         File dump = new File(g.gameDir);
         if (!Up.isDump(dump)) throw new Request.Bad("not_a_dump", "Prepare again works from a dump or a .nup; " + dump.getName() + " is neither.");
         home(a);
@@ -761,7 +761,7 @@ public final class Ctl {
         if (failed != null && id != null && !id.equalsIgnoreCase(failed)) failed = null;
         boolean anyway = act.equals("try_anyway");
         if (failed != null || anyway && id != null && CtlPort.wouldAsk(a, id)) {
-            // the build card's Resume, or its Retry and the sheet's Build; try_anyway is the answer to the sheet's "Build anyway?"
+            // the build card's Resume, or its Retry and the sheet's Build; try_anyway is the answer to the sheet's "仍要构建？"
             build(a, res, failed != null ? failed : id, anyway);
             return;
         }
@@ -778,7 +778,7 @@ public final class Ctl {
             return;
         }
         String button = Up.panelButton(panel);
-        if (button.equals("Pause")) throw new Request.Bad("running", "The job runs already.");
+        if (button.equals("暂停")) throw new Request.Bad("running", "The job runs already.");
         if (button.isEmpty()) throw new Request.Bad("not_offered", "The Prepare card offers no Resume or Retry now: " + Up.jobText(job, "state") + ".");
         watch();
         String[] d;

@@ -33,7 +33,7 @@ import java.util.Set;
 import java.util.function.Consumer;
 
 /**
- * Peanuts Local: the rooms on this network (CONTRACT C3), in the launcher process while "Join a room" shows. NsdManager browses _peanuts-local._tcp and
+ * Peanuts Local: the rooms on this network (CONTRACT C3), in the launcher process while "加入房间" shows. NsdManager browses _peanuts-local._tcp and
  * resolves each room: from Android 14 (API 34) with registerServiceInfoCallback, which keeps the room up to date; before it with resolveService, one at a
  * time (Android 13's NsdService keeps one resolve per app and answers a second with FAILURE_ALREADY_ACTIVE, so a busy one is tried again shortly after).
  * A room is listed when its record fits (RoomTxt.decode), its address is IPv4 in the module's LAN scope, and it is not this device's own room (its
@@ -250,7 +250,7 @@ public final class RoomBrowser {
         String name = e.info.getServiceName(), host = RoomTxt.lanHost(address);
         RoomTxt txt = RoomTxt.decode(attrs);
         long ms = SystemClock.elapsedRealtime() - e.resolveStart;
-        String why = txt == null ? "its record does not fit" : host == null ? "no LAN IPv4 address" : own(host) ? "this device's own room" : null;
+        String why = txt == null ? "its record does not fit" : host == null ? "no LAN IPv4 address" : own(host) ? "此设备自己的房间" : null;
         Found was = e.found;
         e.found = why == null ? new Found(name, host, txt, e.foundMs, ms) : null;
         if (was == null) Log.i(TAG, "found \"" + name + "\" after " + e.foundMs + " ms, resolved in " + ms + " ms: "
@@ -391,7 +391,7 @@ public final class RoomBrowser {
     }
 
     /**
-     * Which rooms "Rooms nearby" would show, for the test control (dev.peanuts.ctl): browses for that many seconds (1 to 60), then hands over one map per
+     * Which rooms "附近的房间" would show, for the test control (dev.peanuts.ctl): browses for that many seconds (1 to 60), then hands over one map per
      * listed room with name, host, port, count, max, compat, display ("-" unknown), found_ms and resolve_ms. done runs on the main thread.
      */
     public static void snapshotForCtl(Context c, String titleId, int seconds, Consumer<List<Map<String, Object>>> done) {

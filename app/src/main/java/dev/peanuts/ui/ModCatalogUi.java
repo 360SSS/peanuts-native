@@ -177,11 +177,11 @@ public final class ModCatalogUi {
     /** A test in a chip's words */
     static String state(ModCatalog.Status s) {
         switch (s.state) {
-            case "works": return "Works on " + s.game;
-            case "port": return "Works on " + s.game + " with its mod kit";
-            case "build": return "Needs a build with mods";
-            case "broken": return "Does not work on " + s.game;
-            default: return "Not tested yet";
+            case "works": return "适用于 " + s.game;
+            case "port": return "适用于 " + s.game + " with its mod kit";
+            case "build": return "需要带模组的构建";
+            case "broken": return "不适用于 " + s.game;
+            default: return "尚未测试";
         }
     }
 
@@ -196,7 +196,7 @@ public final class ModCatalogUi {
             default: how = "is not tested yet"; break;
         }
         String day = KitsUi.day(s.date);
-        return "Version " + s.mod + " on game version " + s.game + " " + how + (day == null || s.device.equals("-") ? "." : ", tried" + (s.by == null ? "" : " by " + s.by) + " on " + day + " on " + s.device + ".")
+        return "Version " + s.mod + " on game version " + s.game + " " + how + (day == null || s.device.equals("-") ? "." : "，已尝试" + (s.by == null ? "" : " by " + s.by) + " on " + day + " on " + s.device + ".")
                 + (s.says.equals("-") ? "" : " " + s.says + ".");
     }
 
@@ -207,7 +207,7 @@ public final class ModCatalogUi {
     }
 
     private static String byLine(ModCatalog.Entry e) {
-        return "By " + e.by + ". From " + host(e.site != null ? e.site : e.source().link()) + ".";
+        return "By " + e.by + "。来自 " + host(e.site != null ? e.site : e.source().link()) + ".";
     }
 
     private static String host(String link) {

@@ -42,17 +42,17 @@ public final class QuickButton {
             case KeyEvent.KEYCODE_BUTTON_R1: return "R";
             case KeyEvent.KEYCODE_BUTTON_L2: return "ZL";
             case KeyEvent.KEYCODE_BUTTON_R2: return "ZR";
-            case KeyEvent.KEYCODE_BUTTON_THUMBL: return "Left stick press";
-            case KeyEvent.KEYCODE_BUTTON_THUMBR: return "Right stick press";
-            case KeyEvent.KEYCODE_BUTTON_START: return "+ (Start)";
-            case KeyEvent.KEYCODE_BUTTON_SELECT: return "− (Select)";
+            case KeyEvent.KEYCODE_BUTTON_THUMBL: return "左摇杆按下";
+            case KeyEvent.KEYCODE_BUTTON_THUMBR: return "右摇杆按下";
+            case KeyEvent.KEYCODE_BUTTON_START: return "+（Start）";
+            case KeyEvent.KEYCODE_BUTTON_SELECT: return "−（Select）";
             case KeyEvent.KEYCODE_BUTTON_C: return "C";
             case KeyEvent.KEYCODE_BUTTON_Z: return "Z";
-            case KeyEvent.KEYCODE_DPAD_UP: return "D-pad up";
-            case KeyEvent.KEYCODE_DPAD_DOWN: return "D-pad down";
-            case KeyEvent.KEYCODE_DPAD_LEFT: return "D-pad left";
-            case KeyEvent.KEYCODE_DPAD_RIGHT: return "D-pad right";
-            case KeyEvent.KEYCODE_DPAD_CENTER: return "D-pad centre";
+            case KeyEvent.KEYCODE_DPAD_UP: return "方向键上";
+            case KeyEvent.KEYCODE_DPAD_DOWN: return "十字键下";
+            case KeyEvent.KEYCODE_DPAD_LEFT: return "方向键左";
+            case KeyEvent.KEYCODE_DPAD_RIGHT: return "方向键右";
+            case KeyEvent.KEYCODE_DPAD_CENTER: return "方向键中心";
             default:
                 if (k >= KeyEvent.KEYCODE_BUTTON_1 && k <= KeyEvent.KEYCODE_BUTTON_16) return "Button " + (k - KeyEvent.KEYCODE_BUTTON_1 + 1);
                 String s = KeyEvent.keyCodeToString(k).replace("KEYCODE_", "").replace("BUTTON_", "").replace('_', ' ').toLowerCase(java.util.Locale.ROOT);
@@ -81,9 +81,9 @@ public final class QuickButton {
 
     /** Why a button cannot be it, null when it can */
     static String refused(int k) {
-        if (k == KeyEvent.KEYCODE_BUTTON_MODE) return "Home opens the game menu already, and held the quick menu.";
-        if (k == KeyEvent.KEYCODE_HOME || k == KeyEvent.KEYCODE_APP_SWITCH || k == KeyEvent.KEYCODE_POWER) return "Android keeps that button for itself.";
-        if (k == KeyEvent.KEYCODE_VOLUME_UP || k == KeyEvent.KEYCODE_VOLUME_DOWN || k == KeyEvent.KEYCODE_VOLUME_MUTE) return "That button sets the volume.";
+        if (k == KeyEvent.KEYCODE_BUTTON_MODE) return "Home 已可打开游戏菜单，长按则打开快捷菜单。";
+        if (k == KeyEvent.KEYCODE_HOME || k == KeyEvent.KEYCODE_APP_SWITCH || k == KeyEvent.KEYCODE_POWER) return "Android 将该按键留给自己使用。";
+        if (k == KeyEvent.KEYCODE_VOLUME_UP || k == KeyEvent.KEYCODE_VOLUME_DOWN || k == KeyEvent.KEYCODE_VOLUME_MUTE) return "该按钮用于调节音量。";
         return null;
     }
 

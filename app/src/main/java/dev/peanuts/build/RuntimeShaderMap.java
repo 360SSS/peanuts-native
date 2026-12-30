@@ -33,13 +33,13 @@ public final class RuntimeShaderMap {
                     String[] cols = line.split("\t");
                     if (cols.length >= 5 && cols[4].startsWith("/glslc_capture/")) {
                         try { keys.add(Long.parseUnsignedLong(cols[3], 16)); }
-                        catch (NumberFormatException ex) { throw new IOException("The app's list for this game is damaged. Install the app again, then tap Retry.\nInvalid run-time shader key in " + name, ex); }
+                        catch (NumberFormatException ex) { throw new IOException("应用中该游戏的清单已损坏。请重新安装应用，然后点「重试」。\n运行时着色器密钥无效，位于 " + name, ex); }
                     }
                 }
                 return keys;
             }
         }
-        throw new IOException("The app's list for this game is missing. Install the app again, then tap Retry.\n" + titleId);
+        throw new IOException("应用中该游戏的清单缺失。请重新安装应用，然后点「重试」。\n" + titleId);
     }
 
     /**
@@ -59,7 +59,7 @@ public final class RuntimeShaderMap {
                     if (cols.length < 2 || !cols[0].equals("capture_keys")) continue;
                     String keys = cols[1].trim();
                     // one environment line of button steps only: no touch of the env file's own syntax
-                    if (!keys.matches("[A-Za-z0-9:+~*/.,-]{1,256}")) throw new IOException("The app's list for this game is damaged. Install the app again, then tap Retry.\nInvalid capture_keys in " + name);
+                    if (!keys.matches("[A-Za-z0-9:+~*/.,-]{1,256}")) throw new IOException("应用中该游戏的清单已损坏。请重新安装应用，然后点「重试」。\ncapture_keys 无效，位于 " + name);
                     return keys;
                 }
                 return "";

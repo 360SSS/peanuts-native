@@ -189,9 +189,9 @@ final class Pack {
     /** The build's shaders in plain words, null when they are this app version's; libraryProblem says the same with the folders, for Details */
     static String libraryText(File dir, String titleId) {
         if (libraryProblem(dir, titleId) == null) return null;
-        if (playableLibrary(dir, titleId) != null || legacyLibrary(dir, titleId) != null) return "Its shaders are from an earlier app version. The game plays with them until they are updated.";
-        if (libraryOf(dir) != null) return "Its shaders were made from another version of the app's list for this game. Build makes them again.";
-        return "It has no shaders for this app version yet. Build makes them.";
+        if (playableLibrary(dir, titleId) != null || legacyLibrary(dir, titleId) != null) return "其着色器来自较早的应用版本。更新前游戏会用它们游玩。";
+        if (libraryOf(dir) != null) return "其着色器是根据应用为此游戏提供的另一个列表版本制作的。构建会重新制作它们。";
+        return "它尚无适用于此应用版本的着色器。构建会制作它们。";
     }
 
 
@@ -211,15 +211,15 @@ final class Pack {
             if (bank.length == 2 && bank[0].equals("vulkan")) {   // guest_vulkan (Hades): the game reads its SPIR-V from the RomFS; the identity is the whole check
                 if (!pack.titleId.equals(prof.titleId) || !java.util.Arrays.asList(pack.modules).contains("main")
                         || !bank[1].equals(BuildCheck.builds(pack).get("main")) || pack.program != Profile.program(prof.titleId))
-                    return "This pack is not for the registered guest Vulkan build.";
+                    return "此包不适用于已注册的 guest Vulkan 构建。";
                 return null;
             }
             if (bank.length != 5 || !pack.titleId.equals(prof.titleId) || !java.util.Arrays.asList(pack.modules).contains("main")
                     || !bank[1].equals(BuildCheck.builds(pack).get("main")) || pack.program != Profile.program(prof.titleId))
-                return "This pack is not for the registered guest Vulkan shader build.";
+                return "此 pack 不适用于已注册的 guest Vulkan 着色器构建。";
             try (RandomAccessFile f = new RandomAccessFile(new File(dir, "main.patched.bin"), "r")) {
                 long at = Long.parseLong(bank[2], 16), left = Long.parseLong(bank[3], 16);
-                if (at < 0 || left <= 0 || at > f.length() - left) return "The guest Vulkan shader bank is outside the rewritten main.";
+                if (at < 0 || left <= 0 || at > f.length() - left) return "guest Vulkan 着色器库位于重写后的 main 之外。";
                 f.seek(at);
                 java.security.MessageDigest digest = java.security.MessageDigest.getInstance("SHA-256");
                 byte[] block = new byte[(int)Math.min(left, 16384)];
@@ -299,17 +299,17 @@ final class Pack {
                     r.readFully(h);
                     st.put("inputs", new String(h, 56, 16, StandardCharsets.US_ASCII).replace("\0", "").trim());
                 } catch (IOException e2) {
-                    return "The pack's shader library (" + lib + ") cannot be read: " + e2.getMessage();
+                    return "包的着色器库（" + lib + ") 无法读取：" + e2.getMessage();
                 }
             }
             if (inputs.equals(st.get("inputs"))) return null;
-            return "The pack's shader library was built from other shader tables (inputs " + st.get("inputs") + ") than " + (kit != null ? "its build kit's" : "this app's")
-                    + " (" + inputs + "): its shaders need making again.";
+            return "该包的着色器库是用其他着色器表构建的（inputs " + st.get("inputs") + ") 比 " + (kit != null ? "其构建包的" : "此应用的")
+                    + " (" + inputs + "）：其着色器需要重新制作。";
         }
         List<String> have = libraryVersions(dir);
         String need = BuildConfig.NX_DMSH_VK_CHAIN;
-        if (have.isEmpty()) return "The pack folder " + dir + " has no shader library: this app needs shaders/v-" + need + "/dmsh_vk.lib in it.";
-        return "The pack folder " + dir + " has the shader library version " + String.join(", ", have) + ", but this app needs version " + need + " (shaders/v-" + need + "/dmsh_vk.lib).";
+        if (have.isEmpty()) return "pack 文件夹 " + dir + " has no shader library: this app needs shaders/v-" + need + "/dmsh_vk.lib in it.";
+        return "pack 文件夹 " + dir + " has the shader library version " + String.join(", ", have) + "，但此应用需要版本 " + need + " (shaders/v-" + need + "/dmsh_vk.lib).";
     }
 
     /**
@@ -598,7 +598,7 @@ final class Pack {
     static List<String> makeAocLinks(File dir, Map<String, String> links, java.util.function.UnaryOperator<String> target, Linker linker) {
         List<String> failed = new ArrayList<>();
         File[] old = dir.listFiles();
-        if (old != null) for (File f : old) if (!f.delete()) failed.add("cannot remove " + f + " (left from an earlier run)");
+        if (old != null) for (File f : old) if (!f.delete()) failed.add("cannot remove " + f + "（上次运行遗留）");
         for (Map.Entry<String, String> e : links.entrySet()) {
             String to = target.apply(e.getValue()), at = new File(dir, e.getKey()).getPath();
             try { linker.link(to, at); } catch (IOException ex) { failed.add("cannot link " + at + " -> " + to + ": " + ex.getMessage()); }
@@ -626,7 +626,7 @@ final class Pack {
                     else if (skipped != null) skipped.add("add-on " + a.index + ": missing file " + a.file + ": the game runs without it");
                 }
             } catch (IOException e) {
-                if (skipped != null) skipped.add("direct NSP add-ons unreadable (" + e.getMessage() + "): the game runs without them");
+                if (skipped != null) skipped.add("direct NSP add-ons unreadable (" + e.getMessage() + "）：游戏在没有它们的情况下运行");
             }
             return out;
         }
@@ -653,7 +653,7 @@ final class Pack {
                 }
             }
             if (target != null) out.put(e.getKey() + (target.getName().endsWith(Nup.EXT_NSP) ? Nup.EXT_NSP : Nup.EXT), target.getPath());
-            else if (skipped != null) skipped.add("add-on " + e.getKey() + " (pack.tsv aoc row " + e.getValue() + ") is in neither " + game.getName() + " nor the .nup the row names: the game runs without it");
+            else if (skipped != null) skipped.add("add-on " + e.getKey() + "（pack.tsv aoc 行 " + e.getValue() + ") 既不在 " + game.getName() + " nor the .nup the row names: the game runs without it");
         }
         return out;
     }

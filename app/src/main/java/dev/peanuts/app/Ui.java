@@ -131,7 +131,7 @@ final class Ui {
     }
 
     /**
-     * Details, closed by default: a "Details" text button that opens the technical part of a message (file paths, a tool's last error line, build IDs, the logs'
+     * Details, closed by default: a "详情" text button that opens the technical part of a message (file paths, a tool's last error line, build IDs, the logs'
      * folder) as selectable text with Copy, so the main text stays short and plain and the rest can still be read, copied and sent with a report. set("") hides it all
      */
     static final class Details extends LinearLayout {
@@ -388,7 +388,7 @@ final class Ui {
         return t;
     }
 
-    /** A group's label with an action at its right ("Your games" and Add game) */
+    /** A group's label with an action at its right ("你的游戏" and Add game) */
     static LinearLayout sectionHeader(Context c, CharSequence label, View action) {
         LinearLayout top = row(c);
         top.addView(section(c, label), weight());
@@ -790,7 +790,7 @@ final class Ui {
         t.setContentDescription(s);
     }
 
-    /** A small rounded tag (a row's "Recommended" or "Changed"): the accent on the tint, or with warn the danger colour on the warning tint; both read in light and dark */
+    /** A small rounded tag (a row's "推荐" or "已更改"): the accent on the tint, or with warn the danger colour on the warning tint; both read in light and dark */
     static TextView tag(Context c, CharSequence s, boolean warn) {
         TextView t = text(c, s, 11, R.color.pn_accent, 700);
         t.setSingleLine(true);

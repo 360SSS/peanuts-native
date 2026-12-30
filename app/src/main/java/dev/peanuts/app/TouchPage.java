@@ -50,8 +50,8 @@ public final class TouchPage extends Activity {
     private static final int SLIDER_STEP = 5;
     private static final int EXPORT = 1, IMPORT = 2, BACKDROP = 3;
     private PUi.Setting backdropRow;
-    private static final String[][] SHIFT_WORDS = {{"Spacing across", "Closer", "Wider"}, {"Spacing up and down", "Closer", "Wider"},
-            {"Offset across", "Left", "Right"}, {"Offset up and down", "Up", "Down"}};
+    private static final String[][] SHIFT_WORDS = {{"横向间距", "靠近", "分开"}, {"上下间距", "靠近", "分开"},
+            {"横向偏移", "剩余", "右侧"}, {"上下偏移", "上移", "下移"}};
 
     private TouchControls preview;
     private PUi.Setting shownRow, gamesRow, colorsRow, skinRow, feelRow;
@@ -154,7 +154,7 @@ public final class TouchPage extends Activity {
         show.addView(button.view);
 
         LinearLayout look = card(content, ui(TouchPage.this, R.string.look_group));
-        look.addView(slider("scale", "Size", "scale", ControllerSettings.SIZE, ControllerSettings.SIZE_LO, ControllerSettings.SIZE_HI));
+        look.addView(slider("scale", "大小", "scale", ControllerSettings.SIZE, ControllerSettings.SIZE_LO, ControllerSettings.SIZE_HI));
         look.addView(slider("layers", ui(TouchPage.this, R.string.controls_opacity), "opacity", ControllerSettings.OPACITY, 10, 100));
         look.addView(toggle("aspect", ui(TouchPage.this, R.string.controls_fit_to_screen), ui(TouchPage.this, R.string.controls_shrinks_the_controls_on_a_short), "fit", ControllerSettings.FIT).view);
         if (titleId == null) {   // the spacing and the colours are for every game
@@ -167,14 +167,14 @@ public final class TouchPage extends Activity {
 
         LinearLayout feel = card(content, ui(TouchPage.this, R.string.label_feel));
         feel.addView(toggle("haptics", ui(TouchPage.this, R.string.controls_vibrate_on_press), null, "haptics", ControllerSettings.HAPTICS).view);
-        feelRow = row("haptics", "Vibration", feelLabel(), v -> pressFeel()).chevron(this);
+        feelRow = row("haptics", "振动", feelLabel(), v -> pressFeel()).chevron(this);
         feel.addView(feelRow.view);
-        feel.addView(slider("haptics", "Vibration strength", PressFeel.STRENGTH, PressFeel.STRENGTH_DEFAULT, 10, 100));
+        feel.addView(slider("haptics", "振动强度", PressFeel.STRENGTH, PressFeel.STRENGTH_DEFAULT, 10, 100));
         feel.addView(toggle("beside", ui(TouchPage.this, R.string.controls_touch_beside_the_buttons), ui(TouchPage.this, R.string.controls_goes_to_the_games_touch_screen), "beside", ControllerSettings.BESIDE).view);
         feel.addView(stickRow(false));
         feel.addView(stickRow(true));
-        feel.addView(toggle("controller", "Invert right stick up / down", "Up looks down in games", "invert_y", ControllerSettings.INVERT).view);
-        feel.addView(toggle("controller", "Invert right stick left / right", "Left looks right in games", "invert_x", ControllerSettings.INVERT).view);
+        feel.addView(toggle("controller", "反转右摇杆上下", "在游戏中向上看是向下", "invert_y", ControllerSettings.INVERT).view);
+        feel.addView(toggle("controller", "反转右摇杆左右", "在游戏中向左看向右", "invert_x", ControllerSettings.INVERT).view);
         feel.addView(slider("motion", ui(TouchPage.this, R.string.controls_swipe_sensitivity), "swipe", ControllerSettings.SWIPE, 25, 300));
 
         if (titleId != null) {   // a game's page: its own settings go, every game's stay
@@ -245,12 +245,12 @@ public final class TouchPage extends Activity {
 
     /** A stick mode's value: what it does */
     private static String stickLabel(int m) {
-        return m == StickFloat.FLOATING ? "Floating: it comes to your thumb near it" : m == StickFloat.HIDDEN ? "Hidden: anywhere on its half, drawn under your thumb"
-                : m == StickFloat.SWIPE ? "Swipe: turns the camera as you swipe its half" : "Fixed: where it is drawn";
+        return m == StickFloat.FLOATING ? "浮动：它会来到你附近的拇指处" : m == StickFloat.HIDDEN ? "隐藏：在它所在的那半边任意位置触摸，摇杆会显示在拇指下方"
+                : m == StickFloat.SWIPE ? "滑动：在其半区滑动时转动视角" : "固定：在绘制位置";
     }
 
     /** Games with their own layout's value: how many */
-    private static String gamesLabel(int n) { return n == 0 ? "None" : n == 1 ? "1 game" : n + " games"; }
+    private static String gamesLabel(int n) { return n == 0 ? "无" : n == 1 ? "1 game" : n + " games"; }
 
     /** Games with their own layout: each by name; open one to reset it, so it uses the layout for all games again */
     private void games() {
@@ -288,12 +288,12 @@ public final class TouchPage extends Activity {
     }
 
     /** Hide after no touch's value */
-    private static String afterLabel(int s) { return s <= 0 ? "Off" : "After " + s + " s. Tap the screen to bring it back"; }
+    private static String afterLabel(int s) { return s <= 0 ? "关闭" : "After " + s + " 秒。点按屏幕可将其带回"; }
 
     /** Show's value: what each choice does */
     private static String modeLabel(int m) {
-        return m == TouchControls.MODE_AUTO ? "Auto: hides when you use a controller, back when it disconnects"
-                : m == TouchControls.MODE_ON ? "On: also while you use a controller" : "Off: never shown";
+        return m == TouchControls.MODE_AUTO ? "自动：使用控制器时隐藏，断开时回来"
+                : m == TouchControls.MODE_ON ? "开启：使用手柄时也显示" : "关闭：永不显示";
     }
 
     /** The preview: the controls laid out for the game's window in landscape (so for the layout a game gets), drawn smaller, at most 480 dp wide */
@@ -381,10 +381,10 @@ public final class TouchPage extends Activity {
     private String feelLabel() {
         String f = PressFeel.preset(prefs().getString(r(PressFeel.FEEL), PressFeel.SYSTEM));
         java.util.List<PressFeel.Step> steps = PressFeel.steps(f, ownSteps());
-        String s = PressFeel.CUSTOM.equals(f) ? "Your own: " + PressFeel.describe(steps) : PressFeel.name(f);
+        String s = PressFeel.CUSTOM.equals(f) ? "你自己的：" + PressFeel.describe(steps) : PressFeel.name(f);
         int way = PressHaptics.way(PressHaptics.vibrator(this), steps);
-        return way == PressHaptics.PREDEFINED ? s + ". This phone plays each step as its own tick, click, heavy click, thud or pop; Vibration strength does not change them"
-                : way == PressHaptics.PULSES ? s + ". This phone plays each step as a short pulse" : s;
+        return way == PressHaptics.PREDEFINED ? s + "。这台手机将每一步都播放为各自的滴答、点击、重点击、闷响或砰声；振动强度不会改变它们"
+                : way == PressHaptics.PULSES ? s + "。这台手机将每一步播放为短脉冲" : s;
     }
 
     private String ownSteps() { return prefs().getString(r(PressFeel.OWN), null); }
@@ -397,14 +397,14 @@ public final class TouchPage extends Activity {
     }
 
     private void pressFeel() {
-        new dev.peanuts.ui.Sheet(this).setTitle("Vibration")   // no message: a message hides the list
+        new dev.peanuts.ui.Sheet(this).setTitle("振动")   // no message: a message hides the list
                 .setSingleChoiceItems(PressFeel.PRESET_NAMES, PressFeel.index(prefs().getString(r(PressFeel.FEEL), PressFeel.SYSTEM)), (d, k) -> {
                     if (PressFeel.CUSTOM.equals(PressFeel.PRESETS[k])) { d.dismiss(); ownFeel(); return; }
                     prefs().edit().putString(k(PressFeel.FEEL), PressFeel.PRESETS[k]).commit();
                     tryFeel(PressFeel.steps(PressFeel.PRESETS[k], null));
                     feelRow.value(feelLabel());
                     preview.reload();
-                }).setPositiveButton("Done", null).show();
+                }).setPositiveButton("完成", null).show();
     }
 
     /** Your own: up to PressFeel.MAX_STEPS steps, each a kind, its strength and (after the first) the wait before it; Try it plays them, Save keeps them */
@@ -423,31 +423,31 @@ public final class TouchPage extends Activity {
         Runnable[] build = new Runnable[1];
         build[0] = () -> {
             box.removeAllViews();
-            box.text("Up to " + PressFeel.MAX_STEPS + " steps, played one after the other on each press. Your phone's motor decides how each kind feels.");
+            box.text("最多 " + PressFeel.MAX_STEPS + " 步，每次按压依次播放。手机马达决定每种感觉如何。");
             for (int i = 0; i < steps.size(); i++) {
                 int[] s = steps.get(i);
                 int at = i;
                 box.group(dev.peanuts.ui.Sheet.heading(this, "Step " + (i + 1)));
-                PUi.Setting kind = row("haptics", "Kind", PressFeel.KIND_NAMES[s[0]], null);
+                PUi.Setting kind = row("haptics", "类型", PressFeel.KIND_NAMES[s[0]], null);
                 kind.view.setOnClickListener(v -> new dev.peanuts.ui.Sheet(this).setTitle("Step " + (at + 1)).setSingleChoiceItems(PressFeel.KIND_NAMES, s[0], (d, w) -> {
                     s[0] = w; kind.value(PressFeel.KIND_NAMES[w]); d.dismiss(); tryFeel(made.get());
-                }).setNegativeButton("Cancel", null).show());
+                }).setNegativeButton("取消", null).show());
                 box.row(kind.view);
-                box.under(dev.peanuts.ui.Sheet.slider(this, "Strength", strengths, Math.max(0, Math.min(9, Math.round(s[1] / 10f) - 1)), null, null, w -> s[1] = (w + 1) * 10));
-                if (i > 0) box.under(dev.peanuts.ui.Sheet.slider(this, "Wait before it", waits, Math.min(waits.length - 1, s[2] / 20), null, null, w -> s[2] = w * 20));
-                if (steps.size() > 1) box.row(row("trash", "Remove step " + (i + 1), null, v -> { steps.remove(at); build[0].run(); }).view);
+                box.under(dev.peanuts.ui.Sheet.slider(this, "强度", strengths, Math.max(0, Math.min(9, Math.round(s[1] / 10f) - 1)), null, null, w -> s[1] = (w + 1) * 10));
+                if (i > 0) box.under(dev.peanuts.ui.Sheet.slider(this, "在它之前等待", waits, Math.min(waits.length - 1, s[2] / 20), null, null, w -> s[2] = w * 20));
+                if (steps.size() > 1) box.row(row("trash", "移除步骤 " + (i + 1), null, v -> { steps.remove(at); build[0].run(); }).view);
             }
-            if (steps.size() < PressFeel.MAX_STEPS) box.row(row("add", "Add a step", null, v -> { steps.add(new int[] {0, 100, 40}); build[0].run(); }).view);
-            box.row(row("haptics", "Try it", null, v -> tryFeel(made.get())).view);
+            if (steps.size() < PressFeel.MAX_STEPS) box.row(row("add", "添加一步", null, v -> { steps.add(new int[] {0, 100, 40}); build[0].run(); }).view);
+            box.row(row("haptics", "试一试", null, v -> tryFeel(made.get())).view);
         };
         build[0].run();
         android.widget.ScrollView scroll = new android.widget.ScrollView(this);
         scroll.addView(box);
-        new dev.peanuts.ui.Sheet(this).setTitle("Your own vibration").setView(scroll).setPositiveButton("Save", (d, w) -> {
+        new dev.peanuts.ui.Sheet(this).setTitle("你自己的振动").setView(scroll).setPositiveButton("保存", (d, w) -> {
             prefs().edit().putString(k(PressFeel.OWN), PressFeel.write(made.get())).putString(k(PressFeel.FEEL), PressFeel.CUSTOM).commit();
             feelRow.value(feelLabel());
             preview.reload();
-        }).setNegativeButton("Cancel", null).show();
+        }).setNegativeButton("取消", null).show();
     }
 
     // ---- Editor background (EditorBackdrop): the last game played, a picture of your own, or none ----
@@ -526,7 +526,7 @@ public final class TouchPage extends Activity {
                     byte[] f = bytes(u);
                     if (f == null) {   // over Pnc.MAX_FILE: only an ARMSX2 backup (save states and all) is read, streamed for its touch profiles
                         try (InputStream s = getContentResolver().openInputStream(u)) { f = s == null ? null : Pnc.armsx2Backup(s); }
-                        if (f == null) throw new IllegalArgumentException("It is larger than " + (Pnc.MAX_FILE >> 20) + " MB: not an on-screen controller's file.");
+                        if (f == null) throw new IllegalArgumentException("它大于 " + (Pnc.MAX_FILE >> 20) + " MB: not an on-screen controller's file.");
                     }
                     in.add(new Pnc.Input(fileName(u), f));
                 }
@@ -616,7 +616,7 @@ public final class TouchPage extends Activity {
             runOnUiThread(() -> {
                 if (isDestroyed() || isFinishing()) return;
                 if (w != null) { failed(ui(TouchPage.this, R.string.controls_the_file_was_not_imported), ui(TouchPage.this, R.string.controls_it_could_not_be_kept_on, w)); return; }
-                getIntent().putExtra("import_toast", ui(TouchPage.this, R.string.controls_imported_and_in_use, b.layout == null ? "Skin" : "Layout"));
+                getIntent().putExtra("import_toast", ui(TouchPage.this, R.string.controls_imported_and_in_use, b.layout == null ? "皮肤" : "布局"));
                 recreate();
             });
         }, "controls-import").start();
@@ -639,7 +639,7 @@ public final class TouchPage extends Activity {
                     SkinZip.Skin k = skin(root, s.getKey(), s.getValue());
                     if (kitGame != null && SkinZip.installed(root, k.folder)) {   // a skin of that name is on the device: the game uses it, it is not replaced
                         SkinZip.discard(root);
-                        b.left.add("its skin " + k.name + " (one of that name is on this device)");
+                        b.left.add("its skin " + k.name + "（此设备上已有同名皮肤）");
                     } else SkinZip.commit(root, k);
                     folders.put(s.getKey(), k.folder);
                 }
@@ -698,11 +698,11 @@ public final class TouchPage extends Activity {
                 List<Pnc.Input> in = new ArrayList<>();
                 in.add(new Pnc.Input(f.getName(), java.nio.file.Files.readAllBytes(f.toPath())));
                 Pnc.Bundle read = Pnc.read(in, "", 0f, 0f);
-                if (read.screensOnly) { notes.add(f.getName() + " is a converted layout, not a Peanuts .pnc"); continue; }
+                if (read.screensOnly) { notes.add(f.getName() + " 是转换后的布局，不是 Peanuts .pnc"); continue; }
                 games.add(Pnc.forGame(read, id));
             } catch (IOException | RuntimeException e) {
                 android.util.Log.w("nxnative", "on-screen controls: kit layout " + f.getName() + " not read: " + e);
-                notes.add(f.getName() + " could not be read (" + (e.getMessage() != null ? e.getMessage() : String.valueOf(e)) + ")");
+                notes.add(f.getName() + " 无法读取（" + (e.getMessage() != null ? e.getMessage() : String.valueOf(e)) + ")");
             }
         }
         List<ControlsDoc> layouts = KitLayouts.collect(games, id);   // taken out of the bundles: what stays is their settings and skins

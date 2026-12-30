@@ -42,7 +42,7 @@ public final class BuildQueue {
     public static final class Item {
         public final int id, batch;
         public final BuildRequest request;
-        /** The player's "Build anyway" for this request (P1): kept with it, never inferred */
+        /** The player's "仍要构建" for this request (P1): kept with it, never inferred */
         public final boolean buildAnyway;
         public String state = WAITING, code = "", message = "", step = "";
         public long added, started, ended;
@@ -177,8 +177,8 @@ public final class BuildQueue {
         }
         if (total == 0) return "";
         StringBuilder s = new StringBuilder();
-        if (stopped.isEmpty()) s.append(total == 1 ? "The game is ready to play." : total == 2 ? "Both games are ready to play." : "All " + total + " games are ready to play.");
-        else s.append(ready == 0 ? (total == 1 ? "The game is not ready." : "None of the " + total + " games is ready.") : ready + " of " + total + " games are ready to play.");
+        if (stopped.isEmpty()) s.append(total == 1 ? "游戏已可游玩。" : total == 2 ? "两个游戏都已可游玩。" : "All " + total + " games are ready to play.");
+        else s.append(ready == 0 ? (total == 1 ? "游戏尚未就绪。" : "这些游戏中没有一个" + total + " games is ready.") : ready + " of " + total + " games are ready to play.");
         for (Item i : stopped) {
             String why = firstLine(i.message);
             s.append(' ').append(i.name()).append(BuildListener.CANCELLED.equals(i.code) ? " was stopped." : " stopped" + (why.isEmpty() ? "." : ": " + withStop(why)));
@@ -368,7 +368,7 @@ public final class BuildQueue {
             if (i.tries >= MAX_TRIES) {
                 i.state = STOPPED;
                 i.code = BuildListener.OTHER;
-                i.message = "The app ended " + i.tries + " times while building " + i.name() + ", so the queue went on without it. Its build log says how far it got. Tap Retry to build it again.";
+                i.message = "应用结束了 " + i.tries + " times while building " + i.name() + "，因此队列跳过它继续。其构建日志说明了它进行到哪一步。点「重试」可重新构建。";
                 items.add(firstOpen(), i);
             } else {
                 i.state = WAITING;
@@ -513,13 +513,13 @@ public final class BuildQueue {
 
     /** The wait in words, for the notification and the Up next card: why, and that it goes on by itself */
     public static String waitText(String reason) {
-        if (WAIT_HEAT.equals(reason)) return "The phone is hot. The next build starts when it has cooled down.";
-        if (WAIT_BATTERY.equals(reason)) return "The battery is low. The next build starts when the phone charges.";
-        if (WAIT_GAME.equals(reason)) return "A game is running. The next build starts when you close it.";
-        if (WAIT_MODS.equals(reason)) return "A build with mods is running. The next build starts when it has finished.";
-        if (WAIT_PACK.equals(reason)) return "Import pack is working on the next game. Its build starts when the import has finished.";
-        if (WAIT_CHARGER.equals(reason)) return "Only while charging is on. The next build starts when the phone charges.";
-        if (WAIT_NIGHT.equals(reason)) return "Overnight is on. The next build starts at " + NIGHT_FROM + ":00.";
+        if (WAIT_HEAT.equals(reason)) return "手机发热。冷却后会开始下一次构建。";
+        if (WAIT_BATTERY.equals(reason)) return "电量低。手机充电后会开始下一次构建。";
+        if (WAIT_GAME.equals(reason)) return "有游戏正在运行。关闭它后会开始下一次构建。";
+        if (WAIT_MODS.equals(reason)) return "带模组的构建正在运行。完成后会开始下一次构建。";
+        if (WAIT_PACK.equals(reason)) return "导入包正在处理下一个游戏。导入完成后会开始其构建。";
+        if (WAIT_CHARGER.equals(reason)) return "「仅在充电时」已开启。手机充电后会开始下一次构建。";
+        if (WAIT_NIGHT.equals(reason)) return "「夜间」已开启。下一次构建将于 " + NIGHT_FROM + ":00.";
         return "";
     }
 
@@ -540,7 +540,7 @@ public final class BuildQueue {
         return Math.max(0, at.getTimeInMillis() - now.getTimeInMillis());   // before NIGHT_FROM on the same day: night() covers the hours after midnight
     }
 
-    /** The ms until a queue that waits for this reason goes on, for Up next's "All done at about": the night's start; -1 while it waits for the charger (when is the player's); 0 for the short waits */
+    /** The ms until a queue that waits for this reason goes on, for Up next's "全部完成时间约为": the night's start; -1 while it waits for the charger (when is the player's); 0 for the short waits */
     public static long startsIn(String reason, java.util.Calendar now) {
         if (WAIT_CHARGER.equals(reason) || WAIT_BATTERY.equals(reason)) return -1;
         return WAIT_NIGHT.equals(reason) ? untilNight(now) : 0;

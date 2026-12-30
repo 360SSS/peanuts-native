@@ -690,13 +690,13 @@ public final class Pnc {
         return t.startsWith("\uFEFF") ? t.substring(1) : t;
     }
 
-    /** A file's name without its folder and type ("Thumbs.touch.json" → "Thumbs"); "Skin" when nothing is left */
+    /** A file's name without its folder and type ("Thumbs.touch.json" → "Thumbs"); "皮肤" when nothing is left */
     static String stem(String name) {
         String n = name.substring(Math.max(name.lastIndexOf('/'), name.lastIndexOf('\\')) + 1);
         String lower = n.toLowerCase(Locale.ROOT);
         for (String t : new String[] {".touch.json", ".zip", ".pnc", ".json", ".cfg"}) if (lower.endsWith(t)) { n = n.substring(0, n.length() - t.length()); break; }
         n = n.trim();
-        return n.isEmpty() ? "Skin" : n;
+        return n.isEmpty() ? "皮肤" : n;
     }
 
     /** A zip's files by their path, read with limits (MAX_ENTRIES, MAX_UNPACKED, a picture SkinZip.MAX_PICTURE, any other file MAX_TEXT) */

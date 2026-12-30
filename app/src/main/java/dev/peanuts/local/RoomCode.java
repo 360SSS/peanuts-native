@@ -106,19 +106,19 @@ public final class RoomCode {
     /** The sentence under the Join field when it holds no room code or LAN address, else null */
     public static String joinError(String input) {
         String t = input == null ? "" : input.trim();
-        if (t.isEmpty()) return "Type the room code or the address the host sees.";
+        if (t.isEmpty()) return "输入房间代码或房主看到的地址。";
         if (t.indexOf('.') >= 0) {
             Endpoint a = address(t);
-            if (a == null || a.ip >>> 24 == 0 || a.ip >>> 28 >= 14) return "That address is not complete. It looks like 192.168.x.y.";
-            return lan(a.ip) ? null : "That address is on the internet, not on this Wi-Fi.";
+            if (a == null || a.ip >>> 24 == 0 || a.ip >>> 28 >= 14) return "该地址不完整。应类似 192.168.x.y。";
+            return lan(a.ip) ? null : "该地址在互联网上，不在此 Wi-Fi 上。";
         }
         String s = normalize(t);
-        if (s == null) return "That code has a letter codes don't use. Check it with the host.";
-        if (s.length() == 16) return "That's an online room code. Online play comes later.";
-        if (s.length() < 5 || s.length() > 12) return "Room codes have 5 to 12 characters.";
+        if (s == null) return "该代码包含房间代码不会使用的字母。请向房主确认。";
+        if (s.length() == 16) return "那是在线房间码。联机游玩稍后推出。";
+        if (s.length() < 5 || s.length() > 12) return "房间代码为 5 到 12 个字符。";
         Endpoint e = decode(s);
-        if (e == null) return "That isn't a room code. Check it with the host.";
-        return lan(e.ip) ? null : "That address is on the internet, not on this Wi-Fi.";
+        if (e == null) return "那不是房间代码。请与房主核对。";
+        return lan(e.ip) ? null : "该地址在互联网上，不在此 Wi-Fi 上。";
     }
 
     private static Endpoint parse(String input) {

@@ -63,7 +63,7 @@ public final class PlayersList {
             case BY_SYSTEM: return "The connection to the room ended.";
             case DESTROYED_BY_USER: return host ? "You closed the room." : "The host closed the room.";
             case DESTROYED_BY_SYSTEM: return "The room closed.";
-            case REJECTED: return "Removed by the host.";
+            case REJECTED: return "已被房主移除。";
             case SIGNAL_LOST: return "Lost the connection to the room. Is the host's screen on and on the same Wi-Fi?";
             default: return "Local play ended.";
         }
@@ -73,7 +73,7 @@ public final class PlayersList {
     public static String heading(RoomState r) {
         if (r.host) return "In your room";
         RoomState.Node h = r.node(0);
-        return h == null || h.name.isEmpty() ? "In the room" : h.name + "'s room";
+        return h == null || h.name.isEmpty() ? "In the room" : h.name + " 的房间";
     }
 
     /** "3 of 8" beside the heading, null while the room's size is not known */

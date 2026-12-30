@@ -8,7 +8,7 @@ import java.util.Map;
  * Why the game's process (":game") ended, in one plain sentence for the launcher's notice (ExitWatch; pure Java: packer/tests/test_android_exitnotice.py runs it on
  * the JVM). Three sources are combined: the run's exit record (last-exit.txt in the app's files: GameActivity writes "state=running" at the start and "state=stopped"
  * on Stop; the uncaught-exception handler appends "state=java", nxlaunch.c's signal handler "state=native", the host's return "state=host_exit"), Android's
- * ApplicationExitInfo for that process, and the end of the run's log (the host's "CRASH sig=", "FATAL" and "GPU hang" lines). Keys are "key=value" lines, the last of a
+ * ApplicationExitInfo for that process, and the end of the run's log (the host's "CRASH sig=", "FATAL" and "GPU 挂死" lines). Keys are "key=value" lines, the last of a
  * key wins (the record is only appended to).
  */
 final class ExitNotice {
@@ -20,21 +20,21 @@ final class ExitNotice {
     /** No ApplicationExitInfo was found for the run's process */
     static final int NONE = -1;
 
-    static final String TITLE = "The game stopped unexpectedly";
-    static final String MEANING_TITLE = "What it means";
+    static final String TITLE = "游戏意外停止";
+    static final String MEANING_TITLE = "含义";
 
-    static final String JAVA = "The app ran into an error and had to close the game.";
-    static final String NATIVE = "The game ran into an error and crashed.";
-    static final String FATAL = "The game reached something the app cannot handle yet, so it was stopped.";
-    static final String GPU = "The GPU driver stopped responding, so the game had to close.";
-    static final String MEMORY = "Android closed it: the phone ran out of memory. Closing other apps before playing can help.";
-    static final String MEMORY_BG = "Android closed it while it was in the background: the phone ran out of memory. Unsaved progress is lost.";
-    static final String KILLED = "Android closed it without saying why. This is often for memory: closing other apps before playing can help.";
-    static final String ANR_TEXT = "Android closed it because it stopped responding.";
-    static final String RESOURCES = "Android closed it for using too much of the phone's resources.";
-    static final String PERMISSION = "Android closed it because one of the app's permissions changed.";
-    static final String HOST_ERROR = "The game ended with an error.";
-    static final String UNKNOWN_TEXT = "It closed without saying why.";
+    static final String JAVA = "应用遇到错误，不得不关闭游戏。";
+    static final String NATIVE = "游戏遇到错误并崩溃了。";
+    static final String FATAL = "游戏遇到了应用尚无法处理的内容，因此已停止。";
+    static final String GPU = "GPU 驱动停止响应，因此游戏不得不关闭。";
+    static final String MEMORY = "Android 关闭了它：手机内存不足。游玩前关闭其他应用可能有帮助。";
+    static final String MEMORY_BG = "Android 在后台时关闭了它：手机内存不足。未保存的进度已丢失。";
+    static final String KILLED = "Android 未说明原因就关闭了它。这通常是内存原因：游玩前关闭其他应用可能有帮助。";
+    static final String ANR_TEXT = "Android 因其无响应而关闭了它。";
+    static final String RESOURCES = "Android 因其占用过多手机资源而关闭了它。";
+    static final String PERMISSION = "Android 因本应用的一项权限发生变化而关闭了它。";
+    static final String HOST_ERROR = "游戏以错误结束。";
+    static final String UNKNOWN_TEXT = "它在没有说明原因的情况下关闭了。";
 
     /** The record's keys (last value wins); an empty map for no record */
     static Map<String, String> parse(String text) {
@@ -88,7 +88,7 @@ final class ExitNotice {
     static String cause(Map<String, String> rec, int reason, int status, String desc, boolean background, String logTail) {
         if (!pending(rec)) return null;
         String st = rec.get("state"), log = logTail == null ? "" : logTail;
-        boolean gpu = log.contains("GPU hang") || log.contains("VK_ERROR_DEVICE_LOST") || log.contains("device lost");
+        boolean gpu = log.contains("GPU 挂死") || log.contains("VK_ERROR_DEVICE_LOST") || log.contains("device lost");
         boolean crashLine = log.contains("CRASH sig="), fatal = log.contains("FATAL ");
         boolean oomLine = log.toLowerCase(Locale.ROOT).contains("out of memory");
         // What the player did or an update: no notice
@@ -125,8 +125,8 @@ final class ExitNotice {
 
     /** The same with the log's likely cause (LogDigest.likely: what a line of the log means, from packer/log_rules.tsv), when one was found */
     static String message(String name, String cause, String likely) {
-        String n = name == null || name.isEmpty() || name.equals("null") ? "The game" : name;
-        return n + ": " + cause + (likely == null || likely.isEmpty() ? "" : "\n\nLikely cause: " + likely) + "\n\nShare log sends the log of that run, which says more.";
+        String n = name == null || name.isEmpty() || name.equals("null") ? "游戏" : name;
+        return n + ": " + cause + (likely == null || likely.isEmpty() ? "" : "\n\n可能原因：" + likely) + "\n\n「分享日志」会发送那次运行的日志，其中信息更多。";
     }
 
     /**
@@ -134,11 +134,11 @@ final class ExitNotice {
      * error's id, which the log's digest and the issue it is reported in start with
      */
     static String errorMessage(String name, String player, String todo, String id) {
-        String n = name == null || name.isEmpty() || name.equals("null") ? "The game" : name;
-        return n + ": " + player + (todo == null || todo.isEmpty() ? "" : "\n\n" + todo) + "\n\nCode: " + id + ". Share log sends the log of that run, which says more.";
+        String n = name == null || name.isEmpty() || name.equals("null") ? "游戏" : name;
+        return n + ": " + player + (todo == null || todo.isEmpty() ? "" : "\n\n" + todo) + "\n\nCode: " + id + "。「分享日志」会发送该次运行的日志，其中有更多说明。";
     }
 
-    /** The "What it means" dialog text: the plain-words meaning, with the technical cause below it */
+    /** The "含义" dialog text: the plain-words meaning, with the technical cause below it */
     static String meaningMessage(String meaning, String cause) {
         if (meaning == null || meaning.isEmpty()) return cause == null ? "" : cause;
         if (cause == null || cause.isEmpty() || cause.equals(meaning)) return meaning;
@@ -155,7 +155,7 @@ final class ExitNotice {
         int n = 0;
         for (String s : l) {
             if (s.trim().isEmpty()) continue;
-            if (n++ == maxLines) { b.append("[RED] crash: ... ").append(l.length - maxLines).append(" more lines\n"); break; }
+            if (n++ == maxLines) { b.append("[RED] crash: ... ").append(l.length - maxLines).append(" 更多行\n"); break; }
             b.append("[RED] crash: ").append(s).append('\n');
         }
         return b.toString();
@@ -167,14 +167,14 @@ final class ExitNotice {
         return s.replace('\n', ' ').replace('\r', ' ');
     }
 
-    static final String SHARE_TAIL = "Share log sends the log of that run, which says more.";
+    static final String SHARE_TAIL = "「分享日志」会发送那次运行的日志，其中信息更多。";
 
     /** The notice's words when its button is Share or send (peanuts-native.dev or another app) */
-    static String siteWords(String text) { return text.replace(SHARE_TAIL, "Share or send gives the log of that run, which says more, to peanuts-native.dev or another app."); }
+    static String siteWords(String text) { return text.replace(SHARE_TAIL, "「分享或发送」会将该次运行的日志（其中有更多说明）提供给 peanuts-native.dev 或另一个应用。"); }
 
     /** A report note from the notice: its first paragraph ("<game>: <what happened>"), at most 300 characters */
     static String noteOf(String text) {
         String first = text == null ? "" : text.split("\n\n", 2)[0].trim();
-        return first.isEmpty() ? null : "Game stopped: " + (first.length() > 300 ? first.substring(0, 300) : first);
+        return first.isEmpty() ? null : "游戏已停止：" + (first.length() > 300 ? first.substring(0, 300) : first);
     }
 }

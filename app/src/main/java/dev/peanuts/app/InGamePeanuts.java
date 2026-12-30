@@ -104,7 +104,7 @@ final class InGamePeanuts {
     private static String settings(Activity a, String id) {
         StringBuilder s = new StringBuilder();
         int cap = caps == null ? -1 : caps.current();
-        if (cap == 0) s.append("the game's own frame rate"); else if (cap > 0) s.append(cap).append(" fps limit");
+        if (cap == 0) s.append("游戏自身帧率"); else if (cap > 0) s.append(cap).append(" fps limit");
         int p = Power.profile(a), g = Power.goal();
         if (p >= 0) s.append(s.length() > 0 ? ", " : "").append(Power.NAMES[p]);
         if (g > 0) s.append(s.length() > 0 ? ", " : "").append(ui(a, R.string.screens_play_for_2)).append(dev.peanuts.ui.GameStats.duration(g));
@@ -179,7 +179,7 @@ final class InGamePeanuts {
                 }
                 now = fps;
                 if (limited()) nowSaved = Prefs.paceCap(a, id);
-                Native.note("battery target: frame rate cap " + (fps == 0 ? "the game's own" : fps + " fps") + (keep ? "" : " (the goal)"));
+                Native.note("battery target: frame rate cap " + (fps == 0 ? "游戏自身的" : fps + " fps") + (keep ? "" : "（目标）"));
             } catch (UnsatisfiedLinkError e) { now = fps; }
         }
     }

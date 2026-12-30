@@ -779,7 +779,7 @@ public final class BottomPanel extends Presentation {
         exNowBox.setVisibility(now ? View.VISIBLE : View.GONE);
         if (now) exNow.setText(e.value);
         exChips.setVisibility(row && e.deflt != null ? View.VISIBLE : View.GONE);
-        if (e.deflt != null) exDefault.setText(AppText.display(getContext(), "App default") + ": " + e.deflt);
+        if (e.deflt != null) exDefault.setText(AppText.display(getContext(), "应用默认值") + ": " + e.deflt);
         bindKeys(e);
         exList.removeAllViews();
         exList.setVisibility(row ? View.GONE : View.VISIBLE);
@@ -926,7 +926,7 @@ public final class BottomPanel extends Presentation {
             pill.setPadding(PUi.dp(c, 10), PUi.dp(c, 5), PUi.dp(c, 10), PUi.dp(c, 5));
             cardMark.addView(pill, PUi.wrap());
         } else {
-            boolean danger = k.kind == BottomScreen.Card.K_NO_PROFILE || (!"Build needed".equals(k.state) && !"Kit available".equals(k.state));
+            boolean danger = k.kind == BottomScreen.Card.K_NO_PROFILE || (!"待构建".equals(k.state) && !"有可用工具包".equals(k.state));
             TextView pill = PUi.text(c, k.state, 12, danger ? R.color.pn_danger : R.color.pn_on_primary, 700);
             pill.setSingleLine(true);
             pill.setBackground(ThemeParts.surface(c, danger ? ThemeParts.Part.PILL : ThemeParts.Part.PRIMARY, PUi.col(c, danger ? R.color.pn_danger_tint : R.color.pn_primary), PUi.dp(c, 999), 0, 0));
@@ -984,20 +984,20 @@ public final class BottomPanel extends Presentation {
         int days = daysBetween(then, now);
         if (days <= 0) return "TODAY";
         if (days == 1) return "YESTERDAY";
-        if (days < 7) return days + "D AGO";
+        if (days < 7) return days + "天前";
         return new java.text.SimpleDateFormat("MMM d", java.util.Locale.US).format(new java.util.Date(at)).toUpperCase(java.util.Locale.US);
     }
 
-    /** "Last played yesterday" and the like; empty if never */
+    /** "昨天游玩过" and the like; empty if never */
     private static String played(long at) {
         if (at <= 0) return "";
         Calendar now = Calendar.getInstance(), then = Calendar.getInstance();
         then.setTimeInMillis(at);
         int days = daysBetween(then, now);
-        if (days <= 0) return "Last played today";
-        if (days == 1) return "Last played yesterday";
-        if (days < 7) return "Last played " + days + " days ago";
-        return "Last played on " + java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(new java.util.Date(at));
+        if (days <= 0) return "今天上次游玩";
+        if (days == 1) return "昨天游玩过";
+        if (days < 7) return "上次游玩 " + days + " days ago";
+        return "上次游玩于 " + java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(new java.util.Date(at));
     }
 
     private static int daysBetween(Calendar a, Calendar b) {

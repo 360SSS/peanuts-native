@@ -108,7 +108,7 @@ public final class Hud {
     /** The GPU driver's name for the DRV row (null: the system driver) */
     public static void driver(String label) {
         String s = FrameStats.shortDriver(label);
-        driver = s.isEmpty() ? "System" : s;
+        driver = s.isEmpty() ? "跟随系统" : s;
     }
 
     /** One row: its group (0 the frames, 1 the phone, 2 the driver), label, value, icon (IconSpan, -1 none) and value colour; {@code hist} is the histogram's placeholder */
@@ -179,9 +179,9 @@ public final class Hud {
             if (!Float.isNaN(w)) rows.add(row(1, ui(c, R.string.screens_power), (charging ? "+" : "") + fmt("%.1f W", w), IconSpan.POWER, 0));
         }
         String battery = FrameStats.batteryText(has.test("battery"), batTemp, batLevel);
-        if (!battery.isEmpty()) rows.add(row(1, "Battery", battery, IconSpan.BATTERY, FrameStats.batteryLevel(batTemp)));
+        if (!battery.isEmpty()) rows.add(row(1, "电池", battery, IconSpan.BATTERY, FrameStats.batteryLevel(batTemp)));
         // Game: the app's own resident memory; RAM: the phone's used / total (" low" when it runs short)
-        if (has.test("gamemem") && rss >= 0) rows.add(row(1, "Game", fmt("%.1f GB", rss / GIB), IconSpan.GAME, 0));
+        if (has.test("gamemem") && rss >= 0) rows.add(row(1, "游戏", fmt("%.1f GB", rss / GIB), IconSpan.GAME, 0));
         if (has.test("ram")) {
             if (memTotal > 0) rows.add(row(1, ui(c, R.string.screens_ram), fmt("%.1f / %.1f GB", (memTotal - memAvail) / GIB, memTotal / GIB) + (memLow ? ui(c, R.string.screens_low) : ""), IconSpan.RAM,
                     FrameStats.ramLevel(memTotal - memAvail, memTotal, memLow)));
@@ -443,7 +443,7 @@ public final class Hud {
             float low = FrameStats.onePercentLowFps(frames, n);
             if (!Float.isNaN(low)) {
                 if (s.length() > 0) s.append('\u2002');
-                put(s, "1% low", GREY, SECONDARY_SIZE, false);
+                put(s, "1% 低帧", GREY, SECONDARY_SIZE, false);
                 put(s, String.format(Locale.ROOT, "%.0f", low), secondary(FrameStats.lowLevel(low, target)), SECONDARY_SIZE, false);
             }
         }

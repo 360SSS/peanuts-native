@@ -13,7 +13,7 @@ import java.util.List;
 final class LookText {
     private LookText() {}
 
-    static final String HOME = SettingKeys.HOME, THEME = SettingKeys.THEME, LANGUAGE = SettingKeys.LANGUAGE, GROUP = "Look";
+    static final String HOME = SettingKeys.HOME, THEME = SettingKeys.THEME, LANGUAGE = SettingKeys.LANGUAGE, GROUP = "外观";
 
     static int titleId(String key) {
         key = SettingKeys.id(key);
@@ -24,7 +24,7 @@ final class LookText {
             case THEME: return R.string.look_theme;
             case LANGUAGE: return R.string.ui_language_title;
             case SettingKeys.FRAME_RATE_CAP: return R.string.setting_frame_rate_cap_title;
-            case "Frame rate": return R.string.setting_frame_rate_title;
+            case "帧率": return R.string.setting_frame_rate_title;
             default: return 0;
         }
     }

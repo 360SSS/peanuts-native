@@ -40,9 +40,9 @@ public final class DefaultSaves {
     private DefaultSaves() {}
 
     /** Ends the sentence of a refused start (GameActivity.saveDir) */
-    static final String NOT_STARTED = "The game was not started, so it does not start on an older save or a new empty one.";
+    static final String NOT_STARTED = "游戏未启动，因此不会在旧存档或新的空存档上启动。";
     /** Ends the sentence of a refused change (copyAll, FolderKinds.SAVES) */
-    public static final String NOT_CHANGED = "The saves folder was not changed.";
+    public static final String NOT_CHANGED = "存档文件夹未更改。";
 
     // ---- the games that live in the saves folder ----
 
@@ -239,7 +239,7 @@ public final class DefaultSaves {
                 java.util.function.Consumer<Boolean> fin = ok -> { if (ok) commit(a, from, to, r.ids); after.accept(ok); };
                 boolean ok = r.stop == null;
                 if (gone(a)) { fin.accept(false); return; }
-                summary(a, from, to, r).setPositiveButton("OK", null)
+                summary(a, from, to, r).setPositiveButton("确定", null)
                         .setOnDismissListener(x -> { if (ok && !r.differ.isEmpty()) ask(a, from, to, new ArrayList<>(r.differ), new ArrayList<>(), fin); else fin.accept(ok); }).show();
             });
         }, "nx-save-folder").start();
@@ -442,8 +442,8 @@ public final class DefaultSaves {
                     .append(asks ? ui(a, R.string.files_once_you_have_chosen_which_save) : ".");
             if (!r.copied.isEmpty()) s.append(ui(a, R.string.files_copied_2)).append(String.join(", ", r.copied)).append(ui(a, R.string.files_the_old_copies_stay_where_they));
             if (!r.same.isEmpty()) s.append(ui(a, R.string.files_already_there_the_same_save)).append(String.join(", ", r.same)).append('.');
-            if (!r.overlapped.isEmpty()) s.append("\n\nNot copied (folder also holds game files): ").append(String.join(", ", r.overlapped))
-                    .append(". Their saves stayed in ").append(where(a, from)).append(" so game files were not copied; copy them manually or pick a separate save folder for each game.");
+            if (!r.overlapped.isEmpty()) s.append("\n\n未复制（文件夹还包含游戏文件）：").append(String.join(", ", r.overlapped))
+                    .append("。它们的存档留在 ").append(where(a, from)).append(" 因此游戏文件未被复制；手动复制它们或为每个游戏选择单独的存档文件夹。");
             if (!r.differ.isEmpty()) {
                 List<String> n = new ArrayList<>();
                 for (Differ d : r.differ) n.add(d.label);

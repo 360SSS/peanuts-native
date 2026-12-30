@@ -84,11 +84,11 @@ final class FixFinder {
     static String button(AdvancedTable.Row r) { return "Try: " + r.title(); }
 
     /** The line above the button, before the tap */
-    static String offerText(AdvancedTable.Row r, Fix f) { return "A setting may help: " + r.title() + " " + r.optionLabel(f.value) + ". " + f.sentence; }
+    static String offerText(AdvancedTable.Row r, Fix f) { return "一个设置可能有帮助：" + r.title() + " " + r.optionLabel(f.value) + ". " + f.sentence; }
 
     /** The line after the tap */
     static String doneText(AdvancedTable.Row r, Fix f, String game) {
-        String who = f.global() ? "every game" : game == null || game.isEmpty() ? "this game" : game;
-        return r.title() + " is " + r.optionLabel(f.value) + " for " + who + ". Applies at the next start.";
+        String who = f.global() ? "every game" : game == null || game.isEmpty() ? "此游戏" : game;
+        return r.title() + " is " + r.optionLabel(f.value) + " for " + who + "。下次启动时生效。";
     }
 }

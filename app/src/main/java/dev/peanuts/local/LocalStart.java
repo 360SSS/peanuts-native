@@ -24,7 +24,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Peanuts Local's start (CONTRACT C1): "Start game" in the Play together sheet arms a Local start in the launcher ({@link #arm}), the launcher starts the game
+ * Peanuts Local's start (CONTRACT C1): "开始游戏" in the Play together sheet arms a Local start in the launcher ({@link #arm}), the launcher starts the game
  * the usual way (MainActivity.launch, with all its questions), and the game's process writes the start lines where Link Play writes its own: GameActivity's
  * three hooks, {@link #hold} before start() sets anything up, {@link #lines} at the Link Play line and {@link #complete} just before the player's lines join
  * the environment. Without an armed start, a game that gets Play together starts as a ready Local start (LocalGame): the host's lines, so the game's own
@@ -90,14 +90,14 @@ public final class LocalStart {
      * would show
      */
     public static String startForCtl(Context c, String titleId, String mode, String room) {
-        if (titleId == null || !titleId.matches("[0-9A-Fa-f]{16}")) return "Pick a game first.";
+        if (titleId == null || !titleId.matches("[0-9A-Fa-f]{16}")) return "请先选择一款游戏。";
         RoomCode.Endpoint to = null;
         if ("join".equals(mode)) {
             String error = RoomCode.joinError(room);
             if (error != null) return error;
             to = RoomCode.join(room);
         } else if (!"host".equals(mode)) {
-            return "Choose Host a room or Join a room.";
+            return "选择“创建房间”或“加入房间”。";
         } else if (hostAddress(c) == null) {
             return NO_WIFI;
         }
@@ -105,8 +105,8 @@ public final class LocalStart {
     }
 
     /** No LAN address to host on (C8's reach sentence, said for the host) */
-    public static final String NO_WIFI = "Connect to a Wi-Fi network or turn on a phone's hotspot first. Others join you there.";
-    static final String NOT_ARMED = "The game was not started. Peanuts could not write to its own storage. Try again.";
+    public static final String NO_WIFI = "先连接 Wi-Fi 网络或开启手机热点。其他人在那里加入你。";
+    static final String NOT_ARMED = "游戏未启动。Peanuts 无法写入自己的存储。请重试。";
 
     /** The device's LAN IPv4 others reach it at (LanAddress.of), null when there is none */
     public static RoomCode.Endpoint hostAddress(Context c) { return LanAddress.of(c); }
@@ -124,7 +124,7 @@ public final class LocalStart {
     /**
      * The mods value a start of titleId would have (gameDir: its folder or .nup; packDir: its pack, the code mods' build taken when MainActivity.launch would),
      * for the launcher (the rooms list's compatibility): the mods exactly as the start takes them,
-     * the cheats as the last start installed them, and no variant (the start chooses it). A forecast: "Different mods" in the list is not final, the module's
+     * the cheats as the last start installed them, and no variant (the start chooses it). A forecast: "模组不同" in the list is not final, the module's
      * check at the join (DM_COOP_MODS of both starts) is the exact one. Reads files: not on the main thread. It also fills the hash cache, so the start
      * itself reads no large file again
      */
@@ -209,7 +209,7 @@ public final class LocalStart {
         if (ready) run = ArmedStart.host(titleId, SystemClock.elapsedRealtime());   // the host's lines (DM_COOP=auto): the node hosts and finds rooms
         if (run == null) return false;
         File game = new File(a.getIntent().getStringExtra("game")), pack = new File(a.getIntent().getStringExtra("pack"));
-        if (!ready) note.setText(a.getIntent().getStringExtra("name") + ": checking its mods…");
+        if (!ready) note.setText(a.getIntent().getStringExtra("name") + "：正在检查其模组…");
         Runnable slow = () -> dev.peanuts.ui.Toasts.makeText(a, LocalText.CHECKING_MODS, Toast.LENGTH_LONG).show();   // the start screen covers the note
         android.os.Handler ui = new android.os.Handler(android.os.Looper.getMainLooper());
         ui.postDelayed(slow, 1500);
@@ -313,7 +313,7 @@ public final class LocalStart {
     /** The user's name, the nickname the game shows (DESIGN 5) */
     private static String nickname(Context c, String userUid) {
         for (UsersPort.User u : UsersPort.list(c)) if (u.uid.equals(userUid)) return u.name;
-        return "Player";
+        return "玩家";
     }
 
     /** The room beacon (CONTRACT C3, C7) while this device hosts: main's build and the display version from the library (RoomBrowser.local reads files, so

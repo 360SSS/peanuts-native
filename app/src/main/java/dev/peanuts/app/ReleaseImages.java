@@ -105,13 +105,13 @@ final class ReleaseImages {
             HttpURLConnection c = (HttpURLConnection) new URL(cur).openConnection();
             try {
                 c.setRequestProperty("User-Agent", "PeanutsNative-updater");
-                c.setRequestProperty("Accept", "image/*");
+                c.setRequestProperty("接受", "image/*");
                 c.setConnectTimeout(CONNECT_MS);
                 c.setReadTimeout(READ_MS);
                 c.setInstanceFollowRedirects(false);
                 int code = c.getResponseCode();
                 if (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) {
-                    String loc = c.getHeaderField("Location");
+                    String loc = c.getHeaderField("位置");
                     if (loc == null) throw new IOException("redirect without a location");
                     cur = URI.create(cur).resolve(loc.trim()).toString();
                     continue;

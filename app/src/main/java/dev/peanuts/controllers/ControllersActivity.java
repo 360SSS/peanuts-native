@@ -261,8 +261,8 @@ public final class ControllersActivity extends Activity implements InputManager.
     /** How many controllers are connected now (the phone's Controls card) */
     public static int connected(Activity a) { return gamepads(a).size(); }
 
-    /** The count in a card's few words: "None connected", "1 connected", "2 connected" (Settings' own line names them, longer than a card shows) */
-    public static String connectedShort(int n) { return n <= 0 ? "None connected" : n + " connected"; }
+    /** The count in a card's few words: "未连接", "1 connected", "2 connected" (Settings' own line names them, longer than a card shows) */
+    public static String connectedShort(int n) { return n <= 0 ? "未连接" : n + " connected"; }
 
     /** Settings' line for the page: who is connected, and which player each one is */
     public static String summary(Activity a) {
@@ -482,7 +482,7 @@ public final class ControllersActivity extends Activity implements InputManager.
             View buttons = item(ui(ControllersActivity.this, R.string.controls_buttons), buttonsLine(s), v -> { mode = BUTTONS; render(); });
             list.addView(buttons);
             list.addView(item(s.setUp ? ui(ControllersActivity.this, R.string.controls_set_up_again) : ui(ControllersActivity.this, R.string.label_set_up), s.setUp ? ui(ControllersActivity.this, R.string.controls_press_each_button_once) : ui(ControllersActivity.this, R.string.controls_not_set_up_yet_press_each), v -> startWizard(d)));
-            list.addView(item("Sticks", "Dead zone " + PadSetup.percent(s.dzLeft) + " and " + PadSetup.percent(s.dzRight) + (s.invert() == 0 ? "" : ". Right stick inverted"), v -> { mode = STICKS; render(); }));
+            list.addView(item("摇杆", "Dead zone " + PadSetup.percent(s.dzLeft) + " and " + PadSetup.percent(s.dzRight) + (s.invert() == 0 ? "" : ". Right stick inverted"), v -> { mode = STICKS; render(); }));
             rumbleActive = vibrator(d) != null;
             rumbleRow = setting(ui(ControllersActivity.this, R.string.controls_rumble), rumbleActive ? PadSetup.RUMBLE_NAMES[s.rumble] : sentOnByAyn(d) ? ui(ControllersActivity.this, R.string.controls_not_while_the_ayn_thors_mapping) : ui(ControllersActivity.this, R.string.controls_not_on_this_controller), rumbleActive ? v -> rumble(d) : null);
             list.addView(rumbleRow.view);
@@ -688,7 +688,7 @@ public final class ControllersActivity extends Activity implements InputManager.
         } else if (mode == DONE && !doneCapValues.isEmpty()) {
             InputDevice d = wizardDevice();
             if (d == null || d.getId() != devId) return;
-            String text = (vibrator(d) != null ? ui(ControllersActivity.this, R.string.controls_rumble_yes) : ui(ControllersActivity.this, R.string.controls_rumble_no)) + ", " + (motionLine(d).equals("From the controller") ? ui(ControllersActivity.this, R.string.controls_motion_yes) : ui(ControllersActivity.this, R.string.controls_motion_no));
+            String text = (vibrator(d) != null ? ui(ControllersActivity.this, R.string.controls_rumble_yes) : ui(ControllersActivity.this, R.string.controls_rumble_no)) + ", " + (motionLine(d).equals("来自手柄") ? ui(ControllersActivity.this, R.string.controls_motion_yes) : ui(ControllersActivity.this, R.string.controls_motion_no));
             for (TextView tv : doneCapValues) tv.setText(text);
         }
     }
@@ -716,10 +716,10 @@ public final class ControllersActivity extends Activity implements InputManager.
     }
 
     private static String name(InputDevice d) {
-        if (d == null) return "Controller";
+        if (d == null) return "手柄";
         if (PadPrefs.kind(d) == PadKind.HANDHELD) return deviceName();
         String n = d.getName();
-        return n == null || n.isEmpty() ? "Controller" : n;
+        return n == null || n.isEmpty() ? "手柄" : n;
     }
 
     // ---- Rumble, Find, Change ----
@@ -771,7 +771,7 @@ public final class ControllersActivity extends Activity implements InputManager.
 
     // ---- Buttons: which button of the controller presses which Switch button ----
 
-    private static final String[] WHAT = {"Confirm in most games", "Back", "", "", "", "", "", "", "Left stick press", "Right stick press", "", ""};
+    private static final String[] WHAT = {"Confirm in most games", "返回", "", "", "", "", "", "", "左摇杆按下", "右摇杆按下", "", ""};
 
     private void renderButtons() {
         InputDevice d = shown();
@@ -815,7 +815,7 @@ public final class ControllersActivity extends Activity implements InputManager.
             list.addView(r);
         }
         list.addView(item(ui(ControllersActivity.this, R.string.controls_d_pad), ui(ControllersActivity.this, R.string.controls_d_pad), null));
-        list.addView(item("Home", ui(ControllersActivity.this, R.string.controls_opens_the_game_menu), null));
+        list.addView(item("主页", ui(ControllersActivity.this, R.string.controls_opens_the_game_menu), null));
         if (gameOwnMap()) PUi.add(col, PUi.small(this, ui(ControllersActivity.this, R.string.controls_this_game_has_a_button_mapping)), 8);
         PUi.add(col, PUi.small(this, capture != null ? ui(ControllersActivity.this, R.string.controls_press_the_button_you_want_for, PadSetup.switchName(capture))
                 : ui(ControllersActivity.this, R.string.controls_a_to_change_it_then_press)), 8);
@@ -915,7 +915,7 @@ public final class ControllersActivity extends Activity implements InputManager.
         InputDevice d = shown();
         PadSetup s = PadPrefs.get(this, d);
         content.addView(PUi.header(this, PUi.back(this, v -> { mode = PAGE; render(); }), ui(ControllersActivity.this, R.string.controls_sticks), ui(ControllersActivity.this, R.string.controls_player_3, (player + 1), name(d)),
-                PUi.button(this, "Reset", PUi.Kind.QUIET, v -> { PadSetup t = PadPrefs.get(this, d); t.dzLeft = t.dzRight = -1; t.rangeLeft = t.rangeRight = 1; t.invertRightX = t.invertRightY = false; PadPrefs.put(this, d, t); render(); })));
+                PUi.button(this, "重置", PUi.Kind.QUIET, v -> { PadSetup t = PadPrefs.get(this, d); t.dzLeft = t.dzRight = -1; t.rangeLeft = t.rangeRight = 1; t.invertRightX = t.invertRightY = false; PadPrefs.put(this, d, t); render(); })));
         boolean land = land();
         LinearLayout row = land ? PUi.row(this) : content;
         if (land) { row.setGravity(Gravity.TOP); PUi.add(content, row, 8); }
@@ -940,8 +940,8 @@ public final class ControllersActivity extends Activity implements InputManager.
                 stickViews[st].range = v / 100f; stickViews[st].invalidate();
             }));
             if (i == 1) {
-                card.addView(invert("Invert up / down", "Up looks down in games", s.invertRightY, on -> { PadSetup t = PadPrefs.get(this, d); t.invertRightY = on; PadPrefs.put(this, d, t); }));
-                card.addView(invert("Invert left / right", "Left looks right in games", s.invertRightX, on -> { PadSetup t = PadPrefs.get(this, d); t.invertRightX = on; PadPrefs.put(this, d, t); }));
+                card.addView(invert("Invert up / down", "在游戏中向上看是向下", s.invertRightY, on -> { PadSetup t = PadPrefs.get(this, d); t.invertRightY = on; PadPrefs.put(this, d, t); }));
+                card.addView(invert("Invert left / right", "在游戏中向左看向右", s.invertRightX, on -> { PadSetup t = PadPrefs.get(this, d); t.invertRightX = on; PadPrefs.put(this, d, t); }));
             }
             if (land) {
                 LinearLayout.LayoutParams lp = PUi.weight();
@@ -972,7 +972,7 @@ public final class ControllersActivity extends Activity implements InputManager.
         top.addView(v);
         col.addView(top);
         SeekBar b = new SeekBar(this);
-        if (label.equals("Dead zone") && stickNotes != null && stickNotes[1] == null) b.setFocusedByDefault(true);   // the left stick's first slider
+        if (label.equals("死区") && stickNotes != null && stickNotes[1] == null) b.setFocusedByDefault(true);   // the left stick's first slider
         b.setMax(max - min);
         b.setProgress(value - min);
         b.setContentDescription(label);
@@ -1244,7 +1244,7 @@ public final class ControllersActivity extends Activity implements InputManager.
             {ui(c, R.string.controls_buttons), ui(c, R.string.controls_found_skipped, bf, bs)},
             {ui(c, R.string.controls_sticks), l == 2 && r == 2 ? ui(c, R.string.controls_both_found) : l == 0 && r == 0 ? ui(c, R.string.controls_both_skipped) : l == 2 ? ui(c, R.string.controls_left_found_right_skipped) : r == 2 ? ui(c, R.string.controls_right_found_left_skipped) : ui(c, R.string.controls_partly_found)},
             {ui(c, R.string.controls_d_pad), wizard.foundIn(15, 17) == 2 ? ui(c, R.string.controls_found) : ui(c, R.string.controls_skipped)},
-            {ui(c, R.string.controls_rumble_and_motion), (vibrator(d) != null ? ui(c, R.string.controls_rumble_yes) : ui(c, R.string.controls_rumble_no)) + ", " + (motionLine(d).equals("From the controller") ? ui(c, R.string.controls_motion_yes) : ui(c, R.string.controls_motion_no))},
+            {ui(c, R.string.controls_rumble_and_motion), (vibrator(d) != null ? ui(c, R.string.controls_rumble_yes) : ui(c, R.string.controls_rumble_no)) + ", " + (motionLine(d).equals("来自手柄") ? ui(c, R.string.controls_motion_yes) : ui(c, R.string.controls_motion_no))},
         };
         for (String[] x : rows) {
             LinearLayout r2 = PUi.row(c);
@@ -1252,7 +1252,7 @@ public final class ControllersActivity extends Activity implements InputManager.
             r2.setPadding(h, PUi.dp(c, 8), h, PUi.dp(c, 8));
             r2.addView(PUi.text(c, x[0], 14, R.color.pn_text, 600), PUi.weight());
             TextView val = PUi.small(c, x[1]);
-            if ("Rumble and motion".equals(x[0])) doneCapValues.add(val);
+            if ("振动与体感".equals(x[0])) doneCapValues.add(val);
             r2.addView(val);
             list.addView(r2);
         }
@@ -1382,7 +1382,7 @@ public final class ControllersActivity extends Activity implements InputManager.
 
     private static String deviceName() {
         String maker = android.os.Build.MANUFACTURER == null ? "" : android.os.Build.MANUFACTURER.trim(), model = android.os.Build.MODEL == null ? "" : android.os.Build.MODEL.trim();
-        if (model.isEmpty()) return "This device";
+        if (model.isEmpty()) return "本设备";
         return maker.isEmpty() || model.toLowerCase(java.util.Locale.ROOT).startsWith(maker.toLowerCase(java.util.Locale.ROOT)) ? model : maker + " " + model;
     }
 }

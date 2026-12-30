@@ -20,7 +20,7 @@ public final class VersionFolder {
     public static String why(File dump) {
         if (!is(dump)) return null;
         String n = dump.getName();
-        return n + " has one version's exefs and romfs folders at its top, and Build looks for them in a folder named base. Make a folder named base in "
-                + n + ", move exefs and romfs into it, then Rescan and build again.";
+        return n + " 的顶层有一个版本的 exefs 和 romfs 文件夹，而构建会在名为 base 的文件夹里找它们。请在 "
+                + n + " 里新建一个名为 base 的文件夹，把 exefs 和 romfs 移进去，然后重新扫描并再次构建。";
     }
 }

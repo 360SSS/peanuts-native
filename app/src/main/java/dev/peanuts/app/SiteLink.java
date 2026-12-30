@@ -139,7 +139,7 @@ final class SiteLink {
             return false;   // not known: the link stays for the next look
         }
         forget(c, uid);
-        SiteUpload.tell(c, "Link again to send reports", "This phone lost the key of its peanuts-native.dev link. Link again in Settings, App, Account.");
+        SiteUpload.tell(c, "重新链接以发送报告", "这台手机丢失了其 peanuts-native.dev 链接的密钥。请在“设置、应用、账号”中重新链接。");
         return false;
     }
 
@@ -174,7 +174,7 @@ final class SiteLink {
         if (gpu != null) m.put("gpu", gpu);
         GpuDriver.Info d = GpuDriver.selected(c);
         String sys = Readiness.driverWord(Prefs.facts(c, Recommend.SYSTEM));
-        m.put("driver", d != null ? d.label() : sys != null ? sys : "System driver");
+        m.put("driver", d != null ? d.label() : sys != null ? sys : "系统驱动");
         m.put("android", Build.VERSION.RELEASE);
         ActivityManager.MemoryInfo mi = new ActivityManager.MemoryInfo();
         c.getSystemService(ActivityManager.class).getMemoryInfo(mi);
@@ -237,9 +237,9 @@ final class SiteLink {
     /** The row's value line for the user */
     static String rowText(Context c, String uid) {
         JSONObject rec = record(c, uid);
-        if (rec.optString("token").isEmpty()) return "Not linked. Link this user to send reports to peanuts-native.dev";
+        if (rec.optString("token").isEmpty()) return "未链接。链接此用户以向 peanuts-native.dev 发送报告";
         String name = rec.optString("name"), role = rec.optString("role");
-        return name.isEmpty() ? "Linked" : "Linked as " + name + (role.isEmpty() ? "" : ", " + role);
+        return name.isEmpty() ? "已关联" : "已关联为 " + name + (role.isEmpty() ? "" : ", " + role);
     }
 
     /** The badges line under the row's value ("" none): the words SiteRules.badges made when the record was written */
@@ -255,9 +255,9 @@ final class SiteLink {
     static void tap(Activity a, String uid, Runnable done) {
         if (!user(uid)) return;
         if (!linked(a, uid)) { link(a, uid, null, done); return; }
-        new dev.peanuts.ui.Sheet(a).setTitle("peanuts-native.dev").setMessage(rowText(a, uid) + "." + badgeLine(a, uid) + "\n\nReports you send while this user plays go to that account.")
-                .setPositiveButton("Close", null)
-                .setNegativeButton("Unlink", (d, w) -> new Thread(() -> {
+        new dev.peanuts.ui.Sheet(a).setTitle("peanuts-native.dev").setMessage(rowText(a, uid) + "." + badgeLine(a, uid) + "\n\n此用户游玩时你发送的报告会归到该账号下。")
+                .setPositiveButton("关闭", null)
+                .setNegativeButton("取消关联", (d, w) -> new Thread(() -> {
                     JSONObject rec = record(a, uid);
                     boolean revoked;
                     try { SiteApi.Reply r = api(a).call("DELETE", "/api/v1/me/token", rec.optString("token"), signer(uid), null, null, null); revoked = r.code == 200 || r.act() == SiteRules.Act.RELINK; }
@@ -266,8 +266,8 @@ final class SiteLink {
                     boolean gone = revoked;
                     UI.post(() -> {
                         done.run();
-                        if (!gone && !a.isFinishing()) new dev.peanuts.ui.Sheet(a).setTitle("Unlinked on this phone").setMessage("peanuts-native.dev could not be reached, so the link "
-                                + "still exists there. To end it, sign in at peanuts-native.dev and revoke this phone's token on your account page.").setPositiveButton("OK", null).show();
+                        if (!gone && !a.isFinishing()) new dev.peanuts.ui.Sheet(a).setTitle("已在此手机上取消链接").setMessage("无法连接到 peanuts-native.dev，因此链接"
+                                + "仍在那里存在。要结束它，请登录 peanuts-native.dev 并在账号页面撤销此手机的令牌。").setPositiveButton("确定", null).show();
                     });
                 }, "site-unlink").start()).show();
         new Thread(() -> { refresh(a, uid); UI.post(done); }, "site-me").start();
@@ -275,24 +275,24 @@ final class SiteLink {
 
     /** The words for a refused link step */
     static String why(SiteApi.Reply r) {
-        if (r.code == 403) return "Linking is not available yet.";
-        if (r.code == 429) return "Too many tries from this network. Try again in an hour.";
-        if (r.code == 503) return "Linking is not available right now. Try again later.";
-        if (r.code == 422 || "attestation_required".equals(r.word())) return "This copy of the app cannot link. Only the official release of Peanuts Native can.";
-        if ("expired_token".equals(r.error()) || "invalid_grant".equals(r.error())) return "The code ran out. Tap Link to get a new one.";
-        return "The site said no (" + r.code + "). Try again later.";
+        if (r.code == 403) return "关联尚不可用。";
+        if (r.code == 429) return "此网络的尝试次数过多。请一小时后再试。";
+        if (r.code == 503) return "目前无法关联。请稍后重试。";
+        if (r.code == 422 || "attestation_required".equals(r.word())) return "此应用副本无法链接。只有 Peanuts Native 官方发行版可以。";
+        if ("expired_token".equals(r.error()) || "invalid_grant".equals(r.error())) return "代码已过期。点按链接获取新代码。";
+        return "网站拒绝了（" + r.code + "）。稍后重试。";
     }
 
     /** Link: a code from the site, the key, then the code sheet (intro: its first line, or null). done runs on the main thread only once the token came */
     static void link(Activity a, String uid, String intro, Runnable done) {
-        AlertDialog wait = new dev.peanuts.ui.Sheet(a).setMessage((intro == null ? "" : intro + "\n\n") + "Asking peanuts-native.dev for a code…").setCancelable(false).show();
+        AlertDialog wait = new dev.peanuts.ui.Sheet(a).setMessage((intro == null ? "" : intro + "\n\n") + "正在向 peanuts-native.dev 请求验证码…").setCancelable(false).show();
         new Thread(() -> {
             String err;
             try {
                 SiteApi api = api(a);
                 byte[] name = SiteRules.json(java.util.Collections.singletonMap("device_name", Build.MODEL)).getBytes(StandardCharsets.UTF_8);
                 SiteApi.Reply s = api.call("POST", "/api/v1/device/start", null, null, name, "application/json", null);
-                if (s.code != 200 || s.str("nonce").isEmpty()) err = s.code == 200 ? "Linking is not available yet." : why(s);
+                if (s.code != 200 || s.str("nonce").isEmpty()) err = s.code == 200 ? "关联尚不可用。" : why(s);
                 else {
                     Map<String, Object> proof = attest(a, uid, s.str("device_code"), s.str("nonce"));
                     byte[] body = SiteRules.json(proof).getBytes(StandardCharsets.UTF_8);
@@ -305,7 +305,7 @@ final class SiteLink {
                 err = SiteRules.linkFailed(e);
             }
             String msg = err;
-            UI.post(() -> { wait.dismiss(); new dev.peanuts.ui.Sheet(a).setTitle("Link").setMessage(msg).setPositiveButton("OK", null).show(); });
+            UI.post(() -> { wait.dismiss(); new dev.peanuts.ui.Sheet(a).setTitle("关联").setMessage(msg).setPositiveButton("确定", null).show(); });
         }, "site-link").start();
     }
 
@@ -345,22 +345,22 @@ final class SiteLink {
     private static void code(Activity a, String uid, SiteApi.Reply s, String intro, Runnable done) {
         dev.peanuts.ui.Sheet.Body box = new dev.peanuts.ui.Sheet.Body(a);
         if (intro != null) box.text(intro);
-        box.text("On peanuts-native.dev, sign in and enter this code. Open in browser fills it in for you; on another phone or a PC, go to " + s.str("verification_uri") + ".");
+        box.text("在 peanuts-native.dev 上登录并输入此代码。在浏览器中打开会为你填入；在另一台手机或电脑上，前往 " + s.str("verification_uri") + ".");
         TextView big = box.group(Ui.text(a, s.str("user_code"), 34, R.color.pn_text, 800));
         big.setGravity(Gravity.CENTER);
         big.setTextIsSelectable(true);
-        TextView state = box.note("Waiting for the code to be approved…");
+        TextView state = box.note("正在等待代码获批…");
         boolean[] stop = {false};
-        AlertDialog d = Ui.sheet(a, "Link to peanuts-native.dev", box)
-                .setPositiveButton("Open in browser", null)
-                .setNegativeButton("Cancel", (x, w) -> stop[0] = true).setCancelable(false).show();
+        AlertDialog d = Ui.sheet(a, "关联到 peanuts-native.dev", box)
+                .setPositiveButton("在浏览器中打开", null)
+                .setNegativeButton("取消", (x, w) -> stop[0] = true).setCancelable(false).show();
         d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             try { a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(s.str("verification_uri_complete")))); }
-            catch (android.content.ActivityNotFoundException e) { state.setText("No browser could open it: go to " + s.str("verification_uri") + " and enter the code."); }
+            catch (android.content.ActivityNotFoundException e) { state.setText("没有浏览器能打开它：请前往 " + s.str("verification_uri") + " and enter the code."); }
         });
         long every = Math.max(3, Math.min(60, num(s, "interval", 5))) * 1000, until = System.currentTimeMillis() + Math.max(60, num(s, "expires_in", 600)) * 1000;
         new Thread(() -> {
-            String err = "The code ran out. Tap Link to get a new one.";
+            String err = "代码已过期。点按链接获取新代码。";
             byte[] body = SiteRules.json(java.util.Collections.singletonMap("device_code", s.str("device_code"))).getBytes(StandardCharsets.UTF_8);
             while (!stop[0] && System.currentTimeMillis() < until) {
                 try { Thread.sleep(every); } catch (InterruptedException e) { return; }
@@ -385,7 +385,7 @@ final class SiteLink {
             forget(a, uid);   // the key of a code that was not approved goes
             if (stop[0]) return;
             String msg = err;
-            UI.post(() -> { state.setText(msg); d.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(false); d.getButton(AlertDialog.BUTTON_NEGATIVE).setText("Close"); });
+            UI.post(() -> { state.setText(msg); d.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(false); d.getButton(AlertDialog.BUTTON_NEGATIVE).setText("关闭"); });
         }, "site-link-poll").start();
     }
 

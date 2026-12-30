@@ -128,7 +128,7 @@ final class SaveZip {
 
     /** A zip entry's name as a relative path inside the staging folder (no trailing '/'); IOException for one that would land outside it (zip slip) */
     static String safeName(String name) throws IOException {
-        String bad = "the zip has an entry outside its folder (" + name + "), so nothing of it is imported";
+        String bad = "the zip has an entry outside its folder (" + name + "），因此其内容不会被导入";
         if (name.isEmpty() || name.indexOf('\\') >= 0 || name.startsWith("/") || name.indexOf('\0') >= 0 || name.matches("^[A-Za-z]:.*")) throw new IOException(bad);
         String n = name.endsWith("/") ? name.substring(0, name.length() - 1) : name;
         for (String s : n.split("/", -1)) if (s.isEmpty() || s.equals("..") || s.equals(".")) throw new IOException(bad);
@@ -146,7 +146,7 @@ final class SaveZip {
         for (ZipEntry e; (e = z.getNextEntry()) != null; ) {
             String rel = safeName(e.getName());
             File f = new File(stage, rel);
-            if (!f.getCanonicalPath().startsWith(root)) throw new IOException("the zip has an entry outside its folder (" + e.getName() + "), so nothing of it is imported");
+            if (!f.getCanonicalPath().startsWith(root)) throw new IOException("the zip has an entry outside its folder (" + e.getName() + "），因此其内容不会被导入");
             if (e.isDirectory()) {
                 if (!f.isDirectory() && !f.mkdirs()) throw new IOException("cannot make " + f);
                 continue;

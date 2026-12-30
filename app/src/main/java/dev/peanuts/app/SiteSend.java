@@ -28,9 +28,9 @@ import java.util.zip.GZIPOutputStream;
 
 /**
  * Send report (BuildConfig.NX_SITE_LINK): the sheet that writes one report about a game into the outbox (SiteOutbox) for SiteUpload to send. Opened from
- * the in-game session card (the game's process), Settings › Help › Send log, the "Game stopped" notice and a failed build's notification. It asks the
+ * the in-game session card (the game's process), Settings › Help › Send log, the "游戏已停止" notice and a failed build's notification. It asks the
  * rating, what went wrong, when, how often and since when, and notes; the log is attached (always for Playable and Won't start, which the site requires),
- * after LogDigest.redact and an e-mail, IP and serial pass, its last 64 MB at most, gzipped. "What is sent" shows that text. Nothing leaves the phone
+ * after LogDigest.redact and an e-mail, IP and serial pass, its last 64 MB at most, gzipped. "发送的内容" shows that text. Nothing leaves the phone
  * here: the sender does that, and only for a linked user.
  */
 public final class SiteSend {
@@ -46,17 +46,17 @@ public final class SiteSend {
 
     // The site's lists as bundled (peanuts-web src/lib/options.ts): the site refuses any other text. The sheet takes the site's own (GET /api/v1/options,
     // kept in files/site/options.json and asked again after an hour) when it has them; these until then
-    static final String[] RATINGS = {"Won't start", "Playable", "Perfect"};
-    static final String[] KINDS = {"The game closes or crashes", "The game freezes (the picture stops; say whether sound goes on)", "Black or blank screen",
-            "Objects, characters, water or sky are black, missing or invisible", "Flicker, glow, particles or effects look wrong", "Text, menus or videos look wrong",
-            "It runs slowly, stutters or the frame rate drops", "The game runs too fast or too slow (its speed, not the frame rate)",
-            "The device gets hot, or the app says it is too hot", "Sound (crackling, missing, out of sync)", "Controls, gyro or touch",
-            "Saves (not saved, lost, or will not load)", "The companion on the second screen", "The game will not build", "Something else (say what in the notes)"};
-    static final String[] WHENS = {"When the game starts, before its title screen", "In the game's menus", "While playing", "After playing for a while (minutes or hours)",
-            "After coming back to the game (from Home, or closing and opening the lid)", "While building", "Other (say when in the notes)"};
-    static final String[] OFTENS = {"Every time", "Sometimes", "Once so far"};
-    static final String[] REGRESSIONS = {"It never worked, or this is the first try", "It worked in an older app version (say which in the notes)",
-            "It worked before a game update", "It worked before I changed a setting, the driver or a mod", "I don't know"};
+    static final String[] RATINGS = {"无法启动", "Playable", "完美"};
+    static final String[] KINDS = {"游戏会关闭或崩溃", "游戏卡死（画面停止；请说明声音是否继续）", "黑屏或空白画面",
+            "物体、角色、水或天空为黑色、缺失或不可见", "Flicker, glow, particles or effects look wrong", "文字、菜单或视频看起来不对",
+            "运行缓慢、卡顿或帧率下降", "游戏运行太快或太慢（其速度，而非帧率）",
+            "设备发热，或应用提示过热", "声音（爆音、缺失、不同步）", "Controls, gyro or touch",
+            "存档（未保存、丢失或无法加载）", "第二屏幕上的伴侣画面", "游戏无法构建", "其他（在备注中说明）"};
+    static final String[] WHENS = {"游戏开始时，在其标题画面之前", "In the game's menus", "游玩时", "玩了一段时间后（几分钟或几小时）",
+            "回到游戏后（从主页，或合上再打开盖子）", "构建时", "其他（在备注中说明何时）"};
+    static final String[] OFTENS = {"Every time", "有时", "目前只发生过一次"};
+    static final String[] REGRESSIONS = {"从未成功过，或这是第一次尝试", "它在旧版应用中可用（在备注中说明哪个版本）",
+            "它在游戏更新前可运行", "It worked before I changed a setting, the driver or a mod", "我不知道"};
     static final long PREVIEW = 64L << 10, OPTIONS_MS = 3600_000L;
 
     /** Whether the sheet opens for this user now: the build has it and the user is linked */
@@ -65,7 +65,7 @@ public final class SiteSend {
     /** Whether Send report shows for this user: the build has it and it is a Peanuts user (linked, or open links first) */
     public static boolean offered(String uid) { return SiteLink.on() && SiteLink.user(uid); }
 
-    static final String LINK_FIRST = "Link this user to peanuts-native.dev to send reports. It takes one sign-in.";
+    static final String LINK_FIRST = "将此用户关联到 peanuts-native.dev 以发送报告，只需登录一次。";
 
     /**
      * Send report from an entry point: the sheet for a linked user; an unlinked one goes through the link first and the sheet opens for the same draft once
@@ -143,21 +143,21 @@ public final class SiteSend {
         String[][] o = options(a);
         String[] kinds = o[0], whens = o[1], oftens = o[2], regressions = o[3];
         dev.peanuts.ui.Sheet.Body box = new dev.peanuts.ui.Sheet.Body(a);
-        box.note("To peanuts-native.dev, as " + SiteLink.rowText(a, d.uid).replaceFirst("^Linked as ", "") + ". About " + (d.game == null ? d.titleId : d.game) + ".");
+        box.note("发送至 peanuts-native.dev，身份为 " + SiteLink.rowText(a, d.uid).replaceFirst("^Linked as ", "") + "。关于 " + (d.game == null ? d.titleId : d.game) + ".");
         int[] rating = {Math.max(1, Math.min(3, d.rating))};
         CheckBox attach = new CheckBox(a);
-        attach.setText("Attach the log");
+        attach.setText("附上日志");
         Runnable lock = () -> {
             boolean need = rating[0] == 1 || rating[0] == 2;   // the site needs the log for these
             if (need) attach.setChecked(true);
             attach.setEnabled(!need && (d.log != null || d.head != null));
         };
-        box.group(dev.peanuts.ui.Sheet.heading(a, "How does it run?"));
+        box.group(dev.peanuts.ui.Sheet.heading(a, "运行情况如何？"));
         box.under(dev.peanuts.ui.Sheet.tabs(a, o[4], rating[0] - 1, i -> { rating[0] = i + 1; lock.run(); }));
-        Spinner kind = choice(a, box, "What is wrong", kinds, d.kind), when = choice(a, box, "When", whens, d.when),
-                often = choice(a, box, "How often", oftens, null), regression = choice(a, box, "Did it work before?", regressions, null);
+        Spinner kind = choice(a, box, "出了什么问题", kinds, d.kind), when = choice(a, box, "何时", whens, d.when),
+                often = choice(a, box, "频率", oftens, null), regression = choice(a, box, "它以前可运行吗？", regressions, null);
         EditText notes = new EditText(a);
-        notes.setHint("Notes: what you did, what you saw");
+        notes.setHint("备注：你做了什么、看到了什么");
         notes.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
         notes.setMinLines(2);
         if (d.notes != null) notes.setText(d.notes);
@@ -165,10 +165,10 @@ public final class SiteSend {
         attach.setChecked(d.log != null || d.head != null);
         box.group(attach);
         lock.run();
-        box.under(Ui.button(a, "What is sent", Ui.Kind.QUIET, v -> preview(a, d, attach.isChecked())));
-        android.app.AlertDialog dlg = Ui.sheet(a, "Send report", box).setPositiveButton("Send", null).setNegativeButton("Cancel", null).show();
+        box.under(Ui.button(a, "发送的内容", Ui.Kind.QUIET, v -> preview(a, d, attach.isChecked())));
+        android.app.AlertDialog dlg = Ui.sheet(a, "发送报告", box).setPositiveButton("发送", null).setNegativeButton("取消", null).show();
         dlg.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-            if (rating[0] < 3 && d.log == null && d.head == null) { dev.peanuts.ui.Toasts.makeText(a, "Playable and Won't start reports need a log, and this game has none yet.", Toast.LENGTH_LONG).show(); return; }
+            if (rating[0] < 3 && d.log == null && d.head == null) { dev.peanuts.ui.Toasts.makeText(a, "“可玩”和“无法启动”报告需要日志，而此游戏尚无日志。", Toast.LENGTH_LONG).show(); return; }
             String note = notes.getText().toString();
             boolean withLog = attach.isChecked() && (d.log != null || d.head != null);
             String[] picked = {pick(kind, kinds), pick(when, whens), pick(often, oftens), pick(regression, regressions)};
@@ -178,11 +178,11 @@ public final class SiteSend {
                 String said;
                 try {
                     List<String> dropped = queue(app, d, rating[0], picked, note, withLog);
-                    said = dropped.isEmpty() ? "The report goes to peanuts-native.dev as soon as the phone is online."
-                            : "The report goes as soon as the phone is online. An older report that was still waiting was dropped (three wait at most).";
+                    said = dropped.isEmpty() ? "手机一上线，报告就会发送到 peanuts-native.dev。"
+                            : "手机一上线报告就会发送。一份仍在等待的较旧报告已被丢弃（最多等待三份）。";
                 } catch (IOException | JSONException e) {
                     Log.w(SiteLink.TAG, "send report: " + e.getClass().getSimpleName());
-                    said = "The report could not be saved on the phone. Check the free space and try again.";
+                    said = "报告无法保存在手机上。检查可用空间后重试。";
                 }
                 String s = said;
                 a.runOnUiThread(() -> dev.peanuts.ui.Toasts.makeText(app, s, Toast.LENGTH_LONG).show());
@@ -218,7 +218,7 @@ public final class SiteSend {
 
     private static Spinner choice(Activity a, dev.peanuts.ui.Sheet.Body box, String label, String[] items, String preset) {
         String[] all = new String[items.length + 1];
-        all[0] = "Not set";
+        all[0] = "未设置";
         System.arraycopy(items, 0, all, 1, items.length);
         Spinner s = new Spinner(a);
         ArrayAdapter<String> ad = new ArrayAdapter<>(a, android.R.layout.simple_spinner_item, all);
@@ -280,24 +280,24 @@ public final class SiteSend {
     private static void preview(Activity a, Draft d, boolean withLog) {
         new Thread(() -> {
             fill(a, d);
-            StringBuilder t = new StringBuilder("Sent: the game (" + d.titleId + (d.gameVersion == null ? "" : ", version " + d.gameVersion) + "), "
-                    + (d.fps == null ? "" : "its frame rate (" + Math.round(d.fps) + " fps on average this run), ") + "this app's version ("
-                    + BuildConfig.VERSION_NAME + "), your answers and notes, and this phone as the site keeps it:\n");
+            StringBuilder t = new StringBuilder("已发送：游戏（" + d.titleId + (d.gameVersion == null ? "" : "，版本 " + d.gameVersion) + "), "
+                    + (d.fps == null ? "" : "其帧率（" + Math.round(d.fps) + " fps 平均值，本次运行），") + "此应用的版本（"
+                    + BuildConfig.VERSION_NAME + "）、你的回答和备注，以及网站记录的此手机：\n");
             // soc goes as Android reports it (the site maps it to a name): labelled so the raw id does not look wrong beside the site's
             try { for (Map.Entry<String, Object> e : SiteLink.profile(a).entrySet()) t.append("  ").append("soc".equals(e.getKey()) ? "chip id" : e.getKey()).append(": ").append(e.getValue()).append('\n'); }
-            catch (IOException e) { t.append("  (could not be read)\n"); }
-            t.append("  device_name: ").append(android.os.Build.MODEL).append(" (sent when this user linked)\n");
-            if (!withLog || (d.log == null && d.head == null)) t.append("\nNo log.");
+            catch (IOException e) { t.append("  （无法读取）\n"); }
+            t.append("  device_name: ").append(android.os.Build.MODEL).append("（此用户关联时发送）\n");
+            if (!withLog || (d.log == null && d.head == null)) t.append("\n无日志。");
             else {
                 java.io.StringWriter w = new java.io.StringWriter();
                 String text;
-                try { redacted(d, PREVIEW, w); text = w.toString(); } catch (IOException e) { text = "The log could not be read."; }
+                try { redacted(d, PREVIEW, w); text = w.toString(); } catch (IOException e) { text = "无法读取日志。"; }
                 long size = d.log == null ? 0 : d.log.length();
-                t.append("\nThe log, as ").append(d.logName == null ? "run.log" : d.logName)
-                        .append(size > PREVIEW ? " (" + dev.peanuts.build.BuildLogBundle.size(Math.min(size, SiteRules.LOG_UNPACKED_MAX)) + " at most; its end is shown here):\n\n" : ":\n\n")
+                t.append("\n日志，作为 ").append(d.logName == null ? "run.log" : d.logName)
+                        .append(size > PREVIEW ? " (" + dev.peanuts.build.BuildLogBundle.size(Math.min(size, SiteRules.LOG_UNPACKED_MAX)) + " 为上限；此处显示其末尾）：\n\n" : ":\n\n")
                         .append(text.isEmpty() ? "(empty)" : text);
             }
-            a.runOnUiThread(() -> { if (!a.isFinishing()) new dev.peanuts.ui.Sheet(a).setTitle("What is sent").setMessage(t.toString()).setPositiveButton("OK", null).show(); });
+            a.runOnUiThread(() -> { if (!a.isFinishing()) new dev.peanuts.ui.Sheet(a).setTitle("发送的内容").setMessage(t.toString()).setPositiveButton("确定", null).show(); });
         }, "site-preview").start();
     }
 }

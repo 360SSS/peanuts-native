@@ -155,7 +155,7 @@ final class SessionCard {
         who.setOnClickListener(x -> { MenuFeel.select(x); device[0] = !device[0]; on.set(device[0]); draw.run(); });
         foot.addView(who, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Look.dp(a, 42)));
         foot.addView(new android.widget.Space(a), new LinearLayout.LayoutParams(0, 1, 1));
-        TextView close = pill(a, "Close", false), save = pill(a, "Save picture", false), share = pill(a, "Share", true);
+        TextView close = pill(a, "关闭", false), save = pill(a, "Save picture", false), share = pill(a, "分享", true);
         Drawable icon = Look.line(a, "share");
         if (icon != null) {
             icon.setTint(Look.ON_YELLOW);

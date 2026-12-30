@@ -29,12 +29,12 @@ import java.util.Set;
 import java.util.function.Consumer;
 
 /**
- * Peanuts Local: "Rooms nearby" (DESIGN 6.3, CONTRACT C7, the canvas' P3, P4 and T3), the list on the "Join a room" page. One row per room on this network:
+ * Peanuts Local: "附近的房间" (DESIGN 6.3, CONTRACT C7, the canvas' P3, P4 and T3), the list on the "加入房间" page. One row per room on this network:
  * the game's cover, "Lena's room", "2 of 8 players", and on the right a check when it can be joined, else what stands in the way ("Other version: 4.0.0.
- * Yours: 4.0.1", "Different mods", "Build first", "Not in your games"). This game's rooms first under its name, other games' rooms after them under "Other
+ * Yours: 4.0.1", "模组不同", "请先构建", "你的游戏中没有此游戏"). This game's rooms first under its name, other games' rooms after them under "Other
  * games"; a room of a game that is not in the library, or of another Peanuts protocol, greyed. Browses while the view is attached to a window. A tap on a
  * room that can be joined probes it (RoomBrowser.reachable) and hands it to onPick only when it answers, a room not open yet at once; a tap on any other
- * room says why it cannot be joined (P6). "Join with code or address" is the page's own.
+ * room says why it cannot be joined (P6). "用代码或地址加入" is the page's own.
  */
 public final class RoomsView {
     private RoomsView() {}
@@ -135,7 +135,7 @@ public final class RoomsView {
             list = new LinearLayout(a);
             list.setOrientation(LinearLayout.VERTICAL);
             root.addView(list, PUi.fill());
-            empty = new LinearLayout(a);   // P4: an icon, "No rooms on this Wi-Fi yet" and when one shows up
+            empty = new LinearLayout(a);   // P4: an icon, "此 Wi-Fi 上尚无房间" and when one shows up
             empty.setOrientation(LinearLayout.VERTICAL);
             empty.setGravity(Gravity.CENTER_HORIZONTAL);
             empty.setPadding(PUi.dp(a, 10), PUi.dp(a, 26), PUi.dp(a, 10), PUi.dp(a, 8));
@@ -153,7 +153,7 @@ public final class RoomsView {
             PUi.add(empty, emptyText, 6);
             empty.setVisibility(View.GONE);
             root.addView(empty, PUi.fill());
-            more = PUi.row(a);   // P3: "Looking for more rooms" under the list, while it browses
+            more = PUi.row(a);   // P3: "正在查找更多房间" under the list, while it browses
             looking = new ProgressBar(a, null, android.R.attr.progressBarStyleSmall);
             looking.setIndeterminate(true);
             looking.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
@@ -196,7 +196,7 @@ public final class RoomsView {
             rooms = new ArrayList<>();
         }
 
-        /** A game's name: the library's, else this APK's profile's (a game not in the library, as P3's "Super Smash Bros. Ultimate"), else fallback */
+        /** A game's name: the library's, else this APK's profile's (a game not in the library, as P3's "任天堂明星大乱斗 特别版"), else fallback */
         String gameName(String title, String fallback) {
             if (title == null) return fallback;
             String n = names.get(title);

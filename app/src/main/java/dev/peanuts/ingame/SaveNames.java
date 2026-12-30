@@ -17,10 +17,10 @@ public final class SaveNames {
         try { return name.length() < 15 ? null : LocalDateTime.parse(name.substring(0, 15), STAMP); } catch (DateTimeException e) { return null; }
     }
 
-    /** "Today", "Yesterday", the weekday within a week, else the date */
+    /** "今天", "昨天", the weekday within a week, else the date */
     public static String day(LocalDate d, LocalDate today) {
         long ago = today.toEpochDay() - d.toEpochDay();
-        return ago == 0 ? "Today" : ago == 1 ? "Yesterday" : ago > 1 && ago < 7 ? d.format(DateTimeFormatter.ofPattern("EEEE", Locale.ENGLISH)) : d.format(DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.ENGLISH));
+        return ago == 0 ? "今天" : ago == 1 ? "昨天" : ago > 1 && ago < 7 ? d.format(DateTimeFormatter.ofPattern("EEEE", Locale.ENGLISH)) : d.format(DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.ENGLISH));
     }
 
     public static String time(LocalDateTime t) { return t.format(DateTimeFormatter.ofPattern("HH:mm", Locale.ROOT)); }

@@ -87,7 +87,7 @@ final class ModCheats {
                     }
                     out.add(new ModFile(new Cheats.Named("mod " + mod + ": " + stem, text), mod, on));
                 } catch (IOException | RuntimeException e) {
-                    if (notes != null) notes.add("the cheat file " + f.getName() + " of the mod " + mod + " is left out (" + e + ")");
+                    if (notes != null) notes.add("the cheat file " + f.getName() + " of the mod " + mod + " 被排除（" + e + ")");
                 }
             }
         }
@@ -155,7 +155,7 @@ final class ModCheats {
         return list;
     }
 
-    /** For the start's log line: the master codes of the list, which the panel does not show (they run whatever is toggled): ", 2 master codes", "" for none */
+    /** For the start's log line: the master codes of the list, which the panel does not show (they run whatever is toggled): "，2 个主代码", "" for none */
     static String masters(List<Cheats.Entry> list) {
         int n = 0;
         for (Cheats.Entry e : list) if (e.master && !e.label) n++;

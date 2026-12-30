@@ -40,11 +40,11 @@ import dev.peanuts.ui.Sheet;
  * hook), opened from its row on the Game tab ({@link #entry}); Back returns to the game's page (SettingsPage.onBack's hook), L1 / R1 switch Cheats and Mods
  * (GameSettings.stepTab's hook). Its top (Back, the game, Cheats | Mods, Add) stays at the top while the rest scrolls under it ({@link #stick}).
  * <ul>
- * <li>Cheats: "Show in the game" (the Mods tab of the in-game panel, Package C), then each source (the cheats that come with the app, each import, each enabled
+ * <li>Cheats: "在游戏中显示" (the Mods tab of the in-game panel, Package C), then each source (the cheats that come with the app, each import, each enabled
  *     mod's cheat files) with its credit, its masters and the Restore Code line, and its cheats in their groups: a switch each, its kind and its hold buttons as
  *     chips. A switch keeps the toggle for the game's next start (CheatsBridge.on: the toggles the launcher writes into &lt;build&gt;.enabled) and acts at once in a
  *     running game through the in-game panel. A tap on a source opens its sheet: on or off as a whole, other versions, save, remove.</li>
- * <li>Mods: today's Mods section (dev.peanuts.settings.ModsSection), each mod with "Next start" or "Needs a build".</li>
+ * <li>Mods: today's Mods section (dev.peanuts.settings.ModsSection), each mod with "下次启动" or "需要构建".</li>
  * <li>Add: a file (.zip, .txt) or a folder (CheatImportUi); a mod goes to the mod import.</li>
  * </ul>
  * After a game update: a source with no file for the new version lists the cheats its check data gives there (CheatSources: each found again by the code
@@ -76,7 +76,7 @@ public final class CheatsPage {
 
     // ---- Hooks ----
 
-    /** The Game tab's row (GameSettings, hook in place of the Mods section): "Mods & Cheats" with what the game has, opening the page */
+    /** The Game tab's row (GameSettings, hook in place of the Mods section): "模组与金手指" with what the game has, opening the page */
     public static View entry(Activity a, String titleId, String name, String gameDir, String packDir, Runnable again) {
         Game g = new Game(titleId, name, gameDir, packDir);
         dev.peanuts.settings.ModsSection.due(a, titleId, name, gameDir, packDir);   // a build with mods that is due starts as when the Mods section showed here
@@ -85,8 +85,8 @@ public final class CheatsPage {
         dev.peanuts.settings.SectionUi ui = new dev.peanuts.settings.SectionUi(a);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = PUi.dp(a, 12);
-        box.addView(ui.section("Mods & Cheats"), lp);
-        View row = ui.setting("", "Mods & Cheats", summary(a, g), Feel.row(v -> { gameScroll = scrollY(a); open(a, g, CHEATS, again); }));
+        box.addView(ui.section("模组与金手指"), lp);
+        View row = ui.setting("", "模组与金手指", summary(a, g), Feel.row(v -> { gameScroll = scrollY(a); open(a, g, CHEATS, again); }));
         if (row instanceof LinearLayout && ((LinearLayout) row).getChildAt(0) instanceof TextView) Icons.tile((TextView) ((LinearLayout) row).getChildAt(0), "mods");
         box.addView(row);
         return box;
@@ -286,7 +286,7 @@ public final class CheatsPage {
 
         int onCount() { int n = 0; if (merged != null) for (String k : merged.keys()) if (on.contains(k)) n++; return n; }
 
-        String versionWords() { return version != null ? version : "your version"; }
+        String versionWords() { return version != null ? version : "你的版本"; }
     }
 
     static String shortBuild(String b) { return b == null ? "" : b.substring(0, Math.min(8, b.length())); }
@@ -536,7 +536,7 @@ public final class CheatsPage {
     private static void cheats(Activity a, LinearLayout content, Model m) {
         Game g = m.g;
         LinearLayout first = PUi.add(content, PUi.listCard(a), 12);
-        PUi.Setting show = new PUi.Setting(a, "", "Show in the game", null).value(ui(a, R.string.extras_the_cheats_and_mods_tabs_in))
+        PUi.Setting show = new PUi.Setting(a, "", "在游戏中显示", null).value(ui(a, R.string.extras_the_cheats_and_mods_tabs_in))
                 .toggle(a, PeanutsPrefs.modsTab(a, g.titleId), (b, x) -> { Feel.toggled(b, x); PeanutsPrefs.modsTab(a, g.titleId, x); explainShow(a, x, b); });
         rowLook(show.view, "controller");
         show.view.setOnClickListener(v -> show.toggle.toggle());
@@ -683,7 +683,7 @@ public final class CheatsPage {
         rebuild();
     }
 
-    /** A cheat's chips: its kind ("Not possible here" for one of check data that does not run here), its hold buttons, and "Moved" at a new place */
+    /** A cheat's chips: its kind ("此处不可用" for one of check data that does not run here), its hold buttons, and "已迁移" at a new place */
     private static void chips(Context a, LinearLayout chips, CheatSources.Block b, CheatFile.Cheat c) {
         chips.addView(chip(a, MncfWords.OWN_ONLY.equals(c.reason) ? ui(a, R.string.extras_its_own_version_only) : c.reason != null ? ui(a, R.string.extras_not_possible_here) : c.kind.label, false));
         if (c.holdLabel() != null) { LinearLayout.LayoutParams lp = PUi.wrap(); lp.leftMargin = PUi.dp(a, 6); chips.addView(chip(a, c.holdLabel(), true), lp); }
@@ -692,7 +692,7 @@ public final class CheatsPage {
 
     /**
      * Y or a long press: what the cheat does, its source, and its code as written. A cheat of a source's check data (b.movedFrom) says where it was made for;
-     * one that runs at its new place is kept to its own version with "Only for &lt;version&gt;", and one kept so is used here again with "Use here too"
+     * one that runs at its new place is kept to its own version with "Only for &lt;version&gt;", and one kept so is used here again with "也用于此版本"
      */
     private static void details(Activity a, Model m, CheatSources.Block b, CheatFile.Cheat c, String source, String from) {
         Sheet.Body box = new Sheet.Body(a);
@@ -861,7 +861,7 @@ public final class CheatsPage {
         BottomScreen.Explain e = new BottomScreen.Explain();
         e.icon = "controller";
         e.title = ui(a, R.string.extras_show_in_the_game);
-        e.place = "Mods & Cheats";
+        e.place = "模组与金手指";
         e.text = ui(a, R.string.extras_the_cheats_and_mods_tabs_of);
         e.on = on;
         e.flip = sw::toggle;
@@ -873,7 +873,7 @@ public final class CheatsPage {
         BottomScreen.Explain e = new BottomScreen.Explain();
         e.icon = b != null && b.id.startsWith("mod:") ? "mods" : "folder";
         e.title = name;
-        e.place = "Mods & Cheats";
+        e.place = "模组与金手指";
         CheatFile.Parsed p = b == null || b.pending ? null : b.parsed;
         String t = p == null ? ui(a, R.string.extras_none_of_its_cheats_are_for_2, m.versionWords(), quantity(a, R.plurals.ui_files, other.size()))
                 : ui(a, R.string.extras_for_2, quantity(a, R.plurals.ui_cheats, p.switchable()), m.versionWords(), (p.credits.isEmpty() ? "" : ui(a, R.string.extras_credit_2, CheatFile.credit(p))));

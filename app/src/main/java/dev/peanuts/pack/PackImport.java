@@ -36,12 +36,12 @@ public final class PackImport {
         FirstImport.Other where(String titleId);
     }
 
-    /** Why the pack did not go in: the sentence for the player (ending in "Nothing was changed.") and the details (folders, build IDs; may be empty) */
+    /** Why the pack did not go in: the sentence for the player (ending in "没有任何更改。") and the details (folders, build IDs; may be empty) */
     public static final class Refused extends Exception {
         private static final long serialVersionUID = 1L;
         public final String detail;
         Refused(String why, String detail) { this(FirstImport.refusal(why), detail, true); }
-        /** said: the whole sentence as the player reads it; unchanged false: no "Nothing was changed." was added, since something was */
+        /** said: the whole sentence as the player reads it; unchanged false: no "没有任何更改。" was added, since something was */
         private Refused(String said, String detail, boolean unchanged) { super(said); this.detail = detail == null ? "" : detail; }
     }
 
@@ -157,7 +157,7 @@ public final class PackImport {
             return;
         }
         String[] r = Upstream.buildCheck(pack, g.file);   // {kind, message, detail}
-        if (r[0].equals("OK")) return;
+        if (r[0].equals("确定")) return;
         String detail = (r[2] == null || r[2].isEmpty() ? "" : r[2] + "\n") + "Game file: " + g.file + "\n" + where;
         if (r[0].equals("OTHER_BUILD") || r[0].equals("MISSING")) throw new Refused(FirstImport.otherBuild(g, version), detail);
         throw new Refused(r[1], detail);   // UNREADABLE, UNSUPPORTED, ROMFS: upstream's own sentence

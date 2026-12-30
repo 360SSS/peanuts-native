@@ -33,8 +33,8 @@ public final class Prefs {
      *  A game whose profile has graphics_scale rows gets the graphics scale and operation mode that give the size instead (Profile.resolutionEnv).
      *  Listed from the largest. The stored value is the size itself, so the order can change; the default is WINDOW_DEFAULT. */
     static final String[] WINDOWS = {"original", "2560x1440", "1920x1080", "1280x720", "960x540", "848x480"},
-            WINDOW_NAMES = {"Original (the game's own size)", "Phone 1440p (2560x1440)", "Phone 1080p (1920x1080)", "Phone 720p (1280x720)", "Phone 540p (960x540)", "Phone 480p (848x480)"},
-            WINDOW_SHORT = {"Original", "1440p", "1080p", "720p", "540p", "480p"};
+            WINDOW_NAMES = {"原始（游戏自身大小）", "手机 1440p (2560x1440)", "手机 1080p (1920x1080)", "手机 720p (1280x720)", "手机 540p (960x540)", "手机 480p (848x480)"},
+            WINDOW_SHORT = {"原始尺寸", "1440p", "1080p", "720p", "540p", "480p"};
     static final String WINDOW_DEFAULT = "1920x1080";   // Phone 1080p
     /** A window size's name in the lists, its short name for a settings row (short); the value itself when it is none of WINDOWS (an env.txt-style size) */
     static String windowName(String v, boolean shortName) {
@@ -59,7 +59,7 @@ public final class Prefs {
     static void pinThreads(Context c, String titleId, boolean on) { of(c).edit().putBoolean(gameKey("pin_threads", titleId), on).commit(); }
     // Xbox button label swap removed (owner 2026-11-26). Peanuts' Button mapping already maps face buttons by label (PEANUTS_PAD_MAP), which wins
     // over the swap's A/B, and its label redraw (DM_XBOX_LABELS) then drew the prompts wrong; DM_XBOX_LABELS / DM_PAD_LABELLED stay as Advanced switches. Once, at the
-    // launcher's start: a saved "swap buttons A/B" (2) whose mapping is empty becomes that mapping's A/B, then every xbox_buttons key is dropped
+    // launcher's start: a saved "交换 A/B 按钮" (2) whose mapping is empty becomes that mapping's A/B, then every xbox_buttons key is dropped
     static void dropXboxSwap(Context c) {
         SharedPreferences sp = of(c);
         SharedPreferences.Editor e = null;
@@ -86,7 +86,7 @@ public final class Prefs {
     /** the Peanuts app's default Button mapping: the face buttons by name (A=A, B=B, X=X, Y=Y), i.e. A/B and X/Y swapped from the positional default; the editor changes it */
     static final String PEANUTS_PAD_MAP = "BUTTON_A=A,BUTTON_B=B,BUTTON_X=X,BUTTON_Y=Y";
     static void padMapDefault(Context c, String spec) { of(c).edit().putString("pad_map", spec == null ? "" : spec).commit(); }
-    /** "Reset to default" forgets the saved mapping, so the app's own default applies again (the Peanuts app's named map; "" elsewhere, as before) */
+    /** "恢复默认设置" forgets the saved mapping, so the app's own default applies again (the Peanuts app's named map; "" elsewhere, as before) */
     static void padMapReset(Context c) { of(c).edit().remove("pad_map").commit(); }
     static String padMap(Context c, String titleId) { return of(c).getString(gameKey("pad_map", titleId), padMap(c)); }
     static boolean ownPadMap(Context c, String titleId) { return of(c).contains(gameKey("pad_map", titleId)); }
@@ -99,12 +99,12 @@ public final class Prefs {
      * landscape sides; the fixed ones keep one side whatever the sensor says (#899: a controller with its cable on one side); Automatic asks for no orientation, so the
      * window follows the display, portrait too. A choice made before the fixed sides existed is the switch rotation_auto, read until the next choice
      */
-    static final String[] ROTATION_NAMES = {"Landscape", "Landscape (fixed)", "Reverse landscape (fixed)", "Automatic"};
+    static final String[] ROTATION_NAMES = {"横屏", "横屏（固定方向）", "反向横屏（固定方向）", "自动"};
     static final int ROTATION_LANDSCAPE = 0, ROTATION_FIXED = 1, ROTATION_REVERSE = 2, ROTATION_AUTO = 3;
     static int rotation(Context c) { return of(c).getInt("rotation", of(c).getBoolean("rotation_auto", false) ? ROTATION_AUTO : ROTATION_LANDSCAPE); }
     static void rotation(Context c, int r) { of(c).edit().putInt("rotation", r).remove("rotation_auto").commit(); }
     static boolean rotationAuto(Context c) { return rotation(c) == ROTATION_AUTO; }
-    static final String[] DISPLAY_NAMES = {"Fit (keep aspect)", "Stretch to screen"};
+    static final String[] DISPLAY_NAMES = {"适应（保持宽高比）", "拉伸至屏幕"};
     static boolean stretch(Context c, String titleId) { return of(c).getBoolean(gameKey("stretch", titleId), false); }
     static void stretch(Context c, String titleId, boolean on) { of(c).edit().putBoolean(gameKey("stretch", titleId), on).commit(); }
     /** The in-game panel's Picture size (per game): the picture's share of its fitted or stretched size, PictureFit.SIZE_MIN..100 % (DM_VK_PICTURE_SIZE; 100, the default, is not passed) */
@@ -151,11 +151,11 @@ public final class Prefs {
     }
     /** The frame limits the menus enable for a limited game: paceCaps without those above the display's highest refresh rate */
     static int[] paceOffered(Context c, String titleId) { return FrameRateCaps.paceOffered(Profile.of(titleId), displayMaxHz(c)); }
-    /** Why a cap the profile allows is greyed on this display, null when none is: "This screen shows up to 60 fps." */
+    /** Why a cap the profile allows is greyed on this display, null when none is: "此屏幕最高显示 60 fps。" */
     static String screenNote(Context c, String titleId) {
         if (!limited(titleId)) return null;
         int hz = displayMaxHz(c);
-        return FrameRateCaps.hidesAbove(paceCaps(titleId), hz) ? "This screen shows up to " + FrameRateCaps.screenMax(hz) + " fps." : null;
+        return FrameRateCaps.hidesAbove(paceCaps(titleId), hz) ? "此屏幕最多显示 " + FrameRateCaps.screenMax(hz) + " fps." : null;
     }
     /** A stored limit above what the display shows is kept, and the game runs at the display's highest rate: the line that says so, or null */
     static String screenRunsNote(Context c, String titleId) {
@@ -223,17 +223,17 @@ public final class Prefs {
     }
     static boolean hold60(Context c, String titleId) { return of(c).getBoolean(gameKey("hold60", titleId), Recommend.bool(rec(c, titleId, Recommend.HOLD60), false)); }
     static void hold60(Context c, String titleId, boolean on) { of(c).edit().putBoolean(gameKey("hold60", titleId), on).commit(); }
-    static final String HOLD60_TEXT = "Off: the game drops to 30 fps when it cannot keep 60, as on the console. On: the game always runs its 60 fps mode and the app does not hold frames, so it never drops to 30; the frame rate is less even and the game runs a little slower while under 60. Only with the 60 fps cap";
+    static final String HOLD60_TEXT = "关闭：游戏无法保持 60 时降到 30 fps，如主机上那样。开启：游戏始终运行其 60 fps 模式，应用不保留帧，因此永不降到 30；帧率较不均匀，低于 60 时游戏运行稍慢。仅适用于 60 fps 上限";
     // Include opt-in presentation caps in the game settings.
     static boolean limited(String titleId) { return FrameRateCaps.limited(Profile.of(titleId)); }
     /** the in-game panel's and the stats page's line while the thermal cap holds (Native.fpsCapStatus' fifth: a profile's thermal_cap) */
-    static final String HEAT_TEXT = "Held at 30 fps while the phone is hot; the chosen rate comes back 30 s after it has cooled.";
+    static final String HEAT_TEXT = "手机发热时锁定 30 fps；冷却 30 秒后恢复所选帧率。";
     /** The profile's default frame limit (game.tsv fps_limit), 0 without one */
     static int profileLimit(String titleId) { Profile p = Profile.of(titleId); return p == null ? 0 : p.fpsLimit; }
     /** A saved cap as one of PACE_CAPS: the highest at or below it, 20 below that (the main screen's 15 for the other games). Since 20 was added a saved 20 or 15 (only the main
      *  screen's default can be one) is 20 fps here, where it was 30 */
     static int paceOf(int v) { return v <= 0 || v >= 60 ? 0 : v >= 45 ? 45 : v >= 40 ? 40 : v >= 30 ? 30 : 20; }
-    static String paceLabel(int v) { return v == FrameRateCaps.GAME_OWNED ? "Game owned" : (v <= 0 ? 60 : v) + " fps" + (v > 60 ? " (experimental)" : ""); }   // saved 0 remains 60
+    static String paceLabel(int v) { return v == FrameRateCaps.GAME_OWNED ? "由游戏控制" : (v <= 0 ? 60 : v) + " fps" + (v > 60 ? " (experimental)" : ""); }   // saved 0 remains 60
     /** A limited game's cap as saved, without capOf (which turns 45 and 40 into 30 for the other games): its own, else its profile's fps_limit, else the main screen's default, as one of PACE_CAPS */
     static int paceCap(Context c, String titleId) {
         migrateFpsCap(c, titleId);
@@ -362,7 +362,7 @@ public final class Prefs {
     }
     private static boolean own(Context c, String key, String titleId) { return of(c).contains(gameKey(key, titleId)); }
 
-    /** Game settings › Use recommended (the "Recommended for this phone" card): the game's own values of the settings that have a recommendation on this phone are removed, so they take it again; the rest stays */
+    /** Game settings › Use recommended (the "此手机的推荐设置" card): the game's own values of the settings that have a recommendation on this phone are removed, so they take it again; the rest stays */
     static void backToRecommended(Context c, String titleId) {
         SharedPreferences.Editor e = of(c).edit();
         for (Recommend.State s : recStates(c, titleId))
@@ -370,15 +370,15 @@ public final class Prefs {
         e.commit();
     }
 
-    /** A recommended value's short name, as the player reads it (a changed row's "Recommended: …" line, a list's "Recommended (…)"): the preset's label, the driver's name
+    /** A recommended value's short name, as the player reads it (a changed row's "推荐：…" line, a list's "推荐（…）"): the preset's label, the driver's name
      *  without its version, the Upscaler's or Dynamic resolution's name as its list shows it, a cap in fps, On / Off */
     static String recName(Context c, String titleId, String setting, String v) {
         if (setting.equals(Recommend.RES_PRESET)) { ResPresets.Preset p = ResPresets.of(ResPresets.presets(Profile.of(titleId)), v); return p == null ? v : p.label; }
         if (setting.equals(Recommend.DRIVER)) {
-            if (v.equals("system")) return "System";
+            if (v.equals("system")) return "跟随系统";
             for (GpuDriver.Info i : GpuDriver.installed(c)) if (i.dir.getName().equals(v)) return i.name;
         }
-        if (v.equals("on") || v.equals("off")) return v.equals("on") ? "On" : "Off";
+        if (v.equals("on") || v.equals("off")) return v.equals("on") ? "开启" : "关闭";
         if (setting.equals(Recommend.UPSCALER)) {
             boolean dl = dlssGame(titleId);
             int i = Recommend.index(dl ? Recommend.DLSS_MODES : Recommend.UPSCALERS, v);
@@ -386,19 +386,19 @@ public final class Prefs {
             return n.contains(" (") ? n.substring(0, n.indexOf(" (")) : n;
         }
         if (setting.equals(Recommend.DRS)) { int i = Recommend.index(Recommend.DRS_VALUES, v); return i < 0 ? v : DRS_NAMES[i]; }
-        if (setting.equals(Recommend.FPS_CAP)) return v.equals("own") ? "the game's own" : v + " fps";
+        if (setting.equals(Recommend.FPS_CAP)) return v.equals("own") ? "游戏自身的" : v + " fps";
         return v;
     }
 
-    /** A recommended value's name in the "Recommended for this phone" card, where it stands without its row: on / off and numbers say what they are ("Hold 60 off", "30 fps cap") */
+    /** A recommended value's name in the "此手机的推荐设置" card, where it stands without its row: on / off and numbers say what they are ("保持 60 帧：关", "30 fps cap") */
     static String recCardName(Context c, String titleId, String setting, String v) {
         String n = recName(c, titleId, setting, v);
         if (v.equals("on") || v.equals("off")) {
-            String what = setting.equals(Recommend.HOLD60) ? "Hold 60" : setting.startsWith(Recommend.OPTION) ? optionLabel(titleId, setting) : Recommend.label(setting);
+            String what = setting.equals(Recommend.HOLD60) ? "保持 60" : setting.startsWith(Recommend.OPTION) ? optionLabel(titleId, setting) : Recommend.label(setting);
             return what + " " + v;
         }
         if (setting.equals(Recommend.FPS_CAP)) return n + " cap";
-        if (setting.equals(Recommend.DRS)) return "Dynamic resolution " + n;
+        if (setting.equals(Recommend.DRS)) return "动态分辨率 " + n;
         return n;
     }
     private static String optionLabel(String titleId, String setting) {
@@ -414,15 +414,15 @@ public final class Prefs {
     /** Whether this game's frame limit only paces the presents (game.tsv fps_limit_present): the cap screens add PRESENT_ONLY_NOTE */
     static boolean presentOnly(String titleId) { Profile p = Profile.of(titleId); return p != null && p.presentOnly && !p.hasFpsVariant(); }   // !hasFpsVariant: a variant fixes the speed (FPS_VARIANT_NOTE)
     // Warn about game speed when only presentation is paced.
-    static final String PRESENT_ONLY_NOTE = "Experimental for this game. Changing the frame rate may change game speed or cause bugs.";
+    static final String PRESENT_ONLY_NOTE = "此游戏为实验性。更改帧率可能改变游戏速度或导致错误。";
     // a frame rate that starts another version of the game (Profile.fpsVariant: Animal Crossing: New Horizons' 60 fps, with tmouh's speed fix)
     static boolean fpsVariant(String titleId) { Profile p = Profile.of(titleId); return p != null && p.hasFpsVariant(); }
-    static final String FPS_VARIANT_NOTE = "60 fps plays the game with its speed fixed for 60 fps. Your pick applies at the next start.";
-    static final String FPS_VARIANT_MISSING = "60 fps is not in this game's build, so the game started at its own frame rate. Build the game again to add it.";
+    static final String FPS_VARIANT_NOTE = "60 fps 会以针对 60 fps 修正后的速度运行游戏。你的选择将在下次启动时生效。";
+    static final String FPS_VARIANT_MISSING = "此游戏构建中没有 60 fps，因此游戏以自身帧率启动。重新构建游戏以添加它。";
 
     static boolean dlssGame(String titleId) { Profile p = Profile.of(titleId); return p != null && p.dlss; }
     static final int[][] DRS = {{100, 100}, {80, 100}, {70, 100}, {60, 100}, {50, 100}, {40, 100}, {30, 100}};   // 30 %: the game's rate table stops at 3x (640x360 at 1080p)
-    static final String[] DRS_NAMES = {"Off", "80%", "70%", "60%", "50%", "40%", "30%"};   // the lowest render size, as % of the window (always up to 100 %)
+    static final String[] DRS_NAMES = {"关闭", "80%", "70%", "60%", "50%", "40%", "30%"};   // the lowest render size, as % of the window (always up to 100 %)
     static final int DRS_DEFAULT = 5;   // 40-100 %
     static int drs(Context c) { int v = of(c).getInt("drs2", DRS_DEFAULT); return v >= 0 && v < DRS.length ? v : DRS_DEFAULT; }
     static void drsDefault(Context c, int v) { of(c).edit().putInt("drs2", v).commit(); }

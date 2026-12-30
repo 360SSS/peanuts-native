@@ -43,7 +43,7 @@ import java.util.function.Supplier;
  * Share build log's screens: the sheet that makes one game's bundle ({@link BuildLogShare#make}) and offers Share or Save to a folder, Share log's choice
  * between the newest game run and the newest build ({@link #shareLog}, its words in {@link LogChoice}), and the button on upstream's Prepare card. Every place
  * that shares a log asks which when there are both: Settings › Share log and the game's Storage tab (MainActivity), Home's build card (Library), the Prepare
- * card and its Manage sheet (Ondevice), the "Game stopped" notice (ExitWatch), each one hook line in an upstream file. The control interface's share_build_log
+ * card and its Manage sheet (Ondevice), the "游戏已停止" notice (ExitWatch), each one hook line in an upstream file. The control interface's share_build_log
  * makes the same bundle (no screen).
  */
 public final class BuildLogUi {
@@ -101,8 +101,8 @@ public final class BuildLogUi {
 
     /** What the sheet says the bundle holds */
     static String contents(BuildLogShare.Made m) {
-        return m.files + " files, " + BuildLogBundle.size(m.bytes) + ". Holds the build's step logs, its progress file, the app's own messages and a summary of this phone: "
-                + "its model, Android version, memory and free space. No keys, game files or saves." + (m.cut ? " Long logs are cut to their first and last part." : "");
+        return m.files + " files, " + BuildLogBundle.size(m.bytes) + "。包含构建的步骤日志、进度文件、应用自身消息和此手机的摘要："
+                + "其型号、Android 版本、内存和可用空间。不含密钥、游戏文件或存档。" + (m.cut ? " 长日志会被截取为首尾部分。" : "");
     }
 
     private static String sentence(String s) {
@@ -114,7 +114,7 @@ public final class BuildLogUi {
     static void send(Activity a, File zip, String name) {
         Uri uri = BuildLogProvider.uri(a, zip);
         Intent send = new Intent(Intent.ACTION_SEND).setType("application/zip").putExtra(Intent.EXTRA_STREAM, uri)
-                .putExtra(Intent.EXTRA_SUBJECT, "Peanuts Native build log: " + name).putExtra(Intent.EXTRA_TITLE, zip.getName());
+                .putExtra(Intent.EXTRA_SUBJECT, "Peanuts Native 构建日志：" + name).putExtra(Intent.EXTRA_TITLE, zip.getName());
         send.setClipData(ClipData.newRawUri(zip.getName(), uri));
         send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         Intent chooser = Intent.createChooser(send, ui(a, R.string.build_share_the_build_log));
@@ -180,13 +180,13 @@ public final class BuildLogUi {
     private static final class Pick {
         int what = LogChoice.NONE;
         CharSequence title, run, build;   // the choice's title and its two lines (ASK only)
-        File runLog, digest;              // the run to share, and the digest the "Game stopped" notice wrote beside it (or null)
+        File runLog, digest;              // the run to share, and the digest the "游戏已停止" notice wrote beside it (or null)
         String buildTitle, buildName;     // the build's game: its title ID, and its name for the sheet
     }
 
     /**
      * Settings › Share log: the newest run of any game and the newest build of any game. With both, the player picks one (each says when it happened and how it
-     * ended, LogChoice); with one, it is shared at once. runLog: MainActivity's own Share log of the newest run (also its "No log yet." when there is none)
+     * ended, LogChoice); with one, it is shared at once. runLog: MainActivity's own Share log of the newest run (also its "暂无日志。" when there is none)
      */
     public static void shareLog(Activity a, Runnable runLog) {
         Context app = a.getApplicationContext();
@@ -222,9 +222,9 @@ public final class BuildLogUi {
     }
 
     /**
-     * A game's Share log (its page's Storage tab, its build card on Home, the Prepare card and its menu, the "Game stopped" notice): its newest run and its build.
+     * A game's Share log (its page's Storage tab, its build card on Home, the Prepare card and its menu, the "游戏已停止" notice): its newest run and its build.
      * With both, the player picks one; with one, it is shared at once. run: the run to offer (the notice's), null for the game's newest; shareRun: how the caller
-     * shares that run (upstream's own Share log, with its "No log of this game yet." when there is none), null for MainActivity's shareLog(log, digest)
+     * shares that run (upstream's own Share log, with its "此游戏暂无日志。" when there is none), null for MainActivity's shareLog(log, digest)
      */
     public static void shareLog(Activity a, String titleId, String name, File run, Runnable shareRun) {
         Context app = a.getApplicationContext();
@@ -271,10 +271,10 @@ public final class BuildLogUi {
     private static void ask(Activity a, CharSequence title, CharSequence run, Runnable shareRun, CharSequence build, Runnable shareBuild) {
         Sheet.Body box = new Sheet.Body(a);
         AlertDialog[] d = new AlertDialog[1];
-        PUi.Setting r = new PUi.Setting(a, "", "Newest game run", v -> { d[0].dismiss(); shareRun.run(); }).value(run).chevron(a);
+        PUi.Setting r = new PUi.Setting(a, "", "最近一次游戏运行", v -> { d[0].dismiss(); shareRun.run(); }).value(run).chevron(a);
         Icons.tile((TextView) r.view.getChildAt(0), "log-run");
         box.row(r.view);
-        PUi.Setting b = new PUi.Setting(a, "", "Newest build", v -> { d[0].dismiss(); shareBuild.run(); }).value(build).chevron(a);
+        PUi.Setting b = new PUi.Setting(a, "", "最新构建", v -> { d[0].dismiss(); shareBuild.run(); }).value(build).chevron(a);
         Icons.tile((TextView) b.view.getChildAt(0), "log-build");
         box.row(b.view);
         d[0] = PUi.sheet(a, title, box).setNegativeButton(ui(a, R.string.look_cancel), null).show();
@@ -312,7 +312,7 @@ public final class BuildLogUi {
         String fromLog = b.log == null ? null : LogChoice.buildLine(b.log, buildsNow(b.titleId), now, z);
         boolean job = b.jobState != null && !b.jobState.isEmpty();
         if (job && (fromLog == null || Math.max(b.jobUpdated, b.jobCreated) > b.logChanged)) return LogChoice.jobLine(b.jobState, b.jobStep, b.jobCreated, b.jobUpdated, now, z);
-        return fromLog != null ? fromLog : "An older build";
+        return fromLog != null ? fromLog : "较旧的构建";
     }
 
     /** A build of this game runs in this process now (BuildPipeline) */
@@ -321,7 +321,7 @@ public final class BuildLogUi {
         return s != null && Boolean.TRUE.equals(s.get("running")) && titleId.equalsIgnoreCase(String.valueOf(s.get("title_id")));
     }
 
-    /** The digest the "Game stopped" notice wrote beside a run's log (ExitWatch.digestOf), or null when there is none. Reads the folder: on the worker */
+    /** The digest the "游戏已停止" notice wrote beside a run's log (ExitWatch.digestOf), or null when there is none. Reads the folder: on the worker */
     private static File digestOf(File log) {
         File digest = new File(log.getParentFile(), log.getName().replaceFirst("\\.log$", "") + ".digest.txt");
         return digest.isFile() ? digest : null;

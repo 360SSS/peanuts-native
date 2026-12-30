@@ -49,7 +49,7 @@ import java.util.TreeSet;
 import javax.net.ssl.HttpsURLConnection;
 
 /**
- * Settings › GPU driver (MainActivity's row, and the Readiness check's "Pick a GPU driver"), in place of upstream's three list dialogs. One page:
+ * Settings › GPU driver (MainActivity's row, and the Readiness check's "选择 GPU 驱动"), in place of upstream's three list dialogs. One page:
  * the drivers on the phone (System and each installed one, a row to pick, Remove beside a custom one) and the ways to add one (a download source,
  * a zip in the app's folder, a zip picked anywhere). A source opens its own page: its GitHub releases, newest first, each with its date, its notes
  * (GitHubText) and its files; a file says which Adreno it is made for (DriverMatch) and installs with one tap: downloaded with its progress,
@@ -67,15 +67,15 @@ public final class DriverActivity extends Activity {
     /** What a source is, in a sentence; a source upstream adds later shows its address only */
     private static final Map<String, String> ABOUT = new HashMap<>();
     static {
-        ABOUT.put("MrPurple666/purple-turnip", "Turnip, the open Mesa driver, in one build for Adreno 6xx, 7xx and 8xx.");
-        ABOUT.put("K11MCH1/AdrenoToolsDrivers", "Turnip builds, and Qualcomm's own drivers taken from other devices.");
-        ABOUT.put("whitebelyash/freedreno_turnip-CI", "Turnip test builds aimed at Adreno 8xx. Its author calls them unstable.");
-        ABOUT.put("Weab-chan/freedreno_turnip-CI", "Turnip built from Mesa every two weeks, with builds for some phones' quirks.");
-        ABOUT.put("crueter/GameHub-8Elite-Drivers", "Qualcomm's drivers from GameHub, for Adreno 8xx (Snapdragon 8 Elite).");
-        ABOUT.put("StevenMXZ/Adreno-Tools-Drivers", "Turnip builds and Qualcomm's own drivers, most of them for Adreno 8xx.");
-        ABOUT.put("Balemuni/Balemunis-Aurora", "Turnip builds for Adreno, including an edition tuned for Snapdragon 8 Gen 2.");
-        ABOUT.put("JimVulkan/mali-panvk", "Mesa PanVK builds for supported Mali and Immortalis GPUs with Arm's kbase kernel driver.");
-        ABOUT.put("faux123/panvk-faux123-driver-rp4pro", "PanVK builds for Mali-G57, G77, G610 and G710; from v1.1.4 games also draw right on the Immortalis-G925 (older builds leave stray marks there). From v1.1.5 with placed memory maps on G57 and G77.");
+        ABOUT.put("MrPurple666/purple-turnip", "Turnip，开源 Mesa 驱动，一个适用于 Adreno 6xx、7xx 和 8xx 的构建。");
+        ABOUT.put("K11MCH1/AdrenoToolsDrivers", "Turnip 构建版，以及从其他设备提取的高通官方驱动。");
+        ABOUT.put("whitebelyash/freedreno_turnip-CI", "面向 Adreno 8xx 的 Turnip 测试版。其作者称其不稳定。");
+        ABOUT.put("Weab-chan/freedreno_turnip-CI", "每两周从 Mesa 构建的 Turnip，包含针对某些手机特性的版本。");
+        ABOUT.put("crueter/GameHub-8Elite-Drivers", "来自 GameHub 的 Qualcomm 驱动，适用于 Adreno 8xx（Snapdragon 8 Elite）。");
+        ABOUT.put("StevenMXZ/Adreno-Tools-Drivers", "Turnip 构建和高通自有驱动，大多适用于 Adreno 8xx。");
+        ABOUT.put("Balemuni/Balemunis-Aurora", "适用于 Adreno 的 Turnip 构建，包括为 Snapdragon 8 Gen 2 调校的版本。");
+        ABOUT.put("JimVulkan/mali-panvk", "适用于支持 Arm kbase 内核驱动的 Mali 和 Immortalis GPU 的 Mesa PanVK 构建版。");
+        ABOUT.put("faux123/panvk-faux123-driver-rp4pro", "适用于 Mali-G57、G77、G610 和 G710 的 PanVK 版本；从 v1.1.4 起，游戏在 Immortalis-G925 上也能正确绘制（旧版本会在那里留下杂痕）。从 v1.1.5 起，G57 和 G77 上带定位内存映射。");
     }
 
     static final class Asset {
@@ -249,7 +249,7 @@ public final class DriverActivity extends Activity {
 
     private static String driverName(List<DriverPort.Driver> drivers, String folder) {
         DriverPort.Driver d = pickedDriver(drivers, folder);
-        return d == null ? "System" : d.name;
+        return d == null ? "跟随系统" : d.name;
     }
 
     /** A known bad build's line for this phone (KnownDrivers through DriverPort.problem), null for none */
@@ -272,9 +272,9 @@ public final class DriverActivity extends Activity {
     private static String about(DriverPort.Driver d) {
         StringBuilder s = new StringBuilder();
         if (!d.version.isEmpty()) s.append("Version ").append(d.version);
-        if (!d.author.isEmpty()) s.append(s.length() > 0 ? ", by " : "By ").append(d.author);
+        if (!d.author.isEmpty()) s.append(s.length() > 0 ? "，作者 " : "By ").append(d.author);
         if (s.length() > 0) s.append('.');
-        if (d.recommended) s.append(s.length() > 0 ? " " : "").append("Recommended for this phone.");
+        if (d.recommended) s.append(s.length() > 0 ? " " : "").append("推荐用于这台手机。");
         return s.toString();
     }
 
@@ -560,7 +560,7 @@ public final class DriverActivity extends Activity {
         if (!"https".equals(u.getProtocol())) throw new IOException("not an https address");
         HttpsURLConnection c = (HttpsURLConnection) u.openConnection();
         c.setRequestProperty("User-Agent", "PeanutsNative-driver-page");
-        c.setRequestProperty("Accept", accept);
+        c.setRequestProperty("接受", accept);
         c.setConnectTimeout(15000);
         c.setReadTimeout(30000);
         c.setInstanceFollowRedirects(true);   // a release file redirects to GitHub's storage (https to https)
@@ -572,8 +572,8 @@ public final class DriverActivity extends Activity {
 
     /** A failure for the page: what went wrong in a few words (the details go to the log) */
     private static String reason(Throwable e) {
-        if (e instanceof UnknownHostException || e instanceof ConnectException) return "no connection to GitHub";
-        if (e instanceof SocketTimeoutException) return "GitHub did not answer in time";
+        if (e instanceof UnknownHostException || e instanceof ConnectException) return "无法连接到 GitHub";
+        if (e instanceof SocketTimeoutException) return "GitHub 未及时响应";
         String m = e.getMessage();
         return m != null && !m.isEmpty() ? m : e.getClass().getSimpleName();
     }

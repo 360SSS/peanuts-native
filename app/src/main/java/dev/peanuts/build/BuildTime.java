@@ -78,21 +78,21 @@ public final class BuildTime {
         return t;
     }
 
-    /** "About 12 minutes left", "Less than a minute left" */
+    /** "About 12 minutes left", "剩余不到一分钟" */
     public static String leftWords(long ms) {
         if (ms < 0) return "";
-        if (ms < 60_000) return "Less than a minute left";
+        if (ms < 60_000) return "剩余不到一分钟";
         return about(ms) + " left";
     }
 
-    /** "About a minute", "About 32 minutes", "About an hour", "About 1 hour 20 minutes" */
+    /** "About a minute", "About 32 minutes", "大约一小时", "About 1 hour 20 minutes" */
     public static String about(long ms) {
         long min = Math.max(1, Math.round(ms / 60_000.0));
         if (min < 2) return "About a minute";
         if (min < 60) return "About " + min + " minutes";
         long h = min / 60, m = Math.round((min % 60) / 5.0) * 5;
         if (m == 60) { h++; m = 0; }
-        if (m == 0) return h == 1 ? "About an hour" : "About " + h + " hours";
+        if (m == 0) return h == 1 ? "大约一小时" : "About " + h + " hours";
         return String.format(Locale.ROOT, "About %d %s %d minutes", h, h == 1 ? "hour" : "hours", m);
     }
 

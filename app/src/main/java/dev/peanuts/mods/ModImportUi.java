@@ -20,7 +20,7 @@ import java.lang.reflect.Method;
 import java.util.Map;
 
 /**
- * "Install mod…" (DESIGN-MODS.md, this task's step 1; dev.peanuts.settings.ModsSection): the system pickers (folder or zip), resolved to a real path exactly as
+ * "安装 Mod…" (DESIGN-MODS.md, this task's step 1; dev.peanuts.settings.ModsSection): the system pickers (folder or zip), resolved to a real path exactly as
  * {@code dev.peanuts.ui.LibrarySettings}' own pickers do (a cloud-provider document with no real path is refused with the same wording), then handed
  * to {@link ModImporter} off the UI thread with a progress callback. Request codes and the {@code onActivityResult} hookup live in
  * {@code LibrarySettings} (which already owns that range); this class only does the picking UI and the import work once a path is in hand, so it has
@@ -37,7 +37,7 @@ public final class ModImportUi {
         default void installed(File mod) {}
     }
 
-    /** "Install mod…": folder or zip, same two-choice shape as Settings › Library's "Firmware" picker */
+    /** "安装 Mod…": folder or zip, same two-choice shape as Settings › Library's "固件" picker */
     public static void pick(Activity a, String titleId, Runnable onFolder, Runnable onZip) {
         dev.peanuts.ui.Sheet.Body box = new dev.peanuts.ui.Sheet.Body(a);
         android.app.AlertDialog[] d = new android.app.AlertDialog[1];
@@ -159,7 +159,7 @@ public final class ModImportUi {
                 UI.post(() -> done.onDone(false, e.getMessage()));
             } catch (IOException | RuntimeException e) {
                 // RuntimeException: ZipInputStream throws IllegalArgumentException at an entry whose name is not UTF-8 (a zip made on Windows with names in
-                // another code page); uncaught it ended this thread without an end, and the section showed "Installing a mod" until the app was closed
+                // another code page); uncaught it ended this thread without an end, and the section showed "正在安装模组" until the app was closed
                 ModImporter.deleteTree(staging);
                 UI.post(() -> done.onDone(false, ui(a, R.string.extras_could_not_extract_the_zip, (e.getMessage() == null ? e.toString() : e.getMessage()))));
             } finally {

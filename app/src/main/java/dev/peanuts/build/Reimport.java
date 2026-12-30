@@ -105,45 +105,45 @@ public final class Reimport {
         if (!gone.isEmpty()) {
             List<String> where = new ArrayList<>();
             if (roots != null) for (File r : roots) where.add(r.getPath());
-            p.missing = "Import again makes the .nup from your game files, and not all of them were found. Missing: " + String.join("; ", gone) + ". Looked in "
+            p.missing = "「重新导入」会用你的游戏文件制作 .nup，但没有找到全部文件。缺失：" + String.join("; ", gone) + "。已查找 "
                     + (where.isEmpty() ? "no folder (none is set in Settings › Library)" : String.join(", ", where))
-                    + ", two folders deep, and at the files added on the game page. Put the files back, or set their folders in Settings › Library, then tap "
-                    + "Import again. Nothing was changed.";
+                    + "（深入两层文件夹），以及游戏页面中添加的文件。请把文件放回去，或在「设置 › 游戏库」中设置它们的文件夹，然后点"
+                    + "「重新导入」。未做任何更改。";
         }
         return p;
     }
 
     /** The question before anything is done: what is deleted, what is kept, what was found */
     public static String confirm(Plan p, String name) {
-        return "This makes the .nup of " + name + " again from your game files, with the DLC found now, then builds the game again. It takes about 25 minutes, in the background.\n\n"
-                + "Deleted: the .nup that is there now (" + size(p.oldBytes) + ", " + p.nup.getPath() + "). It is replaced only when the new one is complete: if the "
+        return "这会用你的游戏文件重新制作 " + name + " 的 .nup（包含现在找到的 DLC），然后重新构建游戏。大约需要 25 分钟，在后台进行。\n\n"
+                + "Deleted: the .nup that is there now (" + size(p.oldBytes) + ", " + p.nup.getPath() + "）。只有新文件完整后才会替换它：如果"
                 + "import fails or is stopped, the game stays as it is.\n\n"
                 + "Kept: your saves, mods and settings, and the built game until the new build replaces it.\n\n"
-                + (p.leaves.isEmpty() ? "" : "Left out, as you chose on the game page: " + String.join(", ", p.leaves) + ".\n\n")
-                + "Found: " + found(p) + ". These files must stay in their folders until the import is done.";
+                + (p.leaves.isEmpty() ? "" : "按你在游戏页面上的选择，未包含：" + String.join(", ", p.leaves) + ".\n\n")
+                + "Found: " + found(p) + "。在导入完成之前，这些文件必须留在各自的文件夹中。";
     }
 
     /** The dumps in words: "the base game (Game.nsp), update v3 (Update.nsp), 2 DLC" */
     public static String found(Plan p) {
-        return "the base game (" + p.base.getName() + "), " + (p.update == null ? "no update" : "update " + version(p.updateVersion) + " (" + p.update.getName() + ")") + ", "
+        return "the base game (" + p.base.getName() + "), " + (p.update == null ? "无更新" : "update " + version(p.updateVersion) + " (" + p.update.getName() + ")") + ", "
                 + (p.dlcs.isEmpty() ? "no DLC" : p.dlcs.size() + " DLC");
     }
 
     /** The new file does not fit beside the old one: how much is needed, and the second choice when deleting the old one first makes room */
     public static String lowSpace(Plan p) {
         File dir = p.nup.getParentFile();
-        String s = "Import again keeps the old .nup until the new one is complete, so both are on the storage for a while. The new one needs about " + size(p.needBytes)
-                + " free in " + (dir == null ? "its folder" : dir.getPath()) + ", and " + size(p.freeBytes) + " is free now. Free up " + size(p.needBytes - p.freeBytes)
-                + " and tap Import again. Nothing was changed.";
-        if (p.fitsWithoutOld()) s += "\n\nOr delete the old .nup first (" + size(p.oldBytes) + "): then there is room. The risk: if the import fails or is stopped, the "
+        String s = "「重新导入」会保留旧 .nup，直到新文件完整，因此两者会暂时同时占用存储空间。新文件大约需要 " + size(p.needBytes)
+                + " free in " + (dir == null ? "its folder" : dir.getPath()) + "，以及 " + size(p.freeBytes) + " 目前可用。请释放 " + size(p.needBytes - p.freeBytes)
+                + "，然后点「重新导入」。未做任何更改。";
+        if (p.fitsWithoutOld()) s += "\n\n或者先删除旧 .nup（" + size(p.oldBytes) + "）：这样就有空间了。风险是：如果导入失败或被停止，"
                 + "game has no .nup and cannot be played until a build from its sheet has made one.";
         return s;
     }
 
     /** The second choice's own question: the old file goes before the new one is made */
     public static String deleteFirst(Plan p, String name) {
-        return p.nup.getPath() + " (" + size(p.oldBytes) + ") is deleted before the new one is made. If the import fails or is stopped, " + name + " cannot be played "
-                + "until a build from its sheet has made the .nup again. Your saves, mods and settings are kept.";
+        return p.nup.getPath() + " (" + size(p.oldBytes) + "）会在新文件制作完成前被删除。如果导入失败或被停止，" + name + " cannot be played "
+                + "直到根据其信息页构建并重新制作 .nup 后才能游玩。你的存档、模组和设置都会保留。";
     }
 
     /** A version as the game sheet writes it: the Switch form when it is one (upper 16 bits = release), else the number */

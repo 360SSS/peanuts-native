@@ -47,7 +47,7 @@ public final class ControllerSettings {
         return titleId != null && keys.contains(g) ? g : key;
     }
 
-    /** A game's own settings among the prefs: what "Use the settings for all games" removes (never its own layout, layout@<title ID>) */
+    /** A game's own settings among the prefs: what "使用所有游戏的设置" removes (never its own layout, layout@<title ID>) */
     public static java.util.List<String> owned(java.util.Set<String> keys, String titleId) {
         java.util.List<String> out = new java.util.ArrayList<>();
         if (titleId == null) return out;

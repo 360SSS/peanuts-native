@@ -308,7 +308,7 @@ public final class BuildLogBundle {
                     r.readFully(t);
                     int ts = firstNewline(t);
                     long keptHead = he, keptTail = t.length - ts;
-                    String mark = "\n[Share build log: " + size(len - keptHead - keptTail) + " cut here. The file has " + size(len) + "; its first " + size(keptHead)
+                    String mark = "\n[分享构建日志：" + size(len - keptHead - keptTail) + " 在此处截断。该文件有 " + size(len) + "; its first " + size(keptHead)
                             + " and its last " + size(keptTail) + " are kept]\n\n";
                     byte[] m = mark.getBytes(StandardCharsets.UTF_8);
                     body = new byte[(int) (keptHead + m.length + keptTail)];
@@ -387,17 +387,17 @@ public final class BuildLogBundle {
     /** What a reason means for a build, in a sentence */
     public static String meaning(int r, int status) {
         switch (r) {
-            case 1: return "The process ended itself.";
-            case 2: return status == 9 ? "Ended by signal 9 (SIGKILL): on many phones this is Android's low-memory killer." : "Ended by signal " + status + ".";
-            case 3: return "Android ended it to free memory.";
-            case 4: return "A Java crash.";
+            case 1: return "进程自行结束。";
+            case 2: return status == 9 ? "被信号 9（SIGKILL）结束：在许多手机上，这是 Android 的低内存查杀机制。" : "被信号结束：" + status + ".";
+            case 3: return "Android 为释放内存结束了它。";
+            case 4: return "Java 崩溃。";
             case 5: return "A native crash.";
-            case 6: return "Not responding (ANR).";
-            case 10: return "Stopped from the system (Force stop, a reinstall or adb).";
-            case 11: return "Stopped by the user from the system.";
-            case 16: return "The app was updated.";
-            case 9: return "Android ended it for using too many resources.";
-            case 14: return "Ended while frozen in the background.";
+            case 6: return "无响应（ANR）。";
+            case 10: return "被系统停止（强制停止、重新安装或 adb）。";
+            case 11: return "被用户从系统停止。";
+            case 16: return "应用已更新。";
+            case 9: return "Android 因其占用过多资源结束了它。";
+            case 14: return "在后台冻结时结束。";
             default: return "";
         }
     }
@@ -432,7 +432,7 @@ public final class BuildLogBundle {
         s.kv("step", field(json, "step"));
         s.kv("card", field(json, "error"));
         s.kv("tech", detail == null ? null : detail.split("\n", 2)[0]);
-        if (same > 1) s.kv("same end", same + " runs of the build log ended this way (Retry did not change it)");
+        if (same > 1) s.kv("same end", same + " 次构建日志运行以这种方式结束（重试没有改变结果）");
     }
 
     /** The summary's text: sections of "key: value" lines */

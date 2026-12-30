@@ -46,7 +46,7 @@ public final class Companions {
         } catch (ReflectiveOperationException e) {
             Throwable c = e.getCause();   // the catalog's own failure (no network, a bad answer): its words go after the first line, for Details
             android.util.Log.w("peanuts", "companions: catalog: " + (e.getCause() != null ? e.getCause() : e));   // the raw words for the log; the player reads the sentence
-            throw new IOException("The list of dual-screen companions could not be loaded. Check the internet connection, then try again.\n" + (c != null ? c : e), e);
+            throw new IOException("无法加载双屏伴侣应用列表。请检查网络连接，然后重试。\n" + (c != null ? c : e), e);
         }
     }
 
@@ -140,7 +140,7 @@ public final class Companions {
             Throwable c = e.getCause();
             if (c instanceof IOException) throw (IOException) c;
             android.util.Log.w("peanuts", "companions: install: " + (e.getCause() != null ? e.getCause() : e));   // the raw words for the log; the player reads the sentence
-            throw new IOException("The dual-screen companion could not be installed because of a problem in the app.\n" + (c != null ? c : e), e);
+            throw new IOException("由于应用出现问题，无法安装双屏伴侣应用。\n" + (c != null ? c : e), e);
         }
     }
 
@@ -155,7 +155,7 @@ public final class Companions {
             Throwable c = e.getCause();
             if (c instanceof IOException) throw (IOException) c;
             android.util.Log.w("peanuts", "companions: remove: " + (e.getCause() != null ? e.getCause() : e));   // the raw words for the log; the player reads the sentence
-            throw new IOException("The dual-screen companion could not be removed because of a problem in the app.\n" + (c != null ? c : e), e);
+            throw new IOException("由于应用出现问题，无法移除双屏伴侣应用。\n" + (c != null ? c : e), e);
         }
     }
 

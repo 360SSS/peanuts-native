@@ -74,7 +74,7 @@ public final class OldKit {
             if (!answer.optBoolean("ok", false)) throw new PnkImporter.PnkException(answer.optString("code", ""), answer.optString("error", ""));
             return out;
         } catch (JSONException e) {
-            throw new PnkImporter.PnkException("json", "The kit could not be converted.");
+            throw new PnkImporter.PnkException("json", "无法转换该构建套件。");
         } finally {
             delete(dir);
         }
@@ -129,10 +129,10 @@ public final class OldKit {
     }
 
     private static PnkImporter.PnkException notKit() {
-        return new PnkImporter.PnkException("not_kit", "This file is not a build kit this app can read.");
+        return new PnkImporter.PnkException("not_kit", "此文件不是本应用能读取的构建套件。");
     }
 
     private static PnkImporter.PnkException tooLarge() {
-        return new PnkImporter.PnkException("size", "This file is too large for a build kit.");
+        return new PnkImporter.PnkException("size", "此文件对构建套件来说太大了。");
     }
 }

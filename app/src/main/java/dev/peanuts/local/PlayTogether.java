@@ -34,7 +34,7 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 /**
- * "Play together" (DESIGN 6.1, 6.2, the canvas' P1 to P10, T3 and T4): opened from the game page's Peanuts Local tile and Home's card for every game whose
+ * "一起玩" (DESIGN 6.1, 6.2, the canvas' P1 to P10, T3 and T4): opened from the game page's Peanuts Local tile and Home's card for every game whose
  * main imports nn::ldn (LdnGames, {@link #offered}), its sheet with two rows, Host a room and Join a room, the Join row saying how many rooms of the game are nearby. Each opens a page of its
  * own (LocalPage): Host a room shows the room code large and the address small, the player's name, the game version, the mods, and Start game; Join a room
  * lists the rooms nearby (RoomsView) and takes a room code or an address, and a room picked and reached opens its page with what was checked and the steps
@@ -204,7 +204,7 @@ public final class PlayTogether {
         p.show(at != null ? start : null);
     }
 
-    /** A sentence after the banana check (P2's "Others need the same game version and the same mods.") */
+    /** A sentence after the banana check (P2's "其他人需要相同游戏版本和相同 Mod。") */
     private static View checked(Context c, CharSequence s) {
         LinearLayout r = PUi.row(c);
         r.setGravity(Gravity.TOP);
@@ -344,7 +344,7 @@ public final class PlayTogether {
                 if (r.open()) {
                     LinearLayout reached = PUi.add(box, LocalPage.check(a, LocalText.REACHED, LocalText.JUST_NOW), 8);
                     reached.setVisibility(View.GONE);
-                    new Thread(() -> {   // "Room reached": a probe while the room has the focus (A probes again before the start)
+                    new Thread(() -> {   // "已到达房间": a probe while the room has the focus (A probes again before the start)
                         boolean ok = RoomBrowser.reachable(r.host, r.port);
                         UI.post(() -> { if (ok && shown == r) { reached.setVisibility(View.VISIBLE); Feel.appeared(reached); } });
                     }, "pn-local-reach").start();

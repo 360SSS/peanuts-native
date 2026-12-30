@@ -47,7 +47,7 @@ public final class TouchSkins extends Activity {
     private SharedPreferences prefs() { return Prefs.open(this, "touch_controls"); }
     private String key() { return ControllerSettings.gameKey("skin", titleId); }
 
-    /** The On-screen controller page's Skin row: the skin in use, or on a game's page "As for all games" with the one for all games */
+    /** The On-screen controller page's Skin row: the skin in use, or on a game's page "与所有游戏相同" with the one for all games */
     static String label(Activity a, String titleId) {
         SharedPreferences p = Prefs.open(a, "touch_controls");
         String all = name(a, p.getString("skin", ""));

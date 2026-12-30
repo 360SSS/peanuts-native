@@ -48,7 +48,7 @@ final class SidePanel extends FrameLayout {
     private final Runnable tick = this::refresh;
 
     // The tabs: each a builder of its own (build); Performance's rows refresh twice a second while it shows
-    static String[] TAB_NAMES = {"Performance", "Display", "Controls", "General"};   // PEANUTS: not final, ModsPanel.opening puts Mods between Controls and General
+    static String[] TAB_NAMES = {"性能", "显示", "操控", "常规"};   // PEANUTS: not final, ModsPanel.opening puts Mods between Controls and General
     static int TAB_PERF = 0, TAB_DISPLAY = 1, TAB_CONTROLS = 2, TAB_GENERAL = 3;   // PEANUTS: not final: ModsPanel puts Peanuts first, Cheats and Mods before Controls, General last
     private int tab = TAB_PERF;
     private static final int FOCUS = 0xFFFFD54F;   // the tab bar's selected tab and the focus frame: a banana yellow, dark text on it
@@ -303,7 +303,7 @@ final class SidePanel extends FrameLayout {
     }
 
     /** One text size for all tab labels: the largest (16 sp at most, 10 at least) at which the widest label, in bold as when selected, fits its tab.
-     *  Auto-sizing each label on its own shrank "Performance" alone and set it lower than the others */
+     *  Auto-sizing each label on its own shrank "性能" alone and set it lower than the others */
     private void tabTextSize() {
         if (tabs.getChildCount() <= TAB_NAMES.length) return;
         float sp = getResources().getDisplayMetrics().scaledDensity, fit = 16;
@@ -439,7 +439,7 @@ final class SidePanel extends FrameLayout {
         gameOptions(k);
     }
 
-    /** The limit as a slider over every rate, the ones this game or screen does not take in grey, and "Let the game decide", which puts the point on the game's own rate */
+    /** The limit as a slider over every rate, the ones this game or screen does not take in grey, and "由游戏决定", which puts the point on the game's own rate */
     private void frameRate(dev.peanuts.ingame.Cards k) {
         String g = game();
         boolean limited = Prefs.limited(g);   // a frame limit, no locking (Prefs.PACE_CAPS)
@@ -451,15 +451,15 @@ final class SidePanel extends FrameLayout {
         String[] names = new String[rates.length];
         for (int i = 0; i < rates.length; i++) { rates[i] = up.get(i); names[i] = String.valueOf(fps(rates[i])); }
         k.section(ui(act, R.string.setting_frame_rate_title));
-        rateRow = k.notches(ID_RATE, "gauge", "Limit", "", names, 0, i -> (cap() == gameOwned ? "Game, " : "") + names[i] + " fps", i -> pickCap(rates[i]));
-        ownRow = k.toggle(ID_OWN, "game", "Let the game decide", "The point moves to the rate the game picks itself.", cap() == gameOwned, on -> {
+        rateRow = k.notches(ID_RATE, "gauge", "上限", "", names, 0, i -> (cap() == gameOwned ? "Game, " : "") + names[i] + " fps", i -> pickCap(rates[i]));
+        ownRow = k.toggle(ID_OWN, "game", "由游戏决定", "点会移动到游戏自行选择的速率。", cap() == gameOwned, on -> {
             int i = on || canRate == null ? rateRow.at() : dev.peanuts.ingame.Notches.nearest(canRate, rateRow.at() / (rates.length - 1f));   // off: the nearest rate this game takes
             if (on || i >= 0) pickCap(on ? gameOwned : rates[i]); else refresh();
         });
         if (Prefs.paced(g))   // Full game speed at low frame rates: sead's controller at the measured rate (Game settings has the same), live in the host
-            k.toggle(0, "fast-forward", "Full speed below 60 fps", "The game keeps its normal speed at 30 or 40 fps.", Prefs.decouple(act, g), on -> { Prefs.decouple(act, g, on); Native.decoupleSet(on); });
+            k.toggle(0, "fast-forward", "60 fps 以下全速", "游戏在 30 或 40 fps 时保持正常速度。", Prefs.decouple(act, g), on -> { Prefs.decouple(act, g, on); Native.decoupleSet(on); });
         if (Prefs.steps(g))   // Hold 60 fps: one step a frame at the cap of 60 (Game settings has the same), live in the host
-            k.toggle(0, "lock", "Hold 60 fps", "Never drops to 30 by itself. May slow down in heavy scenes.", Prefs.hold60(act, g), on -> { Prefs.hold60(act, g, on); Native.hold60Set(on); });
+            k.toggle(0, "lock", "锁定 60 fps", "自身不会降到 30。在繁重场景中可能变慢。", Prefs.hold60(act, g), on -> { Prefs.hold60(act, g, on); Native.hold60Set(on); });
         if (limited && Prefs.presentOnly(g)) k.note(Prefs.PRESENT_ONLY_NOTE);   // fps_limit_present: the limit paces the presents only
         if (limited && Prefs.fpsVariant(g)) k.note(Prefs.FPS_VARIANT_NOTE);     // the cap starts another version of the game (Profile.fpsVariant)
         showRate();
@@ -520,16 +520,16 @@ final class SidePanel extends FrameLayout {
             int runs = f.length > 3 ? Integer.parseInt(f[3]) : 0;
             // a game whose frame step moves in whole vsyncs (hle_fpslock.c dm_fps_limit_step) runs 45 and 40 at 30, at full speed
             boolean other = now > 0 && chosen > 0 && runs > 0 && 60 % chosen != 0 && runs < chosen;
-            if (restart && held(chosen) == null) line = "Restart the game to apply this.";
-            else if (other) line = chosen + " fps runs at " + runs + " here, at full game speed.";
+            if (restart && held(chosen) == null) line = "重启游戏后生效。";
+            else if (other) line = chosen + " fps runs at " + runs + " 在这里，以完整游戏速度。";
             else line = Prefs.screenRunsNote(act, g);   // a stored 90 or 120 above the display's highest rate runs at that rate
-        } else if (cap < 0) line = "This build has no frame rate cap.";
-        else if (fixed) line = "This game picks its own frame rate.";
+        } else if (cap < 0) line = "此构建没有帧率上限。";
+        else if (fixed) line = "此游戏自行决定帧率。";
         rateRow.sub(line == null ? null : dev.peanuts.smooth.DevView.panel(act, line));   // Developer view off: player words
         Integer hold = limited && own && !runsOwn ? held(chosen) : null;
-        ownRow.sub(hold != null ? "Held at " + fps(hold) + " fps. From the next start the game decides." : limited && own != runsOwn ? "From the next start" : null);
+        ownRow.sub(hold != null ? "保持在 " + fps(hold) + " fps。从下次启动起由游戏决定。" : limited && own != runsOwn ? "从下次启动起" : null);
         String why = Prefs.screenNote(act, g);   // why 90 or 120 is grey (fps cap audit B5)
-        rateRow.help(fixed ? "This game sets its own frame rate, so there is nothing to choose." : own ? "Move the point to set your own limit." : "Lower saves battery and heat." + (why != null ? " " + why : ""));
+        rateRow.help(fixed ? "此游戏设定自己的帧率，因此没有可选择的。" : own ? "移动滑点来设置你自己的上限。" : "更低可省电、减少发热。" + (why != null ? " " + why : ""));
     }
 
     /** Console mode, Resolution, the Upscaler with its sharpness, and the dynamic resolution: each only for a game that has it */
@@ -540,13 +540,13 @@ final class SidePanel extends FrameLayout {
         boolean simple = Prefs.simpleRes(act, g);   // a game with Resolution presets, tester rows off: no Upscaler or Dynamic resolution here (Settings › Help › Tester settings)
         boolean up = !simple && (Prefs.dlssGame(g) || GameUpscaler.shown(act, g)), drs = Prefs.drsGame(g) && !simple;
         if (!console && !res && !up && !drs) return;
-        k.section("Picture quality");
+        k.section("画面质量");
         // PEANUTS begin: Console mode (Docked / Handheld) while the game runs, for a game whose Resolution does not set the mode (ScreenMode): the host changes the
         // operation mode and posts the console's change notifications, as when a Switch is taken out of its dock (Native.graphicsModeSet with the scale following the
         // mode, hle_oe.c nxhost_graphics_mode_set); the choice is kept for the game
-        if (console) k.choice(ID_CONSOLE, "docked", ui(act, R.string.setting_graphics_console_mode_title), "As when a Switch leaves its dock. Some games change at their next scene.", dev.peanuts.ui.AppText.labels(act, ScreenMode.SHORT), ScreenMode.mode(act, g), m -> {
+        if (console) k.choice(ID_CONSOLE, "docked", ui(act, R.string.setting_graphics_console_mode_title), "如同 Switch 离开底座时。有些游戏在下一个场景改变。", dev.peanuts.ui.AppText.labels(act, ScreenMode.SHORT), ScreenMode.mode(act, g), m -> {
             ScreenMode.set(act, g, m);
-            if (act instanceof GameActivity && !Native.graphicsModeSet(-1, 1 - m)) Native.note("Console mode: this host cannot change it while the game runs; it applies at the next start");
+            if (act instanceof GameActivity && !Native.graphicsModeSet(-1, 1 - m)) Native.note("主机模式：游戏运行时此主机无法更改；下次启动时生效");
         });
         if (res) resolution(k, p, simple);
         if (up) upscaler(k);
@@ -554,8 +554,8 @@ final class SidePanel extends FrameLayout {
             int n = Prefs.DRS.length;
             String[] names = new String[n];
             for (int i = 0; i < n; i++) names[i] = Prefs.DRS_NAMES[n - 1 - i];
-            k.notches(ID_DRS, "dynamic", ui(act, R.string.setting_graphics_dynamic_resolution_title), "How small the game may draw for a moment when a scene gets heavy.", names, n - 1 - Prefs.drs(act, g),
-                    i -> i == n - 1 ? "Off" : "Down to " + names[i], i -> { int v = n - 1 - i; Prefs.drs(act, g, v); Native.drsSet(Prefs.DRS[v][0], Prefs.DRS[v][1]); });
+            k.notches(ID_DRS, "dynamic", ui(act, R.string.setting_graphics_dynamic_resolution_title), "场景变繁重时，游戏可短暂绘制到多小。", names, n - 1 - Prefs.drs(act, g),
+                    i -> i == n - 1 ? "关闭" : "最低 " + names[i], i -> { int v = n - 1 - i; Prefs.drs(act, g, v); Native.drsSet(Prefs.DRS[v][0], Prefs.DRS[v][1]); });
         }
     }
 
@@ -568,22 +568,22 @@ final class SidePanel extends FrameLayout {
      * under Advanced the window row follows as before.
      */
     private void resolution(dev.peanuts.ingame.Cards k, Profile p, boolean simple) {
-        String g = game(), next = "From the next start";
+        String g = game(), next = "从下次启动起";
         boolean now = p.resolutionLive() && act instanceof GameActivity;
         java.util.List<ResPresets.Preset> ps = ResPresets.presets(p);
         if (!ps.isEmpty()) {
             String rc = Prefs.resolutionChoice(act, g);
             ResPresets.Preset cur = ResPresets.of(ps, rc);
-            k.open(ID_RES_PRESET, "resolution", ui(act, R.string.setting_graphics_resolution_title), "Lower is faster and softer. The 3D picture changes at the next start.", cur != null ? cur.label : simple ? "Custom" : "Advanced", () -> {
+            k.open(ID_RES_PRESET, "resolution", ui(act, R.string.setting_graphics_resolution_title), "更低更快、更柔和。3D 画面在下次启动时变化。", cur != null ? cur.label : simple ? "自定义" : "高级设置", () -> {
                 String rec = Prefs.rec(act, g, Recommend.RES_PRESET);
                 int n = ps.size() + (simple ? 0 : 1);   // the tester rows are off (Settings › Help): the profile's choices alone
                 String[] names = new String[n], notes = new String[n];
                 for (int i = 0; i < ps.size(); i++) {
                     names[i] = ps.get(i).label;
-                    notes[i] = ps.get(i).detail() + (ps.get(i).id.equals(rec) ? ". Recommended for this device" : i == 0 ? ". The game's own" : "");
+                    notes[i] = ps.get(i).detail() + (ps.get(i).id.equals(rec) ? "。推荐用于此设备" : i == 0 ? "。游戏自身的" : "");
                 }
-                if (!simple) { names[n - 1] = "Advanced"; notes[n - 1] = "For testers: the window and the 3D scene set apart"; }
-                dev.peanuts.ingame.Pop.choose(act, "resolution", "Resolution", names, notes, cur != null ? ps.indexOf(cur) : simple ? -1 : ps.size(), w -> {
+                if (!simple) { names[n - 1] = "高级设置"; notes[n - 1] = "供测试者：窗口与 3D 场景分开设置"; }
+                dev.peanuts.ingame.Pop.choose(act, "resolution", "分辨率", names, notes, cur != null ? ps.indexOf(cur) : simple ? -1 : ps.size(), w -> {
                     Prefs.resPreset(act, g, w < ps.size() ? ps.get(w).id : ResPresets.ADVANCED);   // the game's own setting: the next start takes it too
                     if (now) window(p.resolutionLive(Prefs.startWindow(act, game())));
                     restyle(ID_RES_PRESET);
@@ -591,7 +591,7 @@ final class SidePanel extends FrameLayout {
             });
             if (!ResPresets.ADVANCED.equals(rc) || simple) return;
         }
-        String title = ps.isEmpty() ? "Resolution" : "Window", cur = Prefs.gameWindow(act, g), line = now ? "The size the game draws at." : "The size the game draws at, from its next start.";
+        String title = ps.isEmpty() ? "分辨率" : "窗口", cur = Prefs.gameWindow(act, g), line = now ? "游戏绘制的尺寸。" : "游戏的渲染尺寸，下次启动时生效。";
         String[] modes = p.modes();
         java.util.function.Consumer<String> set = v -> {
             Prefs.gameWindow(act, g, v);   // the game's own setting: the next start takes it too
@@ -602,10 +602,10 @@ final class SidePanel extends FrameLayout {
             k.choice(ID_RES, "docked", ui(act, R.string.setting_graphics_console_mode_title), line, dev.peanuts.ui.AppText.labels(act, ScreenMode.SHORT), Math.max(0, p.modeOf(cur)), i -> set.accept(modes[i])).sub(now ? null : next);   // Original shows as Docked (Profile.modeOf)
             return;
         }
-        k.open(ID_RES, "resolution", title, line, Prefs.ownWindow(act, g) ? shortWindow(cur) : "Default", () -> {
+        k.open(ID_RES, "resolution", title, line, Prefs.ownWindow(act, g) ? shortWindow(cur) : "默认", () -> {
             String[] names = new String[Prefs.WINDOWS.length + 1], notes = new String[names.length];
-            names[0] = "Default";
-            notes[0] = shortWindow(Prefs.defaultWindow(act, g)) + ", as in Settings";
+            names[0] = "默认";
+            notes[0] = shortWindow(Prefs.defaultWindow(act, g)) + "，与设置中一样";
             for (int i = 0; i < Prefs.WINDOWS.length; i++) {   // a choice the game draws at another size says so (Profile.windowLabel)
                 String[] s = split(p.windowLabel(Prefs.WINDOWS[i], Prefs.WINDOW_NAMES[i]));
                 names[i + 1] = s[0]; notes[i + 1] = s[1];
@@ -618,7 +618,7 @@ final class SidePanel extends FrameLayout {
     private static void window(int[] m) { if (m != null && !Native.graphicsModeSet(m[0], m[1])) Native.note("Resolution: this host cannot change the window live; it applies at the next start"); }
     private static String shortWindow(String w) { int i = java.util.Arrays.asList(Prefs.WINDOWS).indexOf(w); return i < 0 ? w : Prefs.WINDOW_SHORT[i]; }
 
-    /** "Bilinear (fastest, softest)" as a name and its line: "Bilinear", "Fastest, softest" */
+    /** "双线性（速度快，画面柔和）" as a name and its line: "双线性", "最快、最柔和" */
     static String[] split(String s) {
         int a = s.indexOf(" ("), b = s.lastIndexOf(')');
         if (a < 0 || b < a) return new String[] {s, ""};
@@ -639,22 +639,22 @@ final class SidePanel extends FrameLayout {
         boolean dlss = Prefs.dlssGame(g);
         String[] all = dlss ? DlssTune.MODE_NAMES : GameUpscaler.MODES;
         int at = dlss ? GameUpscaler.dlssMode(act, g) : GameUpscaler.mode(act, g);
-        dev.peanuts.ingame.Row up = k.open(ID_UP, "upscale", ui(act, R.string.setting_graphics_upscaler_title), "Brings the picture to the size of your screen.", split(all[at])[0], () ->
-                choose(act, "upscale", "Upscaler", all, dlss ? GameUpscaler.dlssMode(act, g) : GameUpscaler.mode(act, g), i -> {
+        dev.peanuts.ingame.Row up = k.open(ID_UP, "upscale", ui(act, R.string.setting_graphics_upscaler_title), "将画面调整到屏幕大小。", split(all[at])[0], () ->
+                choose(act, "upscale", "升频器", all, dlss ? GameUpscaler.dlssMode(act, g) : GameUpscaler.mode(act, g), i -> {
                     if (dlss) GameUpscaler.dlssMode(act, g, i); else GameUpscaler.mode(act, g, i);
                     restyle(ID_UP);
                 }));
-        if (act instanceof GameActivity && !((GameActivity) act).live()) up.sub("From the next start");   // this run takes no live changes: DM_CTL is off
+        if (act instanceof GameActivity && !((GameActivity) act).live()) up.sub("从下次启动起");   // this run takes no live changes: DM_CTL is off
         if (dlss && DlssTune.showsClarity(at)) {
-            String[] c = {"Steady", "", "", "", "Clear"};
-            k.notches(0, "clarity", ui(act, R.string.game_motion_clarity), "Clear shows more in motion and may flicker.", c, GameUpscaler.clarity(act, g), i -> DlssTune.CLARITY_NAMES[i], i -> GameUpscaler.clarity(act, g, i));
+            String[] c = {"稳定", "", "", "", "清空"};
+            k.notches(0, "clarity", ui(act, R.string.game_motion_clarity), "“清晰”在运动画面中细节更多，但可能会闪烁。", c, GameUpscaler.clarity(act, g), i -> DlssTune.CLARITY_NAMES[i], i -> GameUpscaler.clarity(act, g, i));
         }
         if (dlss ? !DlssTune.showsSharp(at) : at != GameUpscaler.MODE_FSR) return;
         String[] names = dlss ? DlssTune.sharpNames() : GameUpscaler.SHARP_NAMES;
         int max = names.length - 1, s = dlss ? GameUpscaler.dlssSharp(act, g) : GameUpscaler.sharpIndex(GameUpscaler.sharp(act, g));
         dev.peanuts.ingame.Row[] row = new dev.peanuts.ingame.Row[1];
-        java.util.function.IntConsumer look = i -> row[0].hot(i == max).help(i == max ? "Every edge as crisp as it gets." : "Sharpens the picture after upscaling.");
-        row[0] = k.notches(ID_SHARP, "sharpness", "Sharpness", "", names, s, i -> i == max ? "Max" : names[i], i -> {
+        java.util.function.IntConsumer look = i -> row[0].hot(i == max).help(i == max ? "每条边缘都尽可能清晰。" : "放大后锐化画面。");
+        row[0] = k.notches(ID_SHARP, "sharpness", "锐度", "", names, s, i -> i == max ? "最高" : names[i], i -> {
             if (dlss) GameUpscaler.dlssSharp(act, g, i); else GameUpscaler.sharp(act, g, GameUpscaler.SHARPS[i]);
             look.accept(i);
         });
@@ -670,14 +670,14 @@ final class SidePanel extends FrameLayout {
         int cur = Lsfg.choice(act, g), at = 0;
         for (int i = 0; i < kinds.length; i++) { names[i] = dev.peanuts.ui.AppText.display(act, FrameGenChoice.name(kinds[i])); if (kinds[i] == cur) at = i; }
         k.section(ui(act, R.string.setting_graphics_frame_generation_title));
-        fgRow = k.choice(ID_FG, "frame-gen", "Method", "Adds frames between the game's own. LSFG needs your Lossless.dll.", names, at, i -> { Lsfg.choice(act, g, kinds[i]); Lsfg.push(act, g); restyle(ID_FG); });
+        fgRow = k.choice(ID_FG, "frame-gen", "方法", "在游戏自身的帧之间补帧。LSFG 需要你的 Lossless.dll。", names, at, i -> { Lsfg.choice(act, g, kinds[i]); Lsfg.push(act, g); restyle(ID_FG); });
         if (cur == FrameGenChoice.OFF) return;
         java.util.function.Consumer<Runnable> set = r -> { r.run(); Lsfg.push(act, g); refresh(); };
         int target = Lsfg.target(act);
-        k.choice(ID_FG_TARGET, "aim", "Target", "The frame rate to reach. Fixed adds the same number of frames each time.", new String[] {ui(act, R.string.game_fixed), "60", "90", "120"}, index(Lsfg.TARGETS, target),
+        k.choice(ID_FG_TARGET, "aim", "目标", "要达到的帧率。“固定”模式每次补相同数量的帧。", new String[] {ui(act, R.string.game_fixed), "60", "90", "120"}, index(Lsfg.TARGETS, target),
                 i -> { set.accept(() -> Lsfg.target(act, Lsfg.TARGETS[i])); if ((Lsfg.TARGETS[i] == 0) != (target == 0)) restyle(ID_FG_TARGET); });
-        if (target == 0) k.choice(0, "layers", "Frames shown", "For each frame the game draws.", new String[] {"2x", "3x", "4x"}, index(Lsfg.MULTS, Lsfg.multiplier(act)), i -> set.accept(() -> Lsfg.multiplier(act, Lsfg.MULTS[i])));
-        if (cur == FrameGenChoice.LSFG) k.choice(0, "motion", "Motion detail", "Lower is faster.", new String[] {"25%", "50%", "75%", "100%"}, index(Lsfg.FLOWS, Lsfg.flow(act)), i -> set.accept(() -> Lsfg.flow(act, Lsfg.FLOWS[i])));
+        if (target == 0) k.choice(0, "layers", "显示的帧", "游戏绘制的每一帧。", new String[] {"2x", "3x", "4x"}, index(Lsfg.MULTS, Lsfg.multiplier(act)), i -> set.accept(() -> Lsfg.multiplier(act, Lsfg.MULTS[i])));
+        if (cur == FrameGenChoice.LSFG) k.choice(0, "motion", "动作细节", "越低越快。", new String[] {"25%", "50%", "75%", "100%"}, index(Lsfg.FLOWS, Lsfg.flow(act)), i -> set.accept(() -> Lsfg.flow(act, Lsfg.FLOWS[i])));
     }
 
     private static int index(int[] values, int v) { for (int i = 0; i < values.length; i++) if (values[i] == v) return i; return 0; }
@@ -686,7 +686,7 @@ final class SidePanel extends FrameLayout {
     private void gameOptions(dev.peanuts.ingame.Cards k) {
         Profile p = Profile.of(game());
         if (p == null || p.options.isEmpty() || !(act instanceof GameActivity)) return;
-        String next = "From the next start";
+        String next = "从下次启动起";
         boolean live = false, later = false;
         for (Profile.Option o : p.options) { live |= o.live; later |= !o.live; }
         if (live) {
@@ -694,7 +694,7 @@ final class SidePanel extends FrameLayout {
             for (Profile.Option o : p.options) if (o.live) k.toggle(0, "settings", o.label, "", Prefs.gameOption(act, game(), o.env), on -> Prefs.gameOption(act, game(), o.env, on));
         }
         if (!later) return;
-        k.section(live ? next : "This game");
+        k.section(live ? next : "此游戏");
         int n = 0;
         for (Profile.OptionGroup grp : p.optionGroups) {
             java.util.List<Profile.Option> members = Profile.groupMembers(p.options, grp.name);
@@ -702,7 +702,7 @@ final class SidePanel extends FrameLayout {
             Profile.Option cur = Profile.groupChoice(p.options, grp.name, env -> Prefs.gameOption(act, game(), env));
             int id = ID_OPT_GROUP + n++;
             String[] names = new String[members.size() + 1];
-            names[0] = "Default";
+            names[0] = "默认";
             for (int i = 1; i < names.length; i++) names[i] = members.get(i - 1).label;
             int at = cur == null ? 0 : 1 + members.indexOf(cur);
             k.open(id, "layers", grp.label, "", names[at], () -> dev.peanuts.ingame.Pop.choose(act, "layers", grp.label, names, null, at, i -> {
@@ -730,7 +730,7 @@ final class SidePanel extends FrameLayout {
         String g = game();
         dev.peanuts.ingame.Cards k = cards();
         k.section(ui(act, R.string.setting_graphics_overlay_title));
-        String[] help = {"No numbers over the game.", "The frame rate and its graph.", "Adds heat, power and battery.", "Everything, with GPU, CPU and memory.", "Pick each line yourself."};
+        String[] help = {"游戏上方不显示数字。", "帧率及其曲线图。", "增加发热、功耗和耗电。", "全部，包括 GPU、CPU 和内存。", "自己选择每一行。"};
         int level = dev.peanuts.overlay.HudSettings.level(act);
         dev.peanuts.ingame.Row[] row = new dev.peanuts.ingame.Row[3];
         java.util.function.IntConsumer under = i -> {   // the rows under the slider come and go in place: it may still be under a finger
@@ -738,27 +738,27 @@ final class SidePanel extends FrameLayout {
             row[2].setVisibility(i > 0 ? VISIBLE : GONE);
         };
         String[] levels = dev.peanuts.ui.AppText.labels(act, dev.peanuts.overlay.HudSettings.LEVELS);
-        row[0] = k.notches(ID_OVERLAY, "overlay", "Performance overlay", help[level], levels, level, i -> levels[i], i -> {
+        row[0] = k.notches(ID_OVERLAY, "overlay", "性能叠加层", help[level], levels, level, i -> levels[i], i -> {
             dev.peanuts.overlay.HudSettings.level(act, i);
             row[0].help(help[i]);
             row[1].value(overlayLines());
             under.accept(i);
         });
-        row[1] = k.open(ID_LINES, "list", "Lines", "Choose what the overlay shows.", overlayLines(), () -> dev.peanuts.ingame.OverlayLook.lines(act, () -> row[1].value(overlayLines())));
-        row[2] = k.open(ID_LOOK, "corner", "Style and position", "How the overlay looks and where it sits.", overlayStyle(), () -> dev.peanuts.ingame.OverlayLook.open(act, () -> { row[2].value(overlayStyle()); row[1].value(overlayLines()); }));
+        row[1] = k.open(ID_LINES, "list", "线条", "选择悬浮层显示的内容。", overlayLines(), () -> dev.peanuts.ingame.OverlayLook.lines(act, () -> row[1].value(overlayLines())));
+        row[2] = k.open(ID_LOOK, "corner", "样式和位置", "叠加层的外观和位置。", overlayStyle(), () -> dev.peanuts.ingame.OverlayLook.open(act, () -> { row[2].value(overlayStyle()); row[1].value(overlayLines()); }));
         under.accept(level);
 
         picture(k);
 
         k.section(ui(act, R.string.label_filter));
         int crt = CrtFilter.mode(act, g);
-        k.open(ID_CRT, "crt", "Screen filter", "Makes the picture look like an old screen.", CrtFilter.label(crt), () -> {
+        k.open(ID_CRT, "crt", "屏幕滤镜", "让画面看起来像旧屏幕。", CrtFilter.label(crt), () -> {
             String[] names = new String[CrtFilter.MODES.length];
             for (int i = 0; i < names.length; i++) names[i] = CrtFilter.label(i);
             dev.peanuts.ingame.FilterPick.open(act, names, CrtFilter.mode(act, g), i -> CrtFilter.mode(act, g, i), () -> restyle(ID_CRT));
         });
         if (crt != CrtFilter.OFF && dev.peanuts.companion.CompanionCrt.supported())   // the bottom screen's companion page, live (dev.peanuts.companion.CompanionPage follows it)
-            k.toggle(0, "companion", "Also on the bottom screen", "The companion gets the same filter.", CrtFilter.bottom(act), on -> CrtFilter.bottom(act, on));
+            k.toggle(0, "companion", "也在下屏显示", "伴侣画面使用相同的滤镜。", CrtFilter.bottom(act), on -> CrtFilter.bottom(act, on));
     }
 
     private String overlayStyle() { return dev.peanuts.ui.AppText.display(act, dev.peanuts.overlay.HudSettings.STYLE_NAMES[dev.peanuts.overlay.HudSettings.style(act)]); }
@@ -780,10 +780,10 @@ final class SidePanel extends FrameLayout {
         // Fit and Stretch after Fill clear it. One line says when this run and the stored choice differ
         Runnable say = () -> {
             boolean want = canFill && GameSettings.filling(act, g);
-            shape[0].sub(want != fillRun && canFill ? want ? "Restart the game to apply Fill." : "Restart the game to leave Fill." : live ? null : "From the next start");
+            shape[0].sub(want != fillRun && canFill ? want ? "重启游戏以应用“填满”。" : "重启游戏以退出“填满”模式。" : live ? null : "从下次启动起");
         };
-        String line = "Fit keeps the game's shape, Stretch fills the screen" + (canFill ? ", Fill draws the game for this screen." + (Profile.of(g).aspectUntested ? " Untested on this game." : "") : ". " + noFill);
-        shape[0] = k.choice(ID_FIT, "aspect", "Shape", line, canFill ? new String[] {ui(act, R.string.screens_fit), ui(act, R.string.screens_stretch), ui(act, R.string.screens_fill)} : new String[] {ui(act, R.string.screens_fit), ui(act, R.string.screens_stretch)}, canFill && GameSettings.filling(act, g) ? 2 : st ? 1 : 0, i -> {
+        String line = "适配保持游戏形状，拉伸填满屏幕" + (canFill ? "，填充会为此屏幕绘制游戏。" + (Profile.of(g).aspectUntested ? " 在此游戏上未经测试。" : "") : ". " + noFill);
+        shape[0] = k.choice(ID_FIT, "aspect", "形状", line, canFill ? new String[] {ui(act, R.string.screens_fit), ui(act, R.string.screens_stretch), ui(act, R.string.screens_fill)} : new String[] {ui(act, R.string.screens_fit), ui(act, R.string.screens_stretch)}, canFill && GameSettings.filling(act, g) ? 2 : st ? 1 : 0, i -> {
             if (canFill) {
                 if (i == 2) Prefs.aspect(act, g, ScreenShape.CHOICE);
                 else if (GameSettings.filling(act, g)) Prefs.aspect(act, g, null);
@@ -792,11 +792,11 @@ final class SidePanel extends FrameLayout {
             send.run();
         });
         say.run();
-        size[0] = k.slider(ID_PICTURE, "resize", ui(act, R.string.screens_size), "Smaller leaves room for the on-screen controls.", PictureFit.steps(), PictureFit.stepOfSize(sz), i -> PictureFit.sizeOfStep(i) + "%", i -> send.run());
+        size[0] = k.slider(ID_PICTURE, "resize", ui(act, R.string.screens_size), "更小可为屏幕控件留出空间。", PictureFit.steps(), PictureFit.stepOfSize(sz), i -> PictureFit.sizeOfStep(i) + "%", i -> send.run());
         TouchControls t = rows.touch();
         float y = t.picturePosition();
-        k.choice(ID_PLACE, "place", ui(act, R.string.screens_position), "Where the picture sits in the free space of this screen.", new String[] {ui(act, R.string.label_top), ui(act, R.string.screens_centre), ui(act, R.string.label_bottom)}, Math.abs(y * 2 - Math.round(y * 2)) < 0.02f ? Math.round(y * 2) : -1, i -> t.setPicturePosition(i / 2f));   // -1: moved somewhere else (Arrange screens)
-        k.open(0, "picture", ui(act, R.string.setting_screens_arrange_screens_title), "Move the picture and the companion where you want them.", "", () -> {
+        k.choice(ID_PLACE, "place", ui(act, R.string.screens_position), "画面在屏幕空余空间中的位置。", new String[] {ui(act, R.string.label_top), ui(act, R.string.screens_centre), ui(act, R.string.label_bottom)}, Math.abs(y * 2 - Math.round(y * 2)) < 0.02f ? Math.round(y * 2) : -1, i -> t.setPicturePosition(i / 2f));   // -1: moved somewhere else (Arrange screens)
+        k.open(0, "picture", ui(act, R.string.setting_screens_arrange_screens_title), "把画面和伴侣画面移到你想要的位置。", "", () -> {
             if (t.onEditStart != null) t.onEditStart.run();   // closes the panel
             dev.peanuts.companion.ArrangeScreens.open(act);
         }).setEnabled(dev.peanuts.companion.CompanionBeside.notArrangeable(act) == null);
@@ -812,27 +812,27 @@ final class SidePanel extends FrameLayout {
         if (ga != null) {
             playerOne(k, ga);
             int moved = Prefs.ownPadMap(act, g) ? PadMap.parse(Prefs.padMap(act, g), 0).moved(PadMap.parse(Prefs.padMap(act), 0)) : 0;   // against Settings' mapping, which a game without its own has
-            k.open(ID_MAP, "buttons", ui(act, R.string.screens_button_mapping), "Which button does what in this game.", moved == 0 ? "Default" : moved + " changed", () -> PadMapUi.forGame(act, ga.game(), () -> restyle(ID_MAP))).sub("From the next start");
+            k.open(ID_MAP, "buttons", ui(act, R.string.screens_button_mapping), "此游戏中每个按钮的作用。", moved == 0 ? "默认" : moved + " changed", () -> PadMapUi.forGame(act, ga.game(), () -> restyle(ID_MAP))).sub("从下次启动起");
         }
         // Rumble: the game's vibration on the controller or the phone, this game's setting (Game settings › Rumble), applied at once (GameActivity.rumble)
-        k.toggle(0, "rumble", ui(act, R.string.controls_rumble), "The game's vibration on the controller or the phone.", Prefs.rumble(act, g), on -> { if (ga != null) ga.rumble(on); else Prefs.rumble(act, g, on); });
+        k.toggle(0, "rumble", ui(act, R.string.controls_rumble), "游戏在控制器或手机上的振动。", Prefs.rumble(act, g), on -> { if (ga != null) ga.rumble(on); else Prefs.rumble(act, g, on); });
         String[] ends = new String[Prefs.MOTION_NAMES.length];   // the phone's gyro scale (Prefs.MOTION_PCT), applied at each step and kept for the game (the same setting as Game settings › Controls)
         java.util.Arrays.fill(ends, "");
-        ends[0] = "Slow";
-        ends[ends.length - 1] = "Fast";
-        k.notches(0, "tilt", ui(act, R.string.game_motion_sensitivity), "How strongly the game answers when you tilt.", ends, Prefs.motionSens(act, g), i -> Prefs.MOTION_NAMES[i], i -> { Prefs.motionSens(act, g, i); Native.motionSens(Prefs.MOTION_PCT[i] / 100f); });
+        ends[0] = "慢";
+        ends[ends.length - 1] = "快";
+        k.notches(0, "tilt", ui(act, R.string.game_motion_sensitivity), "倾斜时游戏响应的强度。", ends, Prefs.motionSens(act, g), i -> Prefs.MOTION_NAMES[i], i -> { Prefs.motionSens(act, g, i); Native.motionSens(Prefs.MOTION_PCT[i] / 100f); });
 
         TouchControls t = rows.touch();
         t.refreshPrefs();   // the rows show what the page may have changed since the game started
         k.section(ui(act, R.string.screens_on_screen_controls));
-        k.choice(ID_TOUCH, "touch-controls", ui(act, R.string.label_show), "Auto hides them while a controller is in use.", dev.peanuts.ui.AppText.labels(act, TouchControls.MODE_NAMES), t.mode(), i -> { boolean off = t.mode() == TouchControls.MODE_OFF; t.pickMode(i); if (off != (i == TouchControls.MODE_OFF)) restyle(ID_TOUCH); });
+        k.choice(ID_TOUCH, "touch-controls", ui(act, R.string.label_show), "使用手柄时，“自动”会隐藏它们。", dev.peanuts.ui.AppText.labels(act, TouchControls.MODE_NAMES), t.mode(), i -> { boolean off = t.mode() == TouchControls.MODE_OFF; t.pickMode(i); if (off != (i == TouchControls.MODE_OFF)) restyle(ID_TOUCH); });
         if (t.mode() != TouchControls.MODE_OFF) {
-            k.slider(0, "contrast", ui(act, R.string.controls_opacity), "How strongly the buttons cover the game.", 90, t.opacityPct() - 10, i -> i + 10 + "%", i -> t.opacityPct(i + 10));
+            k.slider(0, "contrast", ui(act, R.string.controls_opacity), "按钮覆盖游戏的强度。", 90, t.opacityPct() - 10, i -> i + 10 + "%", i -> t.opacityPct(i + 10));
             int lo = dev.peanuts.touch.ControllerSettings.SIZE_LO;
-            k.slider(0, "resize", ui(act, R.string.screens_size), "All buttons at once.", dev.peanuts.touch.ControllerSettings.SIZE_HI - lo, t.sizePct() - lo, i -> i + lo + "%", i -> t.sizePct(i + lo));
-            k.open(0, "edit", ui(act, R.string.controls_edit_layout), "Move, resize and hide each button over the game.", "", t::startEditLayout);
+            k.slider(0, "resize", ui(act, R.string.screens_size), "所有按钮同时。", dev.peanuts.touch.ControllerSettings.SIZE_HI - lo, t.sizePct() - lo, i -> i + lo + "%", i -> t.sizePct(i + lo));
+            k.open(0, "edit", ui(act, R.string.controls_edit_layout), "在游戏上移动、调整大小和隐藏每个按钮。", "", t::startEditLayout);
         }
-        k.toggle(0, "log", "Log over the game", "The newest lines of the game's log, for a bug report.", TouchControls.showLog(act), on -> TouchControls.showLog(act, on));
+        k.toggle(0, "log", "游戏上方的日志", "游戏日志的最新几行，用于错误报告。", TouchControls.showLog(act), on -> TouchControls.showLog(act, on));
     }
 
     /**
@@ -844,14 +844,14 @@ final class SidePanel extends FrameLayout {
         if (pads.isEmpty()) return;
         PadOrder.Pad one = ga.playerOne();
         String chosen = Prefs.padFirst(act);
-        k.open(ID_ONE, "controller", ui(act, R.string.screens_player_1), "The controller that plays as player 1.", one != null ? one.name : "None", () -> {
+        k.open(ID_ONE, "controller", ui(act, R.string.screens_player_1), "作为玩家 1 的手柄。", one != null ? one.name : "无", () -> {
             String[] names = new String[pads.size() + 1], notes = new String[names.length];
             names[0] = ui(act, R.string.label_automatic);
-            notes[0] = "A connected controller before the device's own";
+            notes[0] = "已连接的控制器优先于设备自身的";
             int at = 0;
             for (int i = 0; i < pads.size(); i++) { names[i + 1] = pads.get(i).name; notes[i + 1] = ""; if (!chosen.isEmpty() && chosen.equals(pads.get(i).key)) at = i + 1; }
-            dev.peanuts.ingame.Pop.choose(act, "controller", "Player 1", names, notes, at, w -> { ga.choosePlayerOne(w == 0 ? "" : pads.get(w - 1).key); restyle(ID_ONE); });
-        }).sub(chosen.isEmpty() ? "Automatic" : null);
+            dev.peanuts.ingame.Pop.choose(act, "controller", "玩家 1", names, notes, at, w -> { ga.choosePlayerOne(w == 0 ? "" : pads.get(w - 1).key); restyle(ID_ONE); });
+        }).sub(chosen.isEmpty() ? "自动" : null);
     }
 
     /**
@@ -870,7 +870,7 @@ final class SidePanel extends FrameLayout {
             k.toggle(0, "flask", e.name, "", on.contains(e.key), x -> {
                 Prefs.cheatOn(act, game(), e.key, x);
                 int r = Native.cheatSet(e.key, x);
-                if (r != 1) Native.note("[RED] [nxlaunch] cheat \"" + e.key + "\" " + (x ? "on" : "off") + ": the host did not take it (" + r + (r == 0 ? ": no plain cheat, see the cheats lines above" : r == -1 ? ": no such cheat" : ": not in this host") + ")");
+                if (r != 1) Native.note("[RED] [nxlaunch] cheat \"" + e.key + "\" " + (x ? "on" : "off") + ": the host did not take it (" + r + (r == 0 ? "：没有普通作弊，见上方作弊行" : r == -1 ? ": no such cheat" : ": not in this host") + ")");
             });
         }
     }
@@ -879,18 +879,18 @@ final class SidePanel extends FrameLayout {
 
     private void general() {
         dev.peanuts.ingame.Cards k = cards();
-        k.section("This menu");
-        k.choice(ID_SIZE, "resize", ui(act, R.string.screens_size), "How wide the menu is and how high its rows are.", dev.peanuts.ui.AppText.labels(act, PanelLook.NAMES), Prefs.panelSize(act), i -> { Prefs.panelSize(act, i); restyle(ID_SIZE); });
-        k.choice(ID_TEXT, "text", "Text", "The size of the text in the menu.", dev.peanuts.ui.AppText.labels(act, PanelLook.NAMES), Prefs.panelText(act), i -> { Prefs.panelText(act, i); restyle(ID_TEXT); });
+        k.section("此菜单");
+        k.choice(ID_SIZE, "resize", ui(act, R.string.screens_size), "菜单的宽度和每行的高度。", dev.peanuts.ui.AppText.labels(act, PanelLook.NAMES), Prefs.panelSize(act), i -> { Prefs.panelSize(act, i); restyle(ID_SIZE); });
+        k.choice(ID_TEXT, "text", "文本", "菜单中文字的大小。", dev.peanuts.ui.AppText.labels(act, PanelLook.NAMES), Prefs.panelText(act), i -> { Prefs.panelText(act, i); restyle(ID_TEXT); });
         InGamePanel.layoutRow(this, k, ID_LAYOUT, () -> restyle(ID_LAYOUT));
         k.section(ui(act, R.string.label_feel));
-        k.toggle(0, "haptics", ui(act, R.string.game_vibrate_step), "A short tick as you move through the menu.", dev.peanuts.ui.MenuFeel.haptics(act), on -> { dev.peanuts.ui.MenuFeel.haptics(act, on); if (on) dev.peanuts.ui.MenuFeel.select(box); });
-        k.toggle(0, "sound", ui(act, R.string.game_menu_sounds), "Soft sounds on each step and choice.", dev.peanuts.ui.MenuFeel.sounds(act), on -> { dev.peanuts.ui.MenuFeel.sounds(act, on); if (on) dev.peanuts.ui.MenuFeel.select(box); });
-        k.toggle(0, "motion", "Reduced motion", "Only gentle fades. The same setting as in the app.", dev.peanuts.PeanutsPrefs.motionReduced(act), on -> dev.peanuts.PeanutsPrefs.motionReducedInGame(act, on));
+        k.toggle(0, "haptics", ui(act, R.string.game_vibrate_step), "在菜单中移动时的短促滴答声。", dev.peanuts.ui.MenuFeel.haptics(act), on -> { dev.peanuts.ui.MenuFeel.haptics(act, on); if (on) dev.peanuts.ui.MenuFeel.select(box); });
+        k.toggle(0, "sound", ui(act, R.string.game_menu_sounds), "每一步和每个选择都有轻柔的声音。", dev.peanuts.ui.MenuFeel.sounds(act), on -> { dev.peanuts.ui.MenuFeel.sounds(act, on); if (on) dev.peanuts.ui.MenuFeel.select(box); });
+        k.toggle(0, "motion", "减少动态", "只有柔和的淡入淡出。与应用内的设置相同。", dev.peanuts.PeanutsPrefs.motionReduced(act), on -> dev.peanuts.PeanutsPrefs.motionReducedInGame(act, on));
         k.section(ui(act, R.string.files_this_game));
-        k.toggle(0, "pause", "Start paused", "The game waits when you come back from another app.", Prefs.pauseOnReturn(act, game()), on -> Prefs.pauseOnReturn(act, game(), on));
+        k.toggle(0, "pause", "暂停启动", "从另一个应用返回时，游戏会等待。", Prefs.pauseOnReturn(act, game()), on -> Prefs.pauseOnReturn(act, game(), on));
         if (!ModsPanel.shows()) cheatRows(k);   // the cheat switches are in the Cheats tab when it shows
-        k.credit("Menu by davdxpx");
+        k.credit("菜单由 davdxpx 制作");
     }
 
     /** Twice a second while open: what the frame rate's rows and frame generation say */

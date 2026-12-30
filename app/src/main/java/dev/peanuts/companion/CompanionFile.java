@@ -131,7 +131,7 @@ public final class CompanionFile {
      */
     public static Kind decide(Info info, String wantTitle, String wantName, String have, int runtime, boolean allowOlder) throws Refused {
         if (wantTitle != null && !wantTitle.equalsIgnoreCase(info.titleId))
-            throw new Refused(Refused.WRONG_TITLE, "This companion is for another game (title ID " + info.titleId + "), not " + (wantName == null || wantName.isEmpty() ? wantTitle : wantName) + ".");
+            throw new Refused(Refused.WRONG_TITLE, "This companion is for another game (title ID " + info.titleId + "），不是 " + (wantName == null || wantName.isEmpty() ? wantTitle : wantName) + ".");
         if (info.minRuntime > runtime)
             throw new Refused(Refused.NEEDS_NEWER_APP, "This companion needs a newer version of the app (companion runtime " + info.minRuntime + ", this app has " + runtime + "). Update the app first.");
         if (have == null) return Kind.INSTALL;

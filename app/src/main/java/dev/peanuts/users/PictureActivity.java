@@ -92,7 +92,7 @@ public final class PictureActivity extends Activity {
         frame.removeAllViews();
         cells.clear();
         LinearLayout content = PUi.page(this, frame, wide ? 4000 : 760);   // beside the panel the page keeps its gutter only: the width limit counts the whole screen
-        View seg = UiPort.segmented(this, new String[] {"Miis", ui(PictureActivity.this, R.string.setting_console_firmware_title)}, tab, k -> { tab = k; build(); });
+        View seg = UiPort.segmented(this, new String[] {"Mii", ui(PictureActivity.this, R.string.setting_console_firmware_title)}, tab, k -> { tab = k; build(); });
         LinearLayout head = PUi.header(this, PUi.back(this, v -> finish()), ui(PictureActivity.this, R.string.label_picture), null);
         head.addView(seg, new LinearLayout.LayoutParams(PUi.dp(this, wide ? 290 : 220), ViewGroup.LayoutParams.WRAP_CONTENT));
         content.addView(head);

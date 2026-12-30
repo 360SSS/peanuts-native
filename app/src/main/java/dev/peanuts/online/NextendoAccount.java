@@ -433,7 +433,7 @@ final class NextendoAccount {
             catch (IOException e) { api.log.line(true, "the refusal is not cleared: " + e.getMessage()); }
         } else {
             OnlineStatus.Reason r = OnlineStatus.refusal(word);
-            api.log.line(false, "Nextendo holds the account back: " + (word == null ? "(no reason)" : word.replaceAll("[^a-z_]", "")));
+            api.log.line(false, "Nextendo 暂缓了该账号：" + (word == null ? "(no reason)" : word.replaceAll("[^a-z_]", "")));
             refuse(uid, r != null ? r : OnlineStatus.Reason.ACCOUNT_REFUSED);
         }
         return a;

@@ -114,7 +114,7 @@ public final class SkinZip {
         Skin s = new Skin();
         s.name = text(m.get("name"));
         if (s.name == null) s.name = text(fallbackName);
-        if (s.name == null) s.name = "Skin";
+        if (s.name == null) s.name = "皮肤";
         s.author = text(m.get("author"));
         s.version = text(m.get("version"));
         s.source = text(m.get("source"));
@@ -263,7 +263,7 @@ public final class SkinZip {
             private long n;
             @Override public int read() throws IOException { int c = super.read(); if (c >= 0) count(1); return c; }
             @Override public int read(byte[] b, int off, int len) throws IOException { int k = super.read(b, off, len); if (k > 0) count(k); return k; }
-            private void count(int k) { if ((n += k) > MAX_ZIP) throw new Refused("It is larger than " + (MAX_ZIP >> 20) + " MB: not a skin."); }
+            private void count(int k) { if ((n += k) > MAX_ZIP) throw new Refused("它大于 " + (MAX_ZIP >> 20) + " MB: not a skin."); }
         };
     }
 

@@ -57,7 +57,7 @@ public final class GameLink {
      */
     private static void stop(Activity game) {
         try {
-            Up.call(Up.k("Native"), null, "note", new Class<?>[] {String.class}, "stopped by the adb control");
+            Up.call(Up.k("原生"), null, "note", new Class<?>[] {String.class}, "stopped by the adb control");
             Up.call(Up.k("ExitWatch"), null, "stopped", new Class<?>[0]);
         } catch (ReflectiveOperationException e) { Log.w(Ctl.TAG, "upstream changed: " + e); }
         dev.peanuts.launch.PlayTime.stopped(game);   // the kill skips onDestroy, so the play time and Last run are written here, as the panel's Stop does

@@ -35,7 +35,7 @@ public final class ReuseCheck {
     /** PackService ACTION_START's extra: run the done job's full check (PackService.checkKept) */
     public static final String EXTRA_CHECK = "pn_check";
     /** The packer's notification while it checks */
-    public static final String NOTE = "Making every shader again, to compare with the ones kept from before. Starting a game stops this, and it goes on another time.";
+    public static final String NOTE = "正在重新制作每个着色器，以便与之前保留的着色器比较。启动游戏会停止此过程，之后会另行继续。";
     static final String TODO = CheckDue.TODO;
 
     static File reuseDir(File noBackup, String titleId) { return new File(noBackup, "reuse/" + titleId); }

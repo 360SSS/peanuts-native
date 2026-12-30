@@ -111,11 +111,11 @@ public final class SiteReports extends JobService {
     private static void tell(Context c, String uid, List<String> news) {
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         if (nm == null) return;
-        nm.createNotificationChannel(new NotificationChannel(CHANNEL, "Report updates from peanuts-native.dev", NotificationManager.IMPORTANCE_DEFAULT));
+        nm.createNotificationChannel(new NotificationChannel(CHANNEL, "来自 peanuts-native.dev 的报告更新", NotificationManager.IMPORTANCE_DEFAULT));
         String text = String.join("\n", news.subList(0, Math.min(news.size(), 8))) + (news.size() > 8 ? "\nand " + (news.size() - 8) + " more" : "");
         android.content.Intent open = new android.content.Intent(c, MainActivity.class).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
         nm.notify(CHANNEL, uid.hashCode(), new Notification.Builder(c, CHANNEL).setSmallIcon(android.R.drawable.stat_notify_chat)
-                .setContentTitle("Your reports on peanuts-native.dev").setContentText(news.get(0)).setStyle(new Notification.BigTextStyle().bigText(text))
+                .setContentTitle("你在 peanuts-native.dev 上的报告").setContentText(news.get(0)).setStyle(new Notification.BigTextStyle().bigText(text))
                 .setContentIntent(android.app.PendingIntent.getActivity(c, 0, open, android.app.PendingIntent.FLAG_IMMUTABLE)).setAutoCancel(true).build());
     }
 
@@ -212,13 +212,13 @@ public final class SiteReports extends JobService {
             SiteUpload.kick(a);
         } catch (IOException | JSONException | NumberFormatException e) {
             Log.w(SiteLink.TAG, "retest answer: " + e.getClass().getSimpleName());
-            dev.peanuts.ui.Toasts.makeText(a, "The answer could not be kept. Try again.", Toast.LENGTH_LONG).show();
+            dev.peanuts.ui.Toasts.makeText(a, "无法保留该答复。请重试。", Toast.LENGTH_LONG).show();
             return;
         }
         if (after != null) after.run();
-        if (fixed) { dev.peanuts.ui.Toasts.makeText(a, "Thanks. peanuts-native.dev gets your answer when the phone is online.", Toast.LENGTH_LONG).show(); return; }
-        new dev.peanuts.ui.Sheet(a).setTitle("Still broken").setMessage("Thanks. Your answer goes to peanuts-native.dev. A new report with this game's newest log helps the most.")
-                .setPositiveButton("Send a report", (d, w) -> {
+        if (fixed) { dev.peanuts.ui.Toasts.makeText(a, "谢谢。手机上线时，peanuts-native.dev 会收到你的回答。", Toast.LENGTH_LONG).show(); return; }
+        new dev.peanuts.ui.Sheet(a).setTitle("仍有问题").setMessage("谢谢。你的回复会发送到 peanuts-native.dev。附上这款游戏最新日志的新报告最有帮助。")
+                .setPositiveButton("发送报告", (d, w) -> {
                     SiteSend.Draft sd = new SiteSend.Draft();
                     sd.uid = uid;
                     sd.titleId = rt.get("title_id");
@@ -227,16 +227,16 @@ public final class SiteReports extends JobService {
                     sd.log = SiteSend.newestLog(a, sd.titleId);
                     sd.logName = sd.log == null ? null : sd.log.getName();
                     SiteSend.open(a, sd);
-                }).setNegativeButton("Not now", null).show();
+                }).setNegativeButton("暂不", null).show();
     }
 
     /** The question as a sheet (the game page's Try again row) */
     static void ask(Activity a, String uid, Map<String, String> rt, Runnable after) {
-        new dev.peanuts.ui.Sheet(a).setTitle("Try again in " + rt.get("game_name"))
-                .setMessage("Your report about this game is marked fixed in " + BuildConfig.VERSION_NAME + ", the version you have. Play it, then say whether it works now.")
-                .setPositiveButton("Fixed", (d, w) -> answer(a, uid, rt, true, after))
-                .setNegativeButton("Still broken", (d, w) -> answer(a, uid, rt, false, after))
-                .setNeutralButton("Later", null).show();
+        new dev.peanuts.ui.Sheet(a).setTitle("重试于 " + rt.get("game_name"))
+                .setMessage("你关于此游戏的报告在以下版本中标记为已修复：" + BuildConfig.VERSION_NAME + "，你拥有的版本。玩一下，然后说说现在是否正常。")
+                .setPositiveButton("固定", (d, w) -> answer(a, uid, rt, true, after))
+                .setNegativeButton("仍有问题", (d, w) -> answer(a, uid, rt, false, after))
+                .setNeutralButton("稍后", null).show();
     }
 
     // ---- The screen ----
@@ -257,21 +257,21 @@ public final class SiteReports extends JobService {
 
     /** My reports: what the app kept at once, then the site's lists again (pull down, or Refresh) */
     static void show(Activity a, String uid) {
-        if (!SiteLink.linked(a, uid)) { new dev.peanuts.ui.Sheet(a).setMessage("Link this user to peanuts-native.dev first: Settings, App, Account.").setPositiveButton("OK", null).show(); return; }
+        if (!SiteLink.linked(a, uid)) { new dev.peanuts.ui.Sheet(a).setMessage("先将此用户关联到 peanuts-native.dev：「设置 › 应用 › 账户」。").setPositiveButton("确定", null).show(); return; }
         dev.peanuts.ui.Sheet.Body box = new dev.peanuts.ui.Sheet.Body(a);
         boolean[] busy = {false};
         Runnable[] refresh = new Runnable[1];
         Pull sv = new Pull(a, () -> refresh[0].run());
         sv.addView(box, new ScrollView.LayoutParams(ScrollView.LayoutParams.MATCH_PARENT, ScrollView.LayoutParams.WRAP_CONTENT));
-        AlertDialog d = Ui.sheet(a, "My reports", sv).setPositiveButton("Close", null).setNeutralButton("Refresh", null).show();
+        AlertDialog d = Ui.sheet(a, "我的报告", sv).setPositiveButton("关闭", null).setNeutralButton("刷新", null).show();
         refresh[0] = () -> {
             if (busy[0]) return;
             busy[0] = true;
-            fill(a, uid, box, "Asking peanuts-native.dev…", refresh[0]);
+            fill(a, uid, box, "正在询问 peanuts-native.dev…", refresh[0]);
             new Thread(() -> {
                 boolean ok = fetch(a, uid);
                 if (ok) markSeen(a, uid);
-                UI.post(() -> { busy[0] = false; if (d.isShowing()) fill(a, uid, box, ok ? null : "peanuts-native.dev could not be reached. This is what the app had.", refresh[0]); });
+                UI.post(() -> { busy[0] = false; if (d.isShowing()) fill(a, uid, box, ok ? null : "无法连接 peanuts-native.dev。这是应用已有的内容。", refresh[0]); });
             }, "site-my-reports").start();
         };
         d.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(v -> refresh[0].run());
@@ -280,17 +280,17 @@ public final class SiteReports extends JobService {
 
     private static void fill(Activity a, String uid, dev.peanuts.ui.Sheet.Body box, String state, Runnable again) {
         box.removeAllViews();
-        box.note(state != null ? state : "Pull down or tap Refresh to ask again.");
+        box.note(state != null ? state : "下拉或点按刷新再次询问。");
         for (Map<String, String> rt : due(a, uid)) {
-            box.group(dev.peanuts.ui.Sheet.heading(a, "Try again in " + rt.get("game_name")));
-            box.note("Your report is marked fixed in " + BuildConfig.VERSION_NAME + ", the version you have. Play it, then say whether it works now.");
-            box.row(new Ui.Setting(a, "✅", "Fixed", v -> answer(a, uid, rt, true, () -> fill(a, uid, box, state, again))).chevron(a).view);
-            box.row(new Ui.Setting(a, "🐞", "Still broken", v -> answer(a, uid, rt, false, () -> fill(a, uid, box, state, again))).value("You can send a new report with the log").chevron(a).view);
+            box.group(dev.peanuts.ui.Sheet.heading(a, "重试于 " + rt.get("game_name")));
+            box.note("你的报告在以下版本中标记为已修复：" + BuildConfig.VERSION_NAME + "，你拥有的版本。玩一下，然后说说现在是否正常。");
+            box.row(new Ui.Setting(a, "✅", "固定", v -> answer(a, uid, rt, true, () -> fill(a, uid, box, state, again))).chevron(a).view);
+            box.row(new Ui.Setting(a, "🐞", "仍有问题", v -> answer(a, uid, rt, false, () -> fill(a, uid, box, state, again))).value("你可以连同日志发送新报告").chevron(a).view);
         }
         Object answer = cached(a, uid, "reports");
         Object list = answer instanceof Map ? ((Map<?, ?>) answer).get("reports") : null;
         if (!(list instanceof List) || ((List<?>) list).isEmpty()) {
-            box.text(answer == null ? "No reports here yet." : "You have sent no reports yet. Send one from a game's Send, or from Settings, Help, Send log.");
+            box.text(answer == null ? "这里尚无报告。" : "你还没有发送过报告。可以从游戏的“发送”里发一份，或在“设置 → 帮助 → 发送日志”中发送。");
             return;
         }
         for (Object o : (List<?>) list) {
@@ -298,23 +298,23 @@ public final class SiteReports extends JobService {
             Map<?, ?> r = (Map<?, ?>) o;
             box.group(dev.peanuts.ui.Sheet.heading(a, s(r, "game").isEmpty() ? s(r, "title_id") : s(r, "game")));
             int rating = r.get("rating") instanceof Number ? ((Number) r.get("rating")).intValue() : 0;
-            StringBuilder t = new StringBuilder(rating >= 1 && rating <= 3 ? SiteSend.RATINGS[rating - 1] : "Report");
+            StringBuilder t = new StringBuilder(rating >= 1 && rating <= 3 ? SiteSend.RATINGS[rating - 1] : "报告");
             t.append(", ").append(s(r, "created_at").length() >= 10 ? s(r, "created_at").substring(0, 10) : s(r, "created_at"));
-            t.append(", app ").append(s(r, "app_version"));
-            t.append("\nReview: ").append(s(r, "review_label").isEmpty() ? "Not reviewed" : s(r, "review_label"));
+            t.append("，应用 ").append(s(r, "app_version"));
+            t.append("\nReview: ").append(s(r, "review_label").isEmpty() ? "未审核" : s(r, "review_label"));
             Object st = r.get("status");
             if (st instanceof Map) {
                 if (!s((Map<?, ?>) st, "case_status").isEmpty()) t.append("\nCase: ").append(s((Map<?, ?>) st, "case_status"));
                 List<String> fixed = SiteRules.strings(((Map<?, ?>) st).get("fixed_in"));
-                if (!fixed.isEmpty()) t.append("\nFixed in ").append(String.join(", ", fixed));
+                if (!fixed.isEmpty()) t.append("\n已在以下版本修复：").append(String.join(", ", fixed));
             }
-            if (Boolean.TRUE.equals(r.get("hidden"))) t.append("\nHidden on the site");
+            if (Boolean.TRUE.equals(r.get("hidden"))) t.append("\n在网站上隐藏");
             box.text(t);
             Object rs = r.get("replies");
             if (rs instanceof List) for (Object x : (List<?>) rs) {
                 if (!(x instanceof Map)) continue;
                 Map<?, ?> m = (Map<?, ?>) x;
-                String by = Boolean.TRUE.equals(m.get("mine")) ? "You" : s(m, "by").isEmpty() ? "Someone" : s(m, "by") + (Boolean.TRUE.equals(m.get("team")) ? " (team)" : "");
+                String by = Boolean.TRUE.equals(m.get("mine")) ? "你" : s(m, "by").isEmpty() ? "某人" : s(m, "by") + (Boolean.TRUE.equals(m.get("team")) ? " (team)" : "");
                 TextView n = box.note(by + ": " + s(m, "body"));
                 n.setTextIsSelectable(true);
             }

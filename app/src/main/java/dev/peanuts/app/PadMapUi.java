@@ -67,7 +67,7 @@ final class PadMapUi {
         private final PadView view;
         private final TextView says;
         private final Cell[] cells = new Cell[PadMap.SWITCH.length];
-        private final Runnable over = () -> stop("Nothing pressed, so nothing changed");
+        private final Runnable over = () -> stop("什么都没按，因此没有任何更改");
         private int waiting = -1;   // the Switch button that waits for a press
         private int eat = -1;       // the taken press' key: its release is no confirm
 
@@ -203,19 +203,19 @@ final class PadMapUi {
         /** The first standard button that presses a Switch button (-1: none) */
         private int source(int sw) { for (int i = 0; i < PadMap.SOURCES.length; i++) if (m.target[i] == sw) return i; return -1; }
 
-        private static String name(int sw) { String n = PadMap.SWITCH_NAMES[sw]; return n.equals("+") ? "Plus" : n.equals("−") ? "Minus" : n; }
+        private static String name(int sw) { String n = PadMap.SWITCH_NAMES[sw]; return n.equals("+") ? "Plus 键" : n.equals("−") ? "Minus键" : n; }
 
         private String printed(int src) {
-            if (src < 0) return "None";
+            if (src < 0) return "无";
             String part = parts.get(PadMap.SOURCES[src]);
             if (part == null) return PadMap.label(src);
             switch (part) {   // short enough for a cell
                 case "ls": return "L3";
                 case "rs": return "R3";
-                case "dup": return "Up";
-                case "ddown": return "Down";
-                case "dleft": return "Left";
-                case "dright": return "Right";
+                case "dup": return "上移";
+                case "ddown": return "下移";
+                case "dleft": return "剩余";
+                case "dright": return "右侧";
                 default: return PadSetup.partName(part, layout, drawing);
             }
         }
@@ -242,7 +242,7 @@ final class PadMapUi {
                 from.setBackground(edge(0xFF4A4B50, stick ? 0xFF8E9196 : 0));
                 addView(from, new LayoutParams(LayoutParams.WRAP_CONTENT, Look.dp(c, 24)));
                 TextView what = new TextView(c);
-                what.setText(stick ? "Stick press" : letter ? "" : "D-pad");
+                what.setText(stick ? "摇杆按下" : letter ? "" : "方向键");
                 what.setTextSize(12);
                 what.setSingleLine(true);
                 what.setTextColor(Look.QUIET);
@@ -275,11 +275,11 @@ final class PadMapUi {
             void set() {
                 int s = source(sw);
                 boolean wait = waiting == sw, changed = s < 0 || base.target[s] != sw;
-                to.setText(wait ? "Press" : printed(s));
+                to.setText(wait ? "按下" : printed(s));
                 to.setTextColor(wait ? Look.YELLOW : 0xFFFFF1D2);
                 to.setBackground(edge(wait ? 0 : changed ? 0xFF6B5426 : 0xFF17181A, wait ? Look.YELLOW : changed ? Look.YELLOW : 0xFF55565B));
                 setAlpha(waiting >= 0 && !wait ? 0.4f : 1);
-                setContentDescription("Switch " + PadMap.SWITCH_NAMES[sw] + (wait ? ", waiting for a press" : ", pressed with " + printed(s)));
+                setContentDescription("Switch " + PadMap.SWITCH_NAMES[sw] + (wait ? "，正在等待按下" : "，与以下一起按下：" + printed(s)));
                 if (wait) view.pulse(null);
             }
 
