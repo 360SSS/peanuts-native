@@ -2,6 +2,8 @@ name: Build Android APK (zh-CN)
 
 on:
   workflow_dispatch:
+  push:
+    branches: [feat/app-language]
 
 permissions:
   contents: read
